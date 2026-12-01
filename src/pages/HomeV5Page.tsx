@@ -14,9 +14,14 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { Navbar } from '../components/layout/Navbar'
 import { useHeroMode } from '../components/cloth/useHeroMode'
+import { FallbackZCut } from '../components/cloth/FallbackZCut'
 import { PiecesLayer } from '../components/cloth/PiecesLayer'
 import { StoryLayer } from '../components/cloth/StoryLayer'
-import { scrollState } from '../components/cloth/scrollState'
+import {
+  CUT_JOURNEY_END,
+  scrollState,
+  STORY_JOURNEY_START,
+} from '../components/cloth/scrollState'
 
 function clamp(v: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, v))
@@ -58,7 +63,7 @@ export default function HomeV5Page() {
   }, [])
 
   useEffect(() => {
-    if (mode !== 'live' || !cutSectionRef.current) return
+    if (!cutSectionRef.current) return
     const trigger = ScrollTrigger.create({
       trigger: cutSectionRef.current,
       start: 'top top',
@@ -68,10 +73,14 @@ export default function HomeV5Page() {
       onUpdate: (self) => {
         const p = self.progress
         scrollState.journey = p
-        scrollState.story = clamp((p - 0.18) / (0.7 - 0.18), 0, 1)
+        scrollState.story = clamp(
+          (p - STORY_JOURNEY_START) / (0.7 - STORY_JOURNEY_START),
+          0,
+          1,
+        )
         scrollState.cut =
-          p < 0.18
-            ? (p / 0.18) * 0.5
+          p < CUT_JOURNEY_END
+            ? (p / CUT_JOURNEY_END) * 0.5
             : p < 0.7
               ? 0.5
               : 0.5 + ((p - 0.7) / 0.3) * 0.5
@@ -112,7 +121,10 @@ export default function HomeV5Page() {
               {mode === 'live' ? (
                 <ClothScene onComplete={onComplete} />
               ) : (
-                <HeroFallback onComplete={onComplete} />
+                <>
+                  <HeroFallback onComplete={onComplete} />
+                  <FallbackZCut />
+                </>
               )}
             </Suspense>
           </div>,
@@ -180,12 +192,21 @@ export default function HomeV5Page() {
               ref={cutSectionRef}
               className="relative z-10 overflow-hidden"
               style={{ paddingTop: 'calc(var(--nav-h, 64px) + 32px)' }}
+              aria-label="Scroll journey"
             >
+              <div className="h-px w-px shrink-0" aria-hidden />
               <StoryLayer variant="live" />
               <PiecesLayer variant="live" />
             </section>
           ) : (
-            <section id="what-we-do" className="relative z-10">
+            <section
+              id="what-we-do"
+              ref={cutSectionRef}
+              className="relative z-10 overflow-hidden"
+              style={{ paddingTop: 'calc(var(--nav-h, 64px) + 32px)' }}
+              aria-label="Scroll journey"
+            >
+              <div className="h-px w-px shrink-0" aria-hidden />
               <StoryLayer variant="fallback" />
               <PiecesLayer variant="fallback" />
             </section>

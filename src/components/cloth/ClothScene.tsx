@@ -1,16 +1,14 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import * as THREE from 'three'
+import { CAM_EASE_DURATION, CAM_GOAL } from './clothCamera'
 import { Linen } from './Linen'
 import { ZThread } from './ZThread'
 import type { PointerStore } from './clothMath'
-import { scrollState } from './scrollState'
 
 type ClothSceneProps = {
   onComplete: () => void
 }
-
-const CAM_GOAL = new THREE.Vector3(0, -2.4, 9)
 
 function WindowPointerBridge({
   pointerRef,
@@ -60,11 +58,11 @@ function CameraEase({ armed }: { armed: boolean }) {
   const progress = useRef(0)
 
   useFrame((_, delta) => {
-    const shouldEase = armed || scrollState.cut > 0.001
+    const shouldEase = armed
     if (!shouldEase) return
     if (!start.current) start.current = camera.position.clone()
     if (progress.current < 1) {
-      progress.current = Math.min(1, progress.current + delta / 1.6)
+      progress.current = Math.min(1, progress.current + delta / CAM_EASE_DURATION)
     }
     const e = progress.current * progress.current * (3 - 2 * progress.current)
     camera.position.lerpVectors(start.current, CAM_GOAL, e)

@@ -11,6 +11,7 @@ function hasWebGL(): boolean {
   }
 }
 
+/** Fallback mode uses `HeroFallback` + pinned scroll on /home-v5 (`HomeV5Page`, `FallbackZCut`). */
 export function useHeroMode(): HeroMode {
   const [mode, setMode] = useState<HeroMode>('fallback')
 

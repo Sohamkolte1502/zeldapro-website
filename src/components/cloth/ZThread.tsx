@@ -9,8 +9,14 @@ import {
   type LogoPiece,
   type PieceId,
 } from '../../prototype/zGeometry'
+import {
+  CAM_EASE_DURATION,
+  CAM_GOAL,
+  CAM_START,
+  computeLogoLayout,
+} from './clothCamera'
 import { pointerBump, type PointerStore } from './clothMath'
-import { scrollState } from './scrollState'
+import { cutLogoT, scrollState } from './scrollState'
 
 const DEG = Math.PI / 180
 
@@ -30,13 +36,20 @@ const THREAD_INSET = 0.1
 const FILL_Z = 0.12
 const DASH_Z = 0.14
 const SHADOW_Z = 0.1
-const LOGO_SHIFT_X = 0.5
 const PIECE_ORDER: PieceId[] = [
   'RED_MAIN',
   'RED_BLADE',
   'BLUE_MAIN',
   'BLUE_SHARD',
 ]
+
+/** Per-piece spread along cut normal / tangent so four pattern pieces read separately. */
+const PIECE_CUT_BIAS: Record<PieceId, { n: number; tan: number }> = {
+  RED_MAIN: { n: -0.09, tan: -0.05 },
+  RED_BLADE: { n: 0.11, tan: 0.04 },
+  BLUE_MAIN: { n: -0.1, tan: 0.05 },
+  BLUE_SHARD: { n: 0.12, tan: -0.04 },
+}
 
 const FILL_RED = '#B51224'
 const FILL_BLUE = '#123D80'
@@ -228,30 +241,39 @@ function walkEdgeDashes(
   return out
 }
 
-function useLogoLayout() {
+function useLogoLayout(camForLayout: THREE.Vector3) {
   const { camera, size } = useThree()
   return useMemo(() => {
     const bounds = logoBounds()
     const persp = camera as THREE.PerspectiveCamera
-    const target = new THREE.Vector3(0, 0, 0)
-    const dist = persp.position.distanceTo(target)
-    const vFov = (persp.fov * Math.PI) / 180
-    const visH = 2 * Math.tan(vFov / 2) * dist
-    const visW = visH * (size.width / Math.max(size.height, 1))
-    const margin = 0.08
-    const maxW = visW * (1 - margin * 2)
-    const maxH = visH * (1 - margin * 2)
-    let scale = (visH * 0.55) / Math.max(bounds.height, 1e-4)
-    if (bounds.width * scale > maxW) scale = maxW / bounds.width
-    if (bounds.height * scale > maxH) scale = maxH / bounds.height
-    const offsetX = -visW * 0.14 - bounds.cx * scale - LOGO_SHIFT_X
-    const offsetY = -bounds.cy * scale
-    return { scale, offsetX, offsetY }
+    return computeLogoLayout(
+      camForLayout,
+      persp.fov,
+      size.width,
+      size.height,
+      bounds,
+    )
+  }, [camForLayout.x, camForLayout.y, camForLayout.z, camera, size.height, size.width])
+}
+
+function useLayoutExtents() {
+  const { camera, size } = useThree()
+  return useMemo(() => {
+    const bounds = logoBounds()
+    const persp = camera as THREE.PerspectiveCamera
+    return {
+      start: computeLogoLayout(CAM_START, persp.fov, size.width, size.height, bounds),
+      goal: computeLogoLayout(CAM_GOAL, persp.fov, size.width, size.height, bounds),
+    }
   }, [camera, size.height, size.width])
 }
 
 export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
-  const layout = useLogoLayout()
+  const [layoutCam, setLayoutCam] = useState(() => CAM_START.clone())
+  const layoutExtents = useLayoutExtents()
+  const camEaseProgress = useRef(0)
+  const goalLayoutActive = useRef(false)
+  const layout = useLogoLayout(layoutCam)
   const completedRef = useRef(false)
   const tempMat = useMemo(() => new THREE.Matrix4(), [])
   const tempPos = useMemo(() => new THREE.Vector3(), [])
@@ -296,20 +318,13 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
     return last
   }, [dashes])
 
-  const redSlots = useMemo(() => {
-    const slots: { dash: DashData; global: number }[] = []
+  const slotsByPiece = useMemo(() => {
+    const record: Partial<Record<PieceId, { dash: DashData; global: number }[]>> = {}
+    for (const id of PIECE_ORDER) record[id] = []
     dashes.forEach((d, i) => {
-      if (d.color === 'red') slots.push({ dash: d, global: i })
+      record[d.pieceId]?.push({ dash: d, global: i })
     })
-    return slots
-  }, [dashes])
-
-  const blueSlots = useMemo(() => {
-    const slots: { dash: DashData; global: number }[] = []
-    dashes.forEach((d, i) => {
-      if (d.color === 'blue') slots.push({ dash: d, global: i })
-    })
-    return slots
+    return record
   }, [dashes])
 
   const { redGeo, blueGeo, redMat, blueMat } = useMemo(() => {
@@ -394,21 +409,19 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
       const t = i / (segments - 1)
       pos[i * 3] = cutAxis.ax + (cutAxis.bx - cutAxis.ax) * t
       pos[i * 3 + 1] = cutAxis.ay + (cutAxis.by - cutAxis.ay) * t
-      pos[i * 3 + 2] = 0.155
+      pos[i * 3 + 2] = 0.168
     }
     const chalkGeo = new THREE.BufferGeometry()
     chalkGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
     chalkGeo.computeBoundingSphere()
-    const chalkMat = new THREE.LineDashedMaterial({
-      color: '#202329',
+    const chalkMat = new THREE.LineBasicMaterial({
+      color: '#5c564c',
       transparent: true,
-      opacity: 0.5,
-      dashSize: 0.12,
-      gapSize: 0.08,
+      opacity: 0,
       toneMapped: false,
     })
     const outlineMat = new THREE.LineBasicMaterial({
-      color: '#202329',
+      color: '#2a2d33',
       transparent: true,
       opacity: 0,
       toneMapped: false,
@@ -439,8 +452,7 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
     return record
   }, [orderedPieces])
 
-  const redMeshRef = useRef<THREE.InstancedMesh>(null)
-  const blueMeshRef = useRef<THREE.InstancedMesh>(null)
+  const pieceDashRefs = useRef<Partial<Record<PieceId, THREE.InstancedMesh>>>({})
   const fillRefs = useRef<Partial<Record<PieceId, THREE.Mesh>>>({})
   const shadowRefs = useRef<Partial<Record<PieceId, THREE.Mesh>>>({})
 
@@ -545,36 +557,27 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
   }
 
   const syncMeshes = (visible: number, ptr: PointerStore, bumping: boolean) => {
-    const redMesh = redMeshRef.current
-    const blueMesh = blueMeshRef.current
-    if (!redMesh || !blueMesh) return
-
-    let rc = 0
-    for (const slot of redSlots) {
-      if (slot.global >= visible) break
-      writeInstance(redMesh, rc, slot.dash, ptr)
-      rc++
-    }
-    redMesh.count = rc
-
-    let bc = 0
-    for (const slot of blueSlots) {
-      if (slot.global >= visible) break
-      writeInstance(blueMesh, bc, slot.dash, ptr)
-      bc++
-    }
-    blueMesh.count = bc
-
-    if (bumping || visible !== lastVisible.current) {
-      redMesh.instanceMatrix.needsUpdate = true
-      blueMesh.instanceMatrix.needsUpdate = true
+    const needsRefresh = bumping || visible !== lastVisible.current
+    for (const piece of orderedPieces) {
+      const mesh = pieceDashRefs.current[piece.id]
+      const slots = slotsByPiece[piece.id] ?? []
+      if (!mesh) continue
+      let c = 0
+      for (const slot of slots) {
+        if (slot.global >= visible) break
+        writeInstance(mesh, c, slot.dash, ptr)
+        c++
+      }
+      mesh.count = c
+      if (needsRefresh) mesh.instanceMatrix.needsUpdate = true
     }
     lastVisible.current = visible
   }
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     const t = state.clock.elapsedTime
     const cut = scrollState.cut
+    const logoCut = cutLogoT(cut)
     const introDone = completedRef.current
 
     let stitchProgress = 0
@@ -589,36 +592,99 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
       onComplete()
     }
 
-    const fillFade = 1 - smoothstep(0.35, 0.5, cut)
-    const dashFade = introDone ? 1 - smoothstep(0.35, 0.5, cut) : 1
+    if (introDone && !goalLayoutActive.current) {
+      camEaseProgress.current = Math.min(
+        1,
+        camEaseProgress.current + delta / CAM_EASE_DURATION,
+      )
+      const ease =
+        camEaseProgress.current *
+        camEaseProgress.current *
+        (3 - 2 * camEaseProgress.current)
+      const { start, goal } = layoutExtents
+      const logoGroupComp = logoGroupRef.current
+      if (logoGroupComp) {
+        logoGroupComp.position.set(
+          (goal.offsetX - start.offsetX) * ease,
+          (goal.offsetY - start.offsetY) * ease,
+          0,
+        )
+        const s = THREE.MathUtils.lerp(1, goal.scale / start.scale, ease)
+        logoGroupComp.scale.set(s, s, s)
+      }
+      if (ease >= 1) {
+        goalLayoutActive.current = true
+        setLayoutCam(CAM_GOAL.clone())
+        if (logoGroupComp) {
+          logoGroupComp.position.set(0, 0, 0)
+          logoGroupComp.scale.set(1, 1, 1)
+        }
+      }
+    }
+
+    const fillFade = 1 - smoothstep(0.34, 0.62, logoCut)
+    const threadHide = smoothstep(0.06, 0.16, logoCut)
+    const dashFade = introDone ? fillFade * (1 - threadHide) : 1
     redMat.opacity = dashFade
     blueMat.opacity = dashFade
 
-    const sepT = smoothstep(0.15, 0.35, cut)
-    const sepAmt = sepT * 0.45
-    const rotAmt = sepT * 2 * DEG
+    const tx = cutAxis.bx - cutAxis.ax
+    const ty = cutAxis.by - cutAxis.ay
+    const tlen = Math.hypot(tx, ty) || 1
+    const tangX = tx / tlen
+    const tangY = ty / tlen
+
+    const chalkReveal = smoothstep(0.02, 0.26, logoCut)
+    const chalkHold = 1 - smoothstep(0.76, 0.96, logoCut)
+    const sepSplit = smoothstep(0.28, 0.52, logoCut)
+    const sepExit = smoothstep(0.56, 0.9, logoCut)
+    const splitAmt = sepSplit * 0.46
+    const exitAmt = sepExit * 2.15
+    const rotBase = sepSplit * 1.8 * DEG
+    const rotExit = sepExit * 3.2 * DEG
+
     for (const piece of orderedPieces) {
       const g = pieceGroupRefs.current[piece.id]
       if (!g) continue
       const isRed = piece.id === 'RED_MAIN' || piece.id === 'RED_BLADE'
-      const dir = isRed ? -1 : 1
-      g.position.set(dir * cutAxis.nx * sepAmt, dir * cutAxis.ny * sepAmt, 0)
-      g.rotation.z = dir * rotAmt
+      const sign = isRed ? -1 : 1
+      const nx = cutAxis.nx * sign
+      const ny = cutAxis.ny * sign
+      const bias = PIECE_CUT_BIAS[piece.id]
+      const splitN = splitAmt + sepSplit * bias.n
+      const tangBias = sepSplit * bias.tan
+      const ulX = isRed ? -(Math.abs(tangX) * 0.42 + 0.32) : Math.abs(tangX) * 0.42 + 0.32
+      const ulY = isRed ? Math.abs(tangY) * 0.36 + 0.36 : -(Math.abs(tangY) * 0.36 + 0.36)
+      g.position.set(
+        nx * splitN + tangX * tangBias + ulX * exitAmt,
+        ny * splitN + tangY * tangBias + ulY * exitAmt,
+        sign * exitAmt * 0.1,
+      )
+      g.rotation.z = sign * (rotBase + rotExit)
     }
 
     const chalkLine = chalkLineRef.current
     if (chalkLine) {
-      chalkLine.visible = sepT > 0.001 && cut <= 0.5
+      const chalkOn = chalkReveal > 0.004 && logoCut < 0.995
+      chalkLine.visible = chalkOn
+      chalkMat.opacity = 0.94 * chalkReveal * chalkHold
       const total = chalkGeo.getAttribute('position').count
-      chalkGeo.setDrawRange(0, Math.max(2, Math.floor(sepT * total)))
+      chalkGeo.setDrawRange(0, Math.max(2, Math.floor(chalkReveal * total)))
     }
 
-    const outlineIn = smoothstep(0.35, 0.425, cut)
-    const outlineOut = 1 - smoothstep(0.425, 0.5, cut)
-    outlineMat.opacity = 0.5 * Math.min(outlineIn, outlineOut) * 2
+    const outlineIn = smoothstep(0.32, 0.46, logoCut)
+    const outlineHold = 1 - smoothstep(0.58, 0.66, logoCut) * 0.15
+    const outlineOut = 1 - smoothstep(0.72, 0.93, logoCut)
+    const outlineWithFill = smoothstep(0.3, 0.45, 1 - fillFade)
+    outlineMat.opacity = 0.64 * outlineIn * outlineHold * outlineOut * outlineWithFill
 
     const logoGroup = logoGroupRef.current
-    if (logoGroup) logoGroup.visible = cut <= 0.5
+    if (logoGroup) {
+      const holdAssembled = !introDone && cut < 0.002
+      const cutPlaying = cut > 0.001 && cut < 0.5
+      const finishing = cut >= 0.495 && logoCut < 0.999
+      logoGroup.visible = holdAssembled || cutPlaying || finishing || (introDone && cut < 0.5 && logoCut < 0.999)
+    }
 
     for (const piece of orderedPieces) {
       const mat = fillMaterials[piece.id]
@@ -657,7 +723,8 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
 
     const needleGroup = needleGroupRef.current
     const needleShadow = needleShadowRef.current
-    const stitchActive = !introDone && t >= ANIM_START && visible > 0 && cut < 0.02
+    const stitchActive =
+      !introDone && t >= ANIM_START && visible > 0 && logoCut < 0.04 && cut < 0.02
 
     if (completedRef.current && exitNeedleAt.current === null) {
       exitNeedleAt.current = t
@@ -743,8 +810,7 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
         ref={chalkLineRef}
         geometry={chalkGeo}
         material={chalkMat}
-        onUpdate={(line) => line.computeLineDistances()}
-        renderOrder={2}
+        renderOrder={3}
       />
       {orderedPieces.map((piece) => {
         const geo = fillGeometries[piece.id]
@@ -780,21 +846,21 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
               position={[0, 0, FILL_Z]}
               renderOrder={1}
             />
+            <instancedMesh
+              ref={(el) => {
+                pieceDashRefs.current[piece.id] = el ?? undefined
+              }}
+              args={[
+                piece.id === 'RED_MAIN' || piece.id === 'RED_BLADE' ? redGeo : blueGeo,
+                piece.id === 'RED_MAIN' || piece.id === 'RED_BLADE' ? redMat : blueMat,
+                Math.max(1, slotsByPiece[piece.id]?.length ?? 1),
+              ]}
+              frustumCulled={false}
+              renderOrder={2}
+            />
           </group>
         )
       })}
-      <instancedMesh
-        ref={redMeshRef}
-        args={[redGeo, redMat, Math.max(1, redSlots.length)]}
-        frustumCulled={false}
-        renderOrder={2}
-      />
-      <instancedMesh
-        ref={blueMeshRef}
-        args={[blueGeo, blueMat, Math.max(1, blueSlots.length)]}
-        frustumCulled={false}
-        renderOrder={2}
-      />
       {showNeedle && (
         <>
           <group ref={needleShadowRef} renderOrder={1}>
