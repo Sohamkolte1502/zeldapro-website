@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { MainLayout } from './layouts/MainLayout'
 import AboutPage from './pages/AboutPage'
@@ -20,11 +21,39 @@ import SolutionDetailPage from './pages/SolutionDetailPage'
 import SolutionsIndexPage from './pages/SolutionsIndexPage'
 import TermsPage from './pages/TermsPage'
 
+const HomeV3Page = lazy(() => import('./pages/HomeV3Page'))
+const HomeV4Page = lazy(() => import('./pages/HomeV4Page'))
+const HomeV5Page = lazy(() => import('./pages/HomeV5Page'))
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/design" element={<DesignPage />} />
+        <Route
+          path="/home-v3"
+          element={
+            <Suspense fallback={null}>
+              <HomeV3Page />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/home-v4"
+          element={
+            <Suspense fallback={null}>
+              <HomeV4Page />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/home-v5"
+          element={
+            <Suspense fallback={null}>
+              <HomeV5Page />
+            </Suspense>
+          }
+        />
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />

@@ -1,0 +1,355 @@
+.hv3-page {
+  background: #f7f7f4;
+  color: #202329;
+  min-height: 100vh;
+}
+
+.hv3-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+  pointer-events: none;
+}
+
+.hv3-topbar > * {
+  pointer-events: auto;
+}
+
+.hv3-topbar__contact {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #202329;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.hv3-topbar__contact:hover {
+  color: #123d80;
+}
+
+.hv3-scroll {
+  height: 400vh;
+}
+
+.hv3-hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: visible;
+}
+
+.hv3-hero__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+}
+
+.hv3-hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hv3-hero__text {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 5.75rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .hv3-hero__text {
+    width: 40%;
+    max-width: none;
+    padding: 5.75rem 2.5rem 2.5rem clamp(1.25rem, 4vw, 3rem);
+  }
+}
+
+.hv3-hero__text a,
+.hv3-hero__text button {
+  pointer-events: auto;
+}
+
+.hv3-hero__text-scroll {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  will-change: opacity, transform;
+}
+
+.hv3-hero__text--enter {
+  animation: hv3-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hv3-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hv3-rule {
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: #b51224;
+  margin-bottom: 1.25rem;
+  border: none;
+}
+
+.hv3-eyebrow {
+  font-family: var(--font-heading, 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin: 0 0 1rem;
+}
+
+.hv3-h1 {
+  font-family: var(--font-heading, 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(2.8rem, 6.5vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 0 0 0.75rem;
+  color: #202329;
+}
+
+.hv3-h2 {
+  font-family: var(--font-heading, 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(0.84rem, 1.95vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 1.25rem;
+  color: #4a505c;
+}
+
+.hv3-lead {
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.6;
+  margin: 0 0 2rem;
+  max-width: 32rem;
+  color: #202329;
+}
+
+.hv3-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hv3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.35rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 2px;
+  letter-spacing: -0.01em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.hv3-btn--solid {
+  background: #202329;
+  color: #f7f7f4;
+  border: 1px solid #202329;
+}
+
+.hv3-btn--solid:hover {
+  background: #123d80;
+  border-color: #123d80;
+}
+
+.hv3-btn--outline {
+  background: transparent;
+  color: #202329;
+  border: 1px solid rgba(32, 35, 41, 0.35);
+}
+
+.hv3-btn--outline:hover {
+  border-color: #202329;
+}
+
+.hv3-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hv3-canvas-placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+.hv3-hero__about {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1.25rem, 4vw, 3rem);
+  right: clamp(1.25rem, 4vw, 3rem);
+  top: 50%;
+  width: auto;
+  max-width: 32rem;
+  transform: translateY(-50%);
+  margin-top: 1.25rem;
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hv3-hero__about {
+    right: 2.5rem;
+    max-width: none;
+    width: calc(100% - clamp(1.25rem, 4vw, 3rem) - 2.5rem);
+  }
+}
+
+.hv3-hero__about a,
+.hv3-hero__about button {
+  pointer-events: auto;
+}
+
+.hv3-about__label {
+  font-family: var(--font-heading, 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #123d80;
+  margin: 0 0 1.5rem;
+}
+
+.hv3-about__headline {
+  font-family: var(--font-heading, 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin: 0 0 1.5rem;
+  color: #202329;
+  max-width: 16ch;
+}
+
+.hv3-about__body {
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 32rem;
+  color: #202329;
+}
+
+.hv3-tail-spacer {
+  height: 40vh;
+}
+
+.zan-label__row {
+  display: flex;
+  align-items: center;
+}
+
+.zan-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #202329;
+  user-select: none;
+  position: relative;
+  z-index: 40;
+}
+
+.zan-label--lite {
+  font-size: 10px;
+}
+
+.zan-label__text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+
+.zan-label__line {
+  display: block;
+  height: 1px;
+  background: #202329;
+  flex-shrink: 0;
+}
+
+.zan-label__sub {
+  margin: 0.15rem 0 0;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: #4a505c;
+  white-space: nowrap;
+}
+
+.zan-label--ul {
+  flex-direction: row;
+}
+
+.zan-label--ul .zan-label__line {
+  width: 72px;
+  margin-right: 0.5rem;
+}
+
+.zan-label--ur {
+  flex-direction: row-reverse;
+}
+
+.zan-label--ur .zan-label__line {
+  width: 80px;
+  margin-left: 0.5rem;
+}
+
+.zan-label--right {
+  flex-direction: row-reverse;
+}
+
+.zan-label--right .zan-label__line {
+  width: 68px;
+  margin-left: 0.5rem;
+}
+
+.zan-label--ll {
+  flex-direction: row;
+}
+
+.zan-label--ll .zan-label__line {
+  width: 76px;
+  margin-right: 0.5rem;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .hv3-hero__text--enter {
+    animation: none;
+  }
+}
