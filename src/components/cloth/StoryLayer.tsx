@@ -1,10 +1,15 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useEffect, useRef } from 'react'
-import clsx from 'clsx'
-import { Link } from 'react-router-dom'
-import { Beat1PrecisionAssembly } from './Beat1PrecisionAssembly'
-import { scrollState } from './scrollState'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  Beat1EmblemFallbackStack,
+  Beat1EmblemSvg,
+  Beat1Tabs,
+  beat1StoryProgress,
+  updateBeat1ArtFixed,
+  type Beat1ArtRefs,
+} from './Beat1Emblems'
+import { scrollState, STORY_JOURNEY_START } from './scrollState'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -59,35 +64,6 @@ const BODY = 'text-[18px] leading-[1.55] text-[#4a4d54]'
 const MONO = "ui-monospace, 'SF Mono', Menlo, monospace"
 const EYEBROW = 'text-[11px] uppercase tracking-[0.16em] text-[#8a8d94]'
 
-function Beat1Pathways({ className }: { className?: string }) {
-  return (
-    <div className={clsx('mt-6 flex flex-wrap gap-6', className)}>
-      <Link to="/ai-solutions" className="group min-w-[9.5rem] max-w-[13rem]">
-        <span className="block text-[15px] font-semibold text-[#B51224] group-hover:underline">
-          AI Solutions (06) ↗
-        </span>
-        <span
-          className="mt-0.5 block text-[13px] text-[#4a4d54]"
-          style={{ fontFamily: "var(--font-body, 'Inter Variable', Inter, system-ui, sans-serif)" }}
-        >
-          What we build
-        </span>
-      </Link>
-      <Link to="/services" className="group min-w-[9.5rem] max-w-[13rem]">
-        <span className="block text-[15px] font-semibold text-[#123D80] group-hover:underline">
-          Services (09) ↗
-        </span>
-        <span
-          className="mt-0.5 block text-[13px] text-[#4a4d54]"
-          style={{ fontFamily: "var(--font-body, 'Inter Variable', Inter, system-ui, sans-serif)" }}
-        >
-          How we build it
-        </span>
-      </Link>
-    </div>
-  )
-}
-
 function seg(a: number, b: number, s: number): number {
   return Math.max(0, Math.min(1, (s - a) / (b - a)))
 }
@@ -133,6 +109,28 @@ function scalePts(pts: readonly [number, number][], scale: number): string {
 }
 
 type Variant = 'live' | 'fallback'
+
+function scrollToBeat1Third(third: number) {
+  const el = document.getElementById('what-we-do')
+  if (!el) return
+  const trigger = ScrollTrigger.getAll().find((t) => t.trigger === el)
+  if (!trigger) return
+  const beat1p = third / 3
+  const story = BEAT1[0] + beat1p * (BEAT1[1] - BEAT1[0])
+  const journey = story * (0.7 - STORY_JOURNEY_START) + STORY_JOURNEY_START
+  const target = trigger.start + (trigger.end - trigger.start) * journey
+  const startY = window.scrollY
+  const proxy = { y: startY }
+  gsap.to(proxy, {
+    y: target,
+    duration: 0.85,
+    ease: 'power2.inOut',
+    onUpdate: () => {
+      window.scrollTo(0, proxy.y)
+      ScrollTrigger.update()
+    },
+  })
+}
 
 function skipTourToPieces() {
   const el = document.getElementById('what-we-do')
@@ -190,8 +188,10 @@ function JourneySkipLink() {
 
 export function StoryLayer({ variant }: { variant: Variant }) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const beat1BackdropRef = useRef<HTMLDivElement>(null)
   const beat1SwatchWrapRef = useRef<HTMLDivElement>(null)
+  const beat1ArtRefs = useRef<Beat1ArtRefs>({ emblems: [null, null, null], lengthsReady: false })
+  const beat1TabTrackRef = useRef(0)
+  const [beat1Tab, setBeat1Tab] = useState(0)
   const beat23ArtWrapRef = useRef<HTMLDivElement>(null)
   const beat2ArtRef = useRef<SVGGElement>(null)
   const beat3ArtRef = useRef<SVGGElement>(null)
@@ -200,7 +200,7 @@ export function StoryLayer({ variant }: { variant: Variant }) {
   const b1EyebrowRef = useRef<HTMLParagraphElement>(null)
   const b1HeadRef = useRef<HTMLHeadingElement>(null)
   const b1BodyRef = useRef<HTMLParagraphElement>(null)
-  const b1LinksRef = useRef<HTMLDivElement>(null)
+  const b1TabsRef = useRef<HTMLDivElement>(null)
   const b2HeadRef = useRef<HTMLParagraphElement>(null)
   const b3HeadRef = useRef<HTMLParagraphElement>(null)
 
@@ -212,6 +212,11 @@ export function StoryLayer({ variant }: { variant: Variant }) {
   const seamBlueRef = useRef<SVGPolygonElement>(null)
   const outLineRef = useRef<SVGPolygonElement>(null)
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  const onBeat1Tab = useCallback((index: number) => {
+    setBeat1Tab(index)
+    scrollToBeat1Third(index)
+  }, [])
 
   useEffect(() => {
     if (variant !== 'live') return
@@ -236,9 +241,17 @@ export function StoryLayer({ variant }: { variant: Variant }) {
       if (b1EyebrowRef.current) b1EyebrowRef.current.style.opacity = String(b1Op)
       if (b1HeadRef.current) b1HeadRef.current.style.opacity = String(b1Op)
       if (b1BodyRef.current) b1BodyRef.current.style.opacity = String(b1Op * b1BodyIn)
-      if (b1LinksRef.current) b1LinksRef.current.style.opacity = String(b1Op * b1BodyIn)
+      if (b1TabsRef.current) b1TabsRef.current.style.opacity = String(b1Op * b1BodyIn)
       if (beat1SwatchWrapRef.current) beat1SwatchWrapRef.current.style.opacity = String(b1Op)
-      if (beat1BackdropRef.current) beat1BackdropRef.current.style.opacity = String(b1Op)
+
+      const beat1p = beat1StoryProgress(s, BEAT1)
+      if (beat1ArtRefs.current.lengthsReady) {
+        const { activeTab } = updateBeat1ArtFixed(beat1ArtRefs.current, beat1p)
+        if (activeTab !== beat1TabTrackRef.current) {
+          beat1TabTrackRef.current = activeTab
+          setBeat1Tab(activeTab)
+        }
+      }
 
       const b2In = seg(0.3, 0.34, s)
       const b2Out = 1 - seg(0.55, 0.58, s)
@@ -315,35 +328,24 @@ export function StoryLayer({ variant }: { variant: Variant }) {
   if (variant === 'fallback') {
     return (
       <div className="relative z-10 px-6 py-12 text-left">
-        <div
-          className="mb-16 max-w-3xl rounded-sm border border-[#202329]/12 bg-[#F7F7F4] px-4 py-5"
-          style={{
-            backgroundImage: `linear-gradient(rgba(32, 35, 41, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(32, 35, 41, 0.035) 1px, transparent 1px)`,
-            backgroundSize: '48px 48px',
-          }}
-        >
+        <div className="mb-16 max-w-3xl px-1 py-2">
           <p className={EYEBROW} style={{ fontFamily: MONO }}>
-            02 / WHAT WE DO
+            WHAT WE DO
           </p>
           <h2
             className={`mb-4 mt-3 max-w-[680px] ${HEADLINE}`}
             style={{ fontFamily: "var(--font-heading, 'Sora Variable', Sora, system-ui, sans-serif)" }}
           >
-            Intelligence is half the system.
-            <br />
-            <span style={{ color: 'rgba(32, 35, 41, 0.55)' }}>Engineering makes it survive.</span>
+            We build AI and software around how your business actually works.
           </h2>
           <p
             className={`max-w-[620px] ${BODY}`}
             style={{ fontFamily: "var(--font-body, 'Inter Variable', Inter, system-ui, sans-serif)" }}
           >
-            Off-the-shelf AI demos break inside real operations. Zeldapro pairs custom AI Solutions (what we build)
-            with production Services (how we build it).
+            AI that answers from your own data, runs routine tasks, and spots problems early. Planned, built, secured
+            and supported by one team.
           </p>
-          <Beat1Pathways />
-          <div className="mt-8">
-            <Beat1PrecisionAssembly variant="fallback" beat1Range={BEAT1} />
-          </div>
+          <Beat1EmblemFallbackStack />
         </div>
         <div className="mb-16 max-w-xl">
           <p
@@ -397,22 +399,6 @@ export function StoryLayer({ variant }: { variant: Variant }) {
   return (
     <>
       <div
-        ref={beat1BackdropRef}
-        className="pointer-events-none fixed left-0 right-0 z-[25]"
-        style={{
-          opacity: 0,
-          top: 'var(--nav-h, 64px)',
-          height: 'calc(100svh - var(--nav-h, 64px))',
-          backgroundColor: '#F7F7F4',
-          backgroundImage: `
-            linear-gradient(rgba(32, 35, 41, 0.035) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(32, 35, 41, 0.035) 1px, transparent 1px)
-          `,
-          backgroundSize: '48px 48px',
-        }}
-        aria-hidden
-      />
-      <div
         ref={rootRef}
         className="pointer-events-none fixed left-0 right-0 z-30"
         style={{ ...gridShellStyle, background: 'transparent' }}
@@ -428,7 +414,7 @@ export function StoryLayer({ variant }: { variant: Variant }) {
               className={EYEBROW}
               style={{ fontFamily: MONO, opacity: 0 }}
             >
-              02 / WHAT WE DO
+              WHAT WE DO
             </p>
             <h2
               ref={b1HeadRef}
@@ -438,9 +424,7 @@ export function StoryLayer({ variant }: { variant: Variant }) {
                 opacity: 0,
               }}
             >
-              Intelligence is half the system.
-              <br />
-              <span style={{ color: 'rgba(32, 35, 41, 0.55)' }}>Engineering makes it survive.</span>
+              We build AI and software around how your business actually works.
             </h2>
             <p
               ref={b1BodyRef}
@@ -450,11 +434,11 @@ export function StoryLayer({ variant }: { variant: Variant }) {
                 opacity: 0,
               }}
             >
-              Off-the-shelf AI demos break inside real operations. Zeldapro pairs custom AI Solutions (what we build)
-              with production Services (how we build it).
+              AI that answers from your own data, runs routine tasks, and spots problems early. Planned, built, secured
+              and supported by one team.
             </p>
-            <div ref={b1LinksRef} style={{ opacity: 0 }}>
-              <Beat1Pathways />
+            <div ref={b1TabsRef} className="pointer-events-auto" style={{ opacity: 0 }}>
+              <Beat1Tabs activeTab={beat1Tab} onSelect={onBeat1Tab} />
             </div>
           </div>
 
@@ -509,7 +493,7 @@ export function StoryLayer({ variant }: { variant: Variant }) {
             className="relative z-10 flex h-full min-h-[min(70svh,540px)] w-full flex-col justify-center"
             style={{ opacity: 0 }}
           >
-            <Beat1PrecisionAssembly variant="live" beat1Range={BEAT1} beat1Opacity={1} />
+            <Beat1EmblemSvg artRefs={beat1ArtRefs} />
           </div>
 
           <div
