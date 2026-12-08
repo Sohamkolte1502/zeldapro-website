@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV_THEME } from '../../data/navTheme'
 import { contactFormPath, contactTopicPath } from '../../utils/contactPaths'
 import { Container } from '../ui'
+import { HomeLogoLink } from './HomeLogoLink'
 import { Logo } from './Logo'
 import { MobileNavDrawer } from './MegaMenuPanel'
 
@@ -44,14 +45,13 @@ const primaryNavItems = [
   { to: '/services', label: 'Services' },
   { to: '/ai-solutions', label: 'AI Solutions' },
   { to: '/industries', label: 'Industries' },
-  { to: '/insights', label: 'Insights' },
   { to: contactTopicPath('careers'), label: 'Careers' },
 ] as const
 
 export function Navbar() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const cinematic = location.pathname === '/home-new'
+  const cinematic = location.pathname === '/'
   const chrome: NavChrome = cinematic ? 'cinematic' : 'default'
   const drawerLight = isLightNav || cinematic
 
@@ -75,17 +75,17 @@ export function Navbar() {
           aria-label="Primary"
           className="flex h-[var(--nav-h)] w-full items-center justify-between gap-3"
         >
-          <Link
-            to="/"
+          <HomeLogoLink
             className={clsx(
               'shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
               cinematic || isLightNav
                 ? 'focus-visible:outline-[#078BCB]'
                 : 'focus-visible:outline-electric-400',
             )}
+            onNavigate={() => setMobileOpen(false)}
           >
             <Logo />
-          </Link>
+          </HomeLogoLink>
 
           <ul className="hidden min-w-0 flex-1 items-center justify-center gap-0 lg:flex">
             {primaryNavItems.map((item) => (
@@ -134,7 +134,9 @@ export function Navbar() {
         light={drawerLight}
       >
         <div className="mb-6 flex items-center justify-between">
-          <Logo />
+          <HomeLogoLink onNavigate={() => setMobileOpen(false)}>
+            <Logo />
+          </HomeLogoLink>
           <button
             type="button"
             className={clsx(

@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './fonts.css';
 @import './home-new.css';
+@import './footer.css';
 
 @theme {
   --font-heading:
