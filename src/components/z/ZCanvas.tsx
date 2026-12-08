@@ -278,7 +278,7 @@ function StructureRig({
     return () => window.removeEventListener('pointermove', onMove)
   }, [mouseEnabled])
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     const p = progressRef.current?.p ?? 0
     if (scrollGroup.current) {
       const scale = THREE.MathUtils.lerp(1, 1.15, p)

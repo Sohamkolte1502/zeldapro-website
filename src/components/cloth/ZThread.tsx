@@ -806,7 +806,7 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
 
   return (
     <group ref={logoGroupRef}>
-      <line
+      <threeLine
         ref={chalkLineRef}
         geometry={chalkGeo}
         material={chalkMat}
@@ -875,7 +875,7 @@ export function ZThread({ pointerRef, onComplete }: ZThreadProps) {
               rotation={[Math.PI / 2, 0, 0]}
             />
           </group>
-          <line ref={tailLineRef} geometry={tailGeo} material={tailMatRed} renderOrder={3} />
+          <threeLine ref={tailLineRef} geometry={tailGeo} material={tailMatRed} renderOrder={3} />
         </>
       )}
     </group>

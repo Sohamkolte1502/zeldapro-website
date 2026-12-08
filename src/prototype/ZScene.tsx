@@ -269,7 +269,7 @@ function StructureRig({
     return () => window.removeEventListener('pointermove', onMove)
   }, [mouseEnabled])
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     const p = progressRef.current?.p ?? 0
     if (scrollGroup.current) {
       const scale = THREE.MathUtils.lerp(1, 1.15, p)
@@ -466,7 +466,7 @@ export function ZScene({
     onVisibleChange?.(visible)
   })
 
-  const dpr: [number, number] = [1, 1.5]
+  const dpr: [number, number] = [1, maxDpr]
 
   return (
     <div

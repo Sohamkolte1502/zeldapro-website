@@ -15,6 +15,7 @@ import {
   type RefObject,
 } from 'react'
 import * as THREE from 'three'
+import type { Line2, LineSegments2 } from 'three-stdlib'
 import { ZSoftGroundShadow } from './ZSoftGroundShadow'
 import {
   ALL_PIECES,
@@ -442,7 +443,7 @@ function HomeCross({
     () => [new THREE.Vector3(0, -arm, 0), new THREE.Vector3(0, arm, 0)],
     [],
   )
-  const lineRefs = useRef<(THREE.Line | null)[]>([null, null])
+  const lineRefs = useRef<(Line2 | LineSegments2 | null)[]>([null, null])
 
   useFrame(() => {
     const p = progressRef.current?.p ?? 0
@@ -502,7 +503,7 @@ function PieceNode({
 }: PieceNodeProps) {
   const rigRef = useRef<THREE.Group>(null)
   const groupRef = useRef<THREE.Group>(null)
-  const lineRef = useRef<THREE.Line>(null)
+  const lineRef = useRef<Line2 | LineSegments2>(null)
   const labelAnchorRef = useRef<THREE.Group>(null)
   const home = CENTROIDS[piece.id]
   const explode = EXPLODE[piece.id]
