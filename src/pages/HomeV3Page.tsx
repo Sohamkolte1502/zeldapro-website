@@ -2,6 +2,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { contactFormPath } from '../utils/contactPaths'
 import { Logo } from '../components/layout/Logo'
 import type { ProgressStore } from '../components/z/ZAnatomy'
 import './homeV3.css'
@@ -116,7 +117,7 @@ export default function HomeV3Page() {
     <div className="hv3-page">
       <header className="hv3-topbar">
         <Logo />
-        <Link to="/contact" className="hv3-topbar__contact">
+        <Link to={contactFormPath()} className="hv3-topbar__contact">
           Contact
         </Link>
       </header>
@@ -151,7 +152,7 @@ export default function HomeV3Page() {
                   <a href="/contact" className="hv3-btn hv3-btn--solid">
                     Explore our work
                   </a>
-                  <Link to="/contact" className="hv3-btn hv3-btn--outline">
+                  <Link to={contactFormPath()} className="hv3-btn hv3-btn--outline">
                     Talk to us
                   </Link>
                 </div>

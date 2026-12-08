@@ -2,6 +2,7 @@ import clsx from 'clsx'
 import { ArrowRight } from 'lucide-react'
 import { motion, type MotionValue } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { contactFormPath } from '../../../utils/contactPaths'
 import { getIndustryHeroImage } from './industryHeroImages'
 
 export type ResolveHeroImage = (slug: string) => string | null
@@ -93,7 +94,7 @@ function HeroContent({
   headline,
   description,
   breadcrumb,
-  contactHref = '/contact',
+  contactHref = contactFormPath(),
   curtainMotion,
 }: {
   headline: string
@@ -155,7 +156,7 @@ export function DetailHero({
   headline,
   description,
   breadcrumb,
-  contactHref = '/contact',
+  contactHref = contactFormPath(),
   resolveHeroImage = getIndustryHeroImage,
   curtainMotion,
   fillSticky = false,
@@ -167,7 +168,7 @@ export function DetailHero({
   return (
     <header
       className={clsx(
-        'dark-surface relative flex flex-col overflow-hidden bg-[#0B1424] text-on-dark',
+        'dark-surface relative flex flex-col overflow-hidden bg-brand-900 text-on-dark',
         heightClass,
       )}
     >

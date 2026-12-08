@@ -171,7 +171,7 @@ export default function HomeV5Page() {
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Link
-                  to="/contact"
+                  to="/contact#contact-form"
                   className="pointer-events-auto inline-flex items-center justify-center rounded-full bg-[#B51224] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#9a0f1f]"
                 >
                   Book a fitting

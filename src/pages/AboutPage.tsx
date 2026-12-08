@@ -1,11 +1,12 @@
-import { ArrowRight, Building2, MapPin } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import aboutCollaboration from '../assets/images/about-collaboration.png'
-import aboutHero from '../assets/images/about-hero.jpg'
 import { Seo } from '../components/layout/Seo'
-import { PageCta } from '../components/pages/PageCta'
+import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
+import { AboutCyeraHero } from '../components/pages/about/AboutCyeraHero'
+import { AboutFloatingGemsBand } from '../components/pages/about/AboutFloatingGemsBand'
 import { AboutScaleMarkers } from '../components/pages/about/AboutScaleMarkers'
-import { EnterprisePageHero } from '../components/pages/EnterprisePageHero'
+import '../styles/about-page.css'
 import { Container } from '../components/ui'
 import { company } from '../data'
 import {
@@ -13,7 +14,6 @@ import {
   aboutHighlights,
   aboutMetaFields,
   aboutPageMeta,
-  aboutRegisteredOffice,
   aboutWhoWeAre,
 } from '../data/aboutPage'
 
@@ -21,14 +21,11 @@ export default function AboutPage() {
   return (
     <>
       <Seo title="About Us" description={aboutPageMeta.seoDescription} />
-      <EnterprisePageHero
-        eyebrow={aboutPageMeta.eyebrow}
-        title={aboutPageMeta.title}
-        description={aboutPageMeta.subtitle}
-        backgroundImage={aboutHero}
-        fullViewport
-        imagePosition="72% center"
-      />
+      <div className="about-page">
+      <div className="about-cyera-fold overflow-x-hidden">
+        <AboutCyeraHero />
+        <AboutFloatingGemsBand />
+      </div>
 
       <AboutWhoWeAreSection />
 
@@ -54,7 +51,7 @@ export default function AboutPage() {
             {aboutHighlights.map((card) => (
               <div
                 key={card.title}
-                className="rounded-xl border border-electric-500/20 bg-gradient-to-br from-electric-500/[0.08] to-surface-0 px-5 py-5"
+                className="about-highlight-card rounded-xl border px-5 py-5 shadow-sm"
               >
                 <h2 className="font-heading text-base text-brand-950">{card.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">{card.body}</p>
@@ -100,9 +97,9 @@ export default function AboutPage() {
             {company.approachSteps.map((step, index) => (
               <li
                 key={step.slug}
-                className="relative rounded-2xl border border-line bg-surface-50 p-5"
+                className="about-approach-card relative rounded-2xl border border-line bg-surface-50 p-5"
               >
-                <span className="font-heading text-sm font-semibold text-electric-600">
+                <span className="about-approach-index font-heading text-sm font-semibold">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-2 font-heading text-base text-brand-950">{step.title}</h3>
@@ -123,15 +120,15 @@ export default function AboutPage() {
               <Link
                 key={pillar.href}
                 to={pillar.href}
-                className="group flex flex-col rounded-2xl border border-line bg-surface-0 p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-600"
+                className="about-pillar-card group flex flex-col rounded-2xl border border-line bg-surface-0 p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
-                <h3 className="font-heading text-lg text-brand-950 group-hover:text-electric-600">
+                <h3 className="about-pillar-card__title font-heading text-lg text-brand-950">
                   {pillar.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                <p className="about-pillar-card__body mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
                   {pillar.description}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-electric-600">
+                <span className="about-link-accent mt-4 inline-flex items-center gap-1 text-sm font-semibold">
                   Explore
                   <ArrowRight size={16} aria-hidden />
                 </span>
@@ -141,38 +138,15 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-brand-950 py-12 text-on-dark sm:py-14">
-        <Container className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <h2 className="font-heading text-2xl sm:text-3xl">Vision & mission</h2>
-            <p className="mt-4 leading-relaxed text-on-dark-muted">{company.vision}</p>
-            <p className="mt-4 leading-relaxed text-on-dark-muted">{company.mission}</p>
-          </div>
-          <div className="rounded-2xl border border-line-dark bg-brand-900/50 p-6">
-            <CorporateIdentityLabel />
-            <p className="mt-4 text-sm leading-relaxed text-on-dark-muted">
-              <Building2 className="mr-2 inline size-4 text-electric-400" aria-hidden />
-              Registered office
-            </p>
-            <p className="mt-2 text-sm text-on-dark">{aboutRegisteredOffice}</p>
-            <a
-              href="mailto:support@zeldapro.com"
-              className="mt-4 inline-block text-sm font-medium text-electric-400 underline underline-offset-2"
-            >
-              support@zeldapro.com
-            </a>
-          </div>
-        </Container>
-      </section>
-
-      <PageCta />
+      <HomeNewClosing />
+      </div>
     </>
   )
 }
 
 function AboutWhoWeAreSection() {
   return (
-    <section className="border-b border-line bg-surface-0 py-12 sm:py-16">
+    <section className="about-section-tint border-b border-line py-12 sm:py-16">
       <Container>
         <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
           <div className="order-2 lg:order-1">
@@ -188,7 +162,7 @@ function AboutWhoWeAreSection() {
             </div>
           </div>
           <div className="order-1 flex flex-col justify-center lg:order-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-electric-600">
+            <p className="about-eyebrow text-xs font-semibold uppercase tracking-[0.14em]">
               {aboutWhoWeAre.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-3xl text-brand-950 sm:text-4xl">
@@ -206,14 +180,5 @@ function AboutWhoWeAreSection() {
         </div>
       </Container>
     </section>
-  )
-}
-
-function CorporateIdentityLabel() {
-  return (
-    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-electric-400">
-      <MapPin size={14} aria-hidden />
-      Corporate identity
-    </p>
   )
 }

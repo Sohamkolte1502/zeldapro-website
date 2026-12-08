@@ -4,7 +4,7 @@ export const aboutPageMeta = {
   eyebrow: 'About Zeldapro',
   title: 'We do not just build technology. We build possibilities.',
   subtitle:
-    'Zeldapro Consultancy Private Limited is an enterprise AI and technology partner—connecting business ambition with engineering discipline across advisory, delivery, and product innovation.',
+    'Enterprise AI partner for advisory, engineering delivery, and product innovation.',
   seoDescription:
     'Who we are, how we work, and why enterprises choose Zeldapro for AI strategy, engineering, and digital products.',
 }

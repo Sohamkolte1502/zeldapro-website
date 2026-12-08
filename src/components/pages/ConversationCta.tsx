@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { company } from '../../data'
+import { contactFormPath } from '../../utils/contactPaths'
 import { Container } from '../ui'
 
 type ConversationCtaProps = {
@@ -12,10 +13,10 @@ type ConversationCtaProps = {
 export function ConversationCta({
   heading,
   buttonLabel,
-  contactTo = '/contact',
+  contactTo = contactFormPath(),
 }: ConversationCtaProps) {
   return (
-    <section className="dark-surface border-t border-line-dark bg-brand-900 text-on-dark">
+    <section className="zp-gradient-closing dark-surface border-t border-white/10">
       <Container className="flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center sm:py-14">
         <div>
           <h2 className="font-heading text-2xl text-on-dark sm:text-3xl">
@@ -27,7 +28,7 @@ export function ConversationCta({
         </div>
         <Link
           to={contactTo}
-          className="inline-flex items-center gap-2 rounded-md bg-electric-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-electric-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-400"
+          className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-brand-950 transition-colors hover:bg-white/92 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {buttonLabel}
           <ArrowRight size={18} aria-hidden />

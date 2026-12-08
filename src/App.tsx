@@ -9,6 +9,7 @@ import InnovationPage from './pages/InnovationPage'
 import SoftwarePage from './pages/SoftwarePage'
 import DesignPage from './pages/DesignPage'
 import HomePage from './pages/HomePage'
+import HomeNewPage from './pages/HomeNewPage'
 import IndustriesIndexPage from './pages/IndustriesIndexPage'
 import IndustryDetailPage from './pages/IndustryDetailPage'
 import InsightDetailPage from './pages/InsightDetailPage'
@@ -24,7 +25,6 @@ import TermsPage from './pages/TermsPage'
 const HomeV3Page = lazy(() => import('./pages/HomeV3Page'))
 const HomeV4Page = lazy(() => import('./pages/HomeV4Page'))
 const HomeV5Page = lazy(() => import('./pages/HomeV5Page'))
-
 function App() {
   return (
     <BrowserRouter>
@@ -56,6 +56,8 @@ function App() {
         />
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/home-new" element={<HomeNewPage />} />
+          <Route path="/home_new" element={<Navigate to="/home-new" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesIndexPage />} />
           <Route path="/services/:slug" element={<ServiceDetailPage />} />

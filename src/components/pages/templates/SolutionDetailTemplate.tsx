@@ -3,7 +3,7 @@ import { industryBySlug } from '../../../data'
 import { getDetailHeroCopy } from '../../../data/detailHeroCopy'
 import { contactSolutionsPath } from '../../../utils/contactPaths'
 import { servicesForSolution } from '../../../utils/relatedContent'
-import { PageCta } from '../PageCta'
+import { HomeNewClosing } from '../../../sections/home-new/HomeNewClosing'
 import { DetailPageCurtain } from '../detail/DetailPageCurtain'
 import { RelatedCarousel } from '../detail/RelatedCarousel'
 import { RelevantServicesOfferingsPanel } from '../detail/RelevantServicesOfferingsPanel'
@@ -76,6 +76,7 @@ export function SolutionDetailTemplate({ solution }: SolutionDetailTemplateProps
           parentLabel: 'AI Solutions',
           currentLabel: solution.title,
         },
+        contactHref: contactSolutionsPath(),
       }}
     >
       {sectionNavItems.length > 0 ? (
@@ -129,7 +130,7 @@ export function SolutionDetailTemplate({ solution }: SolutionDetailTemplateProps
         />
       ) : null}
 
-      <PageCta contactTo={contactSolutionsPath()} />
+      <HomeNewClosing />
     </DetailPageCurtain>
   )
 }

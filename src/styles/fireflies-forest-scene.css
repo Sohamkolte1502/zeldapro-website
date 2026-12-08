@@ -1,0 +1,241 @@
+/* Fireflies forest scene — opacity & transform only */
+
+.fireflies-forest-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  animation: ff-scene-fade-in 1s ease-out both;
+}
+
+.fireflies-forest-scene__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fireflies-forest-scene__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes ff-scene-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ff-wander-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  33% {
+    transform: translate(8px, -10px);
+  }
+
+  66% {
+    transform: translate(-6px, -18px);
+  }
+}
+
+@keyframes ff-wander-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-10px, -12px);
+  }
+}
+
+@keyframes ff-wander-c {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(6px, 6px);
+  }
+
+  75% {
+    transform: translate(-8px, -8px);
+  }
+}
+
+@keyframes ff-halo-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ff-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.ff-wander-a,
+.ff-wander-b,
+.ff-wander-c {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ff-wander-a {
+  animation: ff-wander-a 9s ease-in-out infinite;
+}
+
+.ff-wander-b {
+  animation: ff-wander-b 7s ease-in-out infinite;
+}
+
+.ff-wander-c {
+  animation: ff-wander-c 11s ease-in-out infinite;
+}
+
+.ff-wander-delay-0 {
+  animation-delay: 0s;
+}
+.ff-wander-delay-1 {
+  animation-delay: 0.8s;
+}
+.ff-wander-delay-2 {
+  animation-delay: 1.6s;
+}
+.ff-wander-delay-3 {
+  animation-delay: 2.4s;
+}
+.ff-wander-delay-4 {
+  animation-delay: 3.2s;
+}
+.ff-wander-delay-5 {
+  animation-delay: 1.2s;
+}
+.ff-wander-delay-6 {
+  animation-delay: 2s;
+}
+.ff-wander-delay-7 {
+  animation-delay: 3.6s;
+}
+
+.ff-halo-tw--1 {
+  animation: ff-halo-twinkle 3s ease-in-out infinite;
+}
+.ff-halo-tw--2 {
+  animation: ff-halo-twinkle 3s ease-in-out 0.4s infinite;
+}
+.ff-halo-tw--3 {
+  animation: ff-halo-twinkle 3s ease-in-out 0.9s infinite;
+}
+.ff-halo-tw--4 {
+  animation: ff-halo-twinkle 3s ease-in-out 1.3s infinite;
+}
+.ff-halo-tw--5 {
+  animation: ff-halo-twinkle 3s ease-in-out 1.8s infinite;
+}
+.ff-halo-tw--6 {
+  animation: ff-halo-twinkle 3s ease-in-out 2.2s infinite;
+}
+.ff-halo-tw--7 {
+  animation: ff-halo-twinkle 3s ease-in-out 0.6s infinite;
+}
+.ff-halo-tw--8 {
+  animation: ff-halo-twinkle 3s ease-in-out 2.6s infinite;
+}
+
+.ff-star--1 {
+  animation: ff-star-twinkle 3s ease-in-out infinite;
+}
+.ff-star--2 {
+  animation: ff-star-twinkle 3s ease-in-out 0.75s infinite;
+}
+.ff-star--3 {
+  animation: ff-star-twinkle 3s ease-in-out 1.5s infinite;
+}
+.ff-star--4 {
+  animation: ff-star-twinkle 3s ease-in-out 2.25s infinite;
+}
+
+.fireflies-forest-scene--paused .ff-wander-a,
+.fireflies-forest-scene--paused .ff-wander-b,
+.fireflies-forest-scene--paused .ff-wander-c,
+.fireflies-forest-scene--paused .ff-halo-tw--1,
+.fireflies-forest-scene--paused .ff-halo-tw--2,
+.fireflies-forest-scene--paused .ff-halo-tw--3,
+.fireflies-forest-scene--paused .ff-halo-tw--4,
+.fireflies-forest-scene--paused .ff-halo-tw--5,
+.fireflies-forest-scene--paused .ff-halo-tw--6,
+.fireflies-forest-scene--paused .ff-halo-tw--7,
+.fireflies-forest-scene--paused .ff-halo-tw--8,
+.fireflies-forest-scene--paused .ff-star--1,
+.fireflies-forest-scene--paused .ff-star--2,
+.fireflies-forest-scene--paused .ff-star--3,
+.fireflies-forest-scene--paused .ff-star--4 {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fireflies-forest-scene {
+    animation: none;
+    opacity: 1;
+  }
+
+  .ff-wander-a,
+  .ff-wander-b,
+  .ff-wander-c,
+  .ff-halo-tw--1,
+  .ff-halo-tw--2,
+  .ff-halo-tw--3,
+  .ff-halo-tw--4,
+  .ff-halo-tw--5,
+  .ff-halo-tw--6,
+  .ff-halo-tw--7,
+  .ff-halo-tw--8,
+  .ff-star--1,
+  .ff-star--2,
+  .ff-star--3,
+  .ff-star--4 {
+    animation: none !important;
+  }
+
+  .ff-halo-tw--1,
+  .ff-halo-tw--2,
+  .ff-halo-tw--3,
+  .ff-halo-tw--4,
+  .ff-halo-tw--5,
+  .ff-halo-tw--6,
+  .ff-halo-tw--7,
+  .ff-halo-tw--8 {
+    opacity: 0.75;
+  }
+
+  .ff-star--1,
+  .ff-star--2,
+  .ff-star--3,
+  .ff-star--4 {
+    opacity: 0.85;
+  }
+}

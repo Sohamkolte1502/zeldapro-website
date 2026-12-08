@@ -1,11 +1,12 @@
 import { Seo } from '../components/layout/Seo'
-import { CategoryPanelList } from '../components/category/CategoryPanelList'
-import { PageHeaderBand } from '../components/category/PageHeaderBand'
+import { CatalogCardGrid } from '../components/catalog/CatalogCardGrid'
+import { IndustriesCyeraHero } from '../components/catalog/IndustriesCyeraHero'
 import { Container } from '../components/ui'
 import { industries } from '../data'
-import { industriesHeaderImage } from '../utils/categoryHeaderImages'
+import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
+import '../styles/catalog-index.css'
+import '../styles/inner-theme.css'
 
-const TITLE = 'Industries'
 const DESCRIPTION =
   'We apply AI and modern engineering to the challenges that matter across complex, data-rich industries.'
 
@@ -22,21 +23,13 @@ export default function IndustriesIndexPage() {
         title="Industries"
         description="Domain understanding. Technology that moves business forward."
       />
-      <div className="overflow-x-hidden bg-[#F5F7FA] pb-16 sm:pb-20">
-        <PageHeaderBand
-          eyebrow="Industries"
-          title={TITLE}
-          description={DESCRIPTION}
-          backgroundImage={industriesHeaderImage}
-        />
-        <Container className="relative z-10 -mt-10 sm:-mt-12">
-          <CategoryPanelList
-            title="Industries"
-            items={items}
-            basePath="/industries"
-          />
+      <div className="zp-inner-page catalog-index catalog-index--industries overflow-x-hidden pb-16 sm:pb-20">
+        <IndustriesCyeraHero description={DESCRIPTION} />
+        <Container className="zp-inner-section-tint relative z-10 px-4 pt-10 sm:pt-12">
+          <CatalogCardGrid items={items} basePath="/industries" />
         </Container>
       </div>
+      <HomeNewClosing />
     </>
   )
 }

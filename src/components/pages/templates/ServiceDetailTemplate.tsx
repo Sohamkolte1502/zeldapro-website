@@ -5,7 +5,7 @@ import { getDetailHeroCopy } from '../../../data/detailHeroCopy'
 import { contactServicesPath } from '../../../utils/contactPaths'
 import { solutionsForService } from '../../../utils/relatedContent'
 import { Container, Reveal } from '../../ui'
-import { PageCta } from '../PageCta'
+import { HomeNewClosing } from '../../../sections/home-new/HomeNewClosing'
 import { DetailPageCurtain } from '../detail/DetailPageCurtain'
 import { RelatedCarousel } from '../detail/RelatedCarousel'
 import { DetailSection } from '../detail/DetailSection'
@@ -110,6 +110,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
           parentLabel: 'Services',
           currentLabel: service.title,
         },
+        contactHref: contactServicesPath(service.slug),
       }}
     >
       {sectionNavItems.length > 0 ? (
@@ -148,7 +149,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
         </DetailSection>
       ) : null}
 
-      <PageCta contactTo={contactServicesPath(service.slug)} />
+      <HomeNewClosing />
     </DetailPageCurtain>
   )
 }

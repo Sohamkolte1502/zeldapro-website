@@ -272,7 +272,10 @@ export default function BlueprintSheet({ blueprint: bp, activeId, onActive }: Pr
               <dd>Illustrative example</dd>
             </div>
           </dl>
-          <Link className="bp-cta" to={`/contact?blueprint=${bp.id}`}>
+          <Link
+            className="bp-cta"
+            to={`/contact?blueprint=${bp.id}#contact-form`}
+          >
             Send this blueprint to Zeldapro →
           </Link>
         </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { contactFormPath } from '../utils/contactPaths'
 import BlueprintSheet from '../components/blueprint/BlueprintSheet'
 import { BLUEPRINTS, matchBlueprint } from '../data/blueprints'
 import logoUrl from '../assets/logo/logo-new.png.png'
@@ -39,7 +40,7 @@ export default function HomeV4Page() {
         <Link to="/" aria-label="Zeldapro home">
           <img className="hv4-logo" src={logoUrl} alt="Zeldapro" />
         </Link>
-        <Link className="hv4-top-link" to="/contact">
+        <Link className="hv4-top-link" to={contactFormPath()}>
           Contact
         </Link>
       </header>

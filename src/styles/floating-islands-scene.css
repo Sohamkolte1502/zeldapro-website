@@ -1,0 +1,169 @@
+/* Floating islands hero scene — opacity & transform only */
+
+.floating-islands-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  animation: fi-scene-fade-in 1s ease-out both;
+}
+
+.floating-islands-scene__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.floating-islands-scene__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes fi-scene-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fi-island-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes fi-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fi-thread-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes fi-crystal-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+.fi-island-1 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fi-island-bob 7s ease-in-out infinite;
+}
+
+.fi-island-2 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fi-island-bob 9s ease-in-out 1.5s infinite;
+}
+
+.fi-island-3 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fi-island-bob 8s ease-in-out 3s infinite;
+}
+
+.fi-island-4 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fi-island-bob 9s ease-in-out 1.5s infinite;
+}
+
+.fi-star-1 {
+  animation: fi-star-twinkle 3s ease-in-out infinite;
+}
+
+.fi-star-2 {
+  animation: fi-star-twinkle 3s ease-in-out 1s infinite;
+}
+
+.fi-star-3 {
+  animation: fi-star-twinkle 3s ease-in-out 2s infinite;
+}
+
+.fi-thread {
+  animation: fi-thread-flow 1.4s linear infinite;
+}
+
+.fi-crystal-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fi-crystal-pulse 4s ease-in-out infinite;
+}
+
+.floating-islands-scene--paused .fi-island-1,
+.floating-islands-scene--paused .fi-island-2,
+.floating-islands-scene--paused .fi-island-3,
+.floating-islands-scene--paused .fi-island-4,
+.floating-islands-scene--paused .fi-star-1,
+.floating-islands-scene--paused .fi-star-2,
+.floating-islands-scene--paused .fi-star-3,
+.floating-islands-scene--paused .fi-thread,
+.floating-islands-scene--paused .fi-crystal-glow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-islands-scene {
+    animation: none;
+    opacity: 1;
+  }
+
+  .fi-island-1,
+  .fi-island-2,
+  .fi-island-3,
+  .fi-island-4,
+  .fi-star-1,
+  .fi-star-2,
+  .fi-star-3,
+  .fi-thread,
+  .fi-crystal-glow {
+    animation: none !important;
+  }
+
+  .fi-star-1,
+  .fi-star-2,
+  .fi-star-3 {
+    opacity: 0.85;
+  }
+
+  .fi-crystal-glow {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+}

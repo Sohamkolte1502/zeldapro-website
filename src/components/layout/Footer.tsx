@@ -5,6 +5,7 @@ import {
   type ContactHref,
   type SocialContactHref,
 } from '../../data'
+import { contactFormPath, contactTopicPath } from '../../utils/contactPaths'
 import { Container } from '../ui'
 import { Logo } from './Logo'
 
@@ -65,7 +66,7 @@ function ContactLine({ item }: { item: ContactHref }) {
     return (
       <a
         href={item.href}
-        className={footerLink}
+        className={`${footerLink} block`}
         {...(item.href.startsWith('http')
           ? { target: '_blank', rel: 'noopener noreferrer' }
           : {})}
@@ -74,7 +75,7 @@ function ContactLine({ item }: { item: ContactHref }) {
       </a>
     )
   }
-  return <span className={footerLink}>{item.label}</span>
+  return <span className={`${footerLink} block`}>{item.label}</span>
 }
 
 const DISPLAY_YEAR = 2026
@@ -82,7 +83,8 @@ const DISPLAY_YEAR = 2026
 const companyLinks = [
   { to: '/about', label: 'About Us' },
   { to: '/insights', label: 'Insights' },
-  { to: '/contact', label: 'Contact' },
+  { to: contactTopicPath('careers'), label: 'Careers' },
+  { to: contactFormPath(), label: 'Contact' },
 ] as const
 
 const capabilityLinks = [
@@ -110,7 +112,7 @@ export function Footer() {
               {company.tagline}
             </p>
             <Link
-              to="/contact"
+              to={contactFormPath()}
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-electric-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-electric-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-400"
             >
               Talk to our experts

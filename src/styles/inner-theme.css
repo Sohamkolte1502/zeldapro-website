@@ -1,0 +1,282 @@
+/**
+ * Senior-grade inner theme: charcoal prose + CTA spectrum in micro-surfaces only.
+ * Spectrum = blue → violet → pink (same stops as closing CTA), never on body copy.
+ */
+
+.zp-inner-page,
+.about-page {
+  --color-brand-950: var(--zp-prose-heading);
+  --color-ink: var(--zp-prose-heading);
+  --color-ink-muted: var(--zp-prose-body);
+  --color-ink-subtle: var(--zp-prose-muted);
+  --zp-ink: var(--zp-prose-heading);
+  --cat-navy: var(--zp-prose-heading);
+  --cat-body: var(--zp-prose-body);
+  background: var(--zp-canvas);
+  color: var(--zp-prose-heading);
+}
+
+.zp-inner-page .inner-hero,
+.about-page .inner-hero {
+  background: var(--zp-closing-gradient);
+}
+
+.zp-inner-page .inner-hero__grain,
+.about-page .inner-hero__grain {
+  opacity: 0;
+}
+
+.zp-inner-section-tint {
+  background: color-mix(in srgb, var(--zp-canvas) 97%, var(--zp-cta-violet) 3%);
+}
+
+/* Micro label — full combination in one line of caps only */
+.zp-inner-eyebrow,
+.about-eyebrow {
+  background: var(--zp-accent-spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Action links — charcoal; spectrum underline grows on hover */
+.zp-inner-link-accent,
+.about-link-accent,
+.zp-inner-page .catalog-card__cta {
+  color: var(--zp-prose-heading);
+  text-decoration: none;
+  background-image: var(--zp-accent-spectrum);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition:
+    background-size 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+}
+
+.zp-inner-link-accent:hover,
+.about-link-accent:hover,
+.zp-inner-page .catalog-card:hover .catalog-card__cta {
+  color: var(--zp-prose-heading);
+  background-size: 100% 2px;
+}
+
+.catalog-index--services .catalog-card__cta,
+.catalog-index--solutions .catalog-card__cta,
+.catalog-index--industries .catalog-card__cta {
+  color: #000000;
+}
+
+.catalog-index--services .catalog-card:hover .catalog-card__cta,
+.catalog-index--solutions .catalog-card:hover .catalog-card__cta,
+.catalog-index--industries .catalog-card:hover .catalog-card__cta {
+  color: #000000;
+}
+
+.zp-inner-highlight-card,
+.about-highlight-card {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--zp-border);
+  background: var(--zp-card);
+}
+
+.zp-inner-highlight-card::before,
+.about-highlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  right: 0;
+  height: 1px;
+  background: var(--zp-accent-spectrum);
+  opacity: 0.55;
+}
+
+.zp-inner-approach-index,
+.about-approach-index {
+  background: var(--zp-accent-spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zp-inner-approach-card,
+.about-approach-card {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--zp-border);
+  background: var(--zp-card);
+}
+
+.zp-inner-approach-card::before,
+.about-approach-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--zp-accent-spectrum);
+  opacity: 0.65;
+}
+
+.zp-inner-pillar-card,
+.about-pillar-card {
+  position: relative;
+  transition: box-shadow 0.28s ease;
+}
+
+.zp-inner-pillar-card::before,
+.about-pillar-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--zp-accent-spectrum);
+  opacity: 0;
+  transform: scaleY(0.6);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+
+.zp-inner-pillar-card:hover,
+.about-pillar-card:hover {
+  box-shadow: 0 12px 32px rgb(22 24 29 / 0.06);
+}
+
+.zp-inner-pillar-card:hover::before,
+.about-pillar-card:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.zp-inner-pillar-card:focus-visible,
+.about-pillar-card:focus-visible {
+  outline: 2px solid var(--zp-cta-violet);
+  outline-offset: 2px;
+}
+
+.zp-inner-featured-panel {
+  background: var(--zp-cta-ink);
+  color: #ffffff;
+}
+
+.zp-inner-featured-panel .zp-inner-link-accent {
+  color: #ffffff;
+  background-image: linear-gradient(90deg, #ffffff, var(--zp-red-soft));
+}
+
+.zp-inner-featured-panel .zp-inner-link-accent:hover {
+  background-size: 100% 2px;
+}
+
+.zp-inner-page .catalog-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--zp-card);
+}
+
+.zp-inner-page .catalog-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--zp-accent-spectrum);
+  opacity: 0.5;
+}
+
+.zp-inner-page .catalog-card:hover {
+  border-color: var(--zp-border);
+  box-shadow: 0 16px 40px rgb(22 24 29 / 0.07);
+}
+
+.zp-inner-tab-active {
+  position: relative;
+  border-color: var(--zp-border);
+  background: var(--zp-card);
+  color: var(--zp-prose-heading);
+}
+
+.zp-inner-tab-active::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--zp-accent-spectrum);
+}
+
+.zp-inner-tab-idle:hover {
+  border-color: color-mix(in srgb, var(--zp-cta-violet) 35%, var(--zp-border));
+  color: var(--zp-prose-heading);
+}
+
+.zp-inner-article-card {
+  position: relative;
+  background: var(--zp-card);
+}
+
+.zp-inner-article-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--zp-accent-spectrum);
+  opacity: 0;
+  transform: scaleY(0.55);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+
+.zp-inner-article-card:hover {
+  box-shadow: 0 12px 32px rgb(22 24 29 / 0.06);
+}
+
+.zp-inner-article-card:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.zp-inner-article-card:hover .zp-inner-article-card__title {
+  background: var(--zp-accent-spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zp-list-check {
+  display: flex;
+  height: 1.75rem;
+  width: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--zp-border);
+  background: var(--zp-card);
+  color: var(--zp-prose-heading);
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.group:hover .zp-list-check {
+  border-color: transparent;
+  background: var(--zp-accent-spectrum);
+  color: #ffffff;
+}
+
+.zp-inner-dark-card__accent,
+.about-scale-card__accent {
+  height: 2px;
+  background: var(--zp-accent-spectrum);
+}

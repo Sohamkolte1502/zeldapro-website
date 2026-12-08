@@ -1,3 +1,42 @@
+## 2026-12-08 — About page Cyera-style fold
+
+- Replaced full-viewport gradient `InnerPageHero` (mountain scene) with light `#f9f8f4` editorial hero: large mixed-weight heading, subtitle, dark Contact CTA; gems band tucked directly underneath in `about-cyera-fold`.
+
+## 2026-12-08 — Careers split-card hero (AI Solutions layout)
+
+- `/contact/careers`: Cyera-style `catalog-split-hero` — 34% original `careers-door-landscape.png` (unfiltered), clipped door open animation; 66% content card; breadcrumb in hero padding.
+
+## 2026-12-08 — Catalog split heroes (Services + AI Solutions)
+
+- Shared `catalog-split-hero.css` + Cyera layout (31.6% art, viewport height, scaled type). Services: slab SVG; AI Solutions: node-network art from Cyera template folder. `SolutionsCyeraHero`, `SolutionsHeroIllustration`.
+
+## 2026-12-07 — Inner hero illustration + copy polish
+
+- Clouds: semi-transparent fills, light stroke, drop shadow; corner placement only. Scene radial glow + art drop shadow; stroked layers on services/about. Hero copy block unified in one centered column with scrim, balance, and consistent eyebrow/title/description scale.
+
+## 2026-12-07 — Inner illustration heroes: full viewport
+
+- `InnerPageHero` + `inner-hero.css`: `--viewport` shell (`min-height: calc(100svh - var(--nav-h))`), flex layout with larger stage and copy anchored at bottom. Applies to Services/Solutions/Industries, About, Insights, Contact, Careers. Detail photo heroes unchanged (`StickyHero` already full height).
+
+## 2026-12-07 — Inner pages: spectrum micro-accents (senior-design pass)
+
+- `--zp-accent-spectrum`, `--zp-prose-heading/body/muted` in `globals.css` (hex from existing CTA stops only).
+- `inner-theme.css`: charcoal body/headings; combination appears on eyebrows (gradient text), link underlines, 1px card rules, tab rail, pillar/article hover bars, scale stat hover — not flat red/blue fills.
+- `about-page.css` aligned to shared tokens; catalog hovers neutral shadow; wire icons charcoal stroke + violet/accent nodes.
+
+## 2026-12-07 — Site-wide theme from `/home-new` (Cyera usage pattern)
+
+- `:root` tokens `--zp-*` (canvas, navy, blue, red accents, hero + closing gradients) and utilities `.zp-gradient-hero`, `.zp-gradient-closing`, `.zp-section-tint` in `globals.css`. Tailwind `@theme` brand/electric/surface/ink remapped to the same values.
+- Inner illustration heroes use `--zp-hero-gradient` (same sky as `/home-new` hero). Index/marketing closings use `HomeNewClosing` / `zp-gradient-closing`; detail templates use gradient `PageCta`.
+- Removed per-catalog pastel canvases (peach/lavender/mint). Nav/mega link blues → `--zp-blue`; active indicator → `--zp-red`.
+
+## 2026-12-02 — /home-new (Cyera-inspired, Zeldapro content)
+
+- New route `/home-new` only. Story: hero, problem, turn, capabilities, advantage tabs, four-step journey, qualitative outcomes, resources, closing band. Shared Navbar/Footer stay on other routes.
+- On `/home-new` the bar is full-width and transparent over the navy hero, then solid `#081d29` after scroll or when a menu is open. Contact is a white pill. Mega panel uses the dark surface on this route only.
+- Palette stays brand navy `#081d29`, teal, and sky. Motion: hero parallax, R3F point field, GSAP diagram draw, tab and journey timers, Framer reveals. `prefers-reduced-motion` disables those.
+- Dropped Cyera announcement, news rail, logos, stories, badges, and statistics. Careers added to the footer company column.
+
 ## 2026-11-22 — Detail pages: TCS hero, curtain, Let&apos;s talk form
 
 - **Services / AI Solutions / Industries** detail: removed `BreadcrumbBar` strip (second nav). Hero is full-bleed image + gradient, breadcrumb trail on hero, headline/summary from data; **Let&apos;s talk** → topic contact routes (same as prior Get in touch / `PageCta`). **`DetailPageCurtain`** + `StickyHero` scroll-over reveal (md+). No inline form under hero.
@@ -280,3 +319,14 @@
 - **Carevie home:** `CarevieHomeSection` — product headline from data, four verified capabilities, overview visual, `/carevie` + `carevie.in` CTAs (no placeholder screen grid).
 - **Home interactivity (pass 2):** Services bento (12-col, featured pair), solutions horizontal snap carousel, industries chip explorer + detail panel, Carevie selectable capabilities, hero jump chips, About overlaps hero; scroll section before Carevie.
 - **Home premium (pass 3):** `HeroIntelligenceScene` (glass + network), split hero typography; services **stage** with real hero imagery; solutions **alternating editorial rows** with photos; industries **cinematic panel**; Carevie **device cascade**; section tone accents + tighter vertical rhythm.
+
+## 2026-12-04 — Contact hub hero + unified form
+
+- `/contact` hero: shared `InnerPageHero` + `ContactMessageSceneSvg` (680×280, inline clouds), full-bleed aqua gradient; unified split contact form with navy aside.
+- Topic tiles removed; single `#contact-form` card with “I'm looking for” dropdown + existing topic forms (`ContactHubFormSection`, hub field styling).
+- Site CTAs → `/contact#contact-form` via `contactFormPath()`; legacy `/contact/:topic` (non-careers) redirects to hub with `?topic=`.
+
+## 2026-12-08 — Contact Cyera-style hero
+
+- `/contact`: rounded panel; left white “Contact us” copy; right white card with existing `ContactHubFormSection` (`layout="hero"`).
+- Full-section `contact-lowpoly-landscape.jpg` (`cover`, grain + atmospheric overlays); Cyera proportions; form logic unchanged; closing CTA below unchanged.
