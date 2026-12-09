@@ -1,6 +1,10 @@
 import clsx from 'clsx'
-import { type ReactNode } from 'react'
+import { useReducedMotion } from 'framer-motion'
+import { useRef, type ReactNode } from 'react'
 import heroBg from '../../assets/hero.png'
+import { InnerHeroBackdrop } from '../inner-hero/InnerHeroBackdrop'
+import type { InnerHeroScene } from '../inner-hero/innerHeroConfig'
+import { useInnerHeroAnimation } from '../inner-hero/useInnerHeroAnimation'
 import { Container } from '../ui'
 import { ContactBreadcrumb } from './ContactBreadcrumb'
 
@@ -11,9 +15,59 @@ type ContactBannerProps = {
   breadcrumbCurrent?: string
   backgroundSrc?: string
   className?: string
+  innerHeroScene?: InnerHeroScene
 }
 
-export function ContactBanner({
+export function ContactBanner(props: ContactBannerProps) {
+  if (props.innerHeroScene) {
+    return <ContactBannerScene {...props} scene={props.innerHeroScene} />
+  }
+  return <ContactBannerClassic {...props} />
+}
+
+function ContactBannerScene({
+  heading,
+  breadcrumbLinkHub = true,
+  breadcrumbCurrent,
+  className,
+  scene,
+}: ContactBannerProps & { scene: InnerHeroScene }) {
+  const shellRef = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const paused = useInnerHeroAnimation(shellRef, scene, reduce)
+
+  return (
+    <section
+      className={clsx('relative px-4 pb-6 pt-6 sm:px-6 sm:pt-8', className)}
+    >
+      <Container>
+        <div
+          ref={shellRef}
+          className={clsx(
+            'relative min-h-[clamp(18rem,44vw,24rem)] overflow-hidden rounded-3xl',
+            'shadow-[0_16px_40px_rgb(11_31_92/0.1)]',
+            paused && 'inner-hero--paused',
+          )}
+        >
+          <InnerHeroBackdrop scene={scene} />
+          <div className="relative flex h-full min-h-[inherit] flex-col justify-between p-6 sm:p-10 lg:p-12">
+            <ContactBreadcrumb
+              linkHub={breadcrumbLinkHub}
+              current={breadcrumbCurrent}
+              tone="light"
+            />
+            <div className="flex flex-1 flex-col items-center justify-end gap-4 pb-2 text-center sm:gap-6 sm:pb-4">
+              <div className="h-[clamp(6.5rem,20vw,9.5rem)] w-full shrink-0" aria-hidden />
+              <div className="text-[#0B1F5C]">{heading}</div>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function ContactBannerClassic({
   variant,
   heading,
   breadcrumbLinkHub = true,

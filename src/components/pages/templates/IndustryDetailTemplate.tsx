@@ -19,7 +19,7 @@ import {
 import { getDetailHeroCopy } from '../../../data/detailHeroCopy'
 import { contactIndustryPath } from '../../../utils/contactPaths'
 import { Container, Reveal } from '../../ui'
-import { PageCta } from '../PageCta'
+import { HomeNewClosing } from '../../../sections/home-new/HomeNewClosing'
 import { DetailPageCurtain } from '../detail/DetailPageCurtain'
 import { RelatedCarousel } from '../detail/RelatedCarousel'
 import { RelevantServicesOfferingsPanel } from '../detail/RelevantServicesOfferingsPanel'
@@ -175,6 +175,7 @@ export function IndustryDetailTemplate({ industry }: IndustryDetailTemplateProps
           parentLabel: 'Industries',
           currentLabel: industry.title,
         },
+        contactHref: contactIndustryPath(),
       }}
     >
       <SectionNav items={[...sectionNavItems]} />
@@ -227,7 +228,7 @@ export function IndustryDetailTemplate({ industry }: IndustryDetailTemplateProps
         />
       ) : null}
 
-      <PageCta contactTo={contactIndustryPath()} />
+      <HomeNewClosing />
     </DetailPageCurtain>
   )
 }

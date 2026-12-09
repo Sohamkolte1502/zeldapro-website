@@ -4,16 +4,21 @@ import { type FormEvent, useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { services } from '../../data'
 import type { ContactTopic } from '../../data/contactTopics'
-import { contactTopicPath } from '../../utils/contactPaths'
+import { contactHubPath, contactTopicPath } from '../../utils/contactPaths'
 import {
   contactFieldClass,
+  contactHubFieldClass,
   ContactFieldShell,
+  ContactHubSelectWrap,
   ContactToggleSwitch,
 } from './contactFormShared'
 
 type ContactFormProps = {
   topic: ContactTopic
   initialServiceSlug?: string
+  variant?: 'default' | 'hub'
+  /** When false (hub embed), skip outer form card chrome. */
+  shell?: boolean
 }
 
 type FieldKey =
@@ -41,7 +46,15 @@ function resolveInitialService(slug?: string): string {
   return valid ? slug : SERVICE_OTHER
 }
 
-export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
+export function ContactForm({
+  topic,
+  initialServiceSlug,
+  variant = 'default',
+  shell = true,
+}: ContactFormProps) {
+  const hub = variant === 'hub'
+  const fieldClass = hub ? contactHubFieldClass : contactFieldClass
+  const fieldLayout = hub ? 'stacked' : 'floating'
   const formId = useId()
   const statusId = `${formId}-status`
   const options = useMemo(() => serviceOptions(), [])
@@ -148,11 +161,32 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
   if (submitted) {
     return (
       <div
-        className="max-w-3xl rounded-2xl border border-line bg-surface-0 p-8 shadow-md sm:p-10"
+        className={clsx(
+          !hub && 'max-w-3xl rounded-2xl border border-line bg-surface-0 p-8 shadow-md sm:p-10',
+          hub && 'pt-2',
+        )}
         role="status"
         aria-live="polite"
       >
-        <h2 className="font-heading text-2xl text-brand-950 sm:text-3xl">
+        {hub ? (
+          <div className="contact-hub-success__icon" aria-hidden>
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path
+                d="M5 11.5 L9 15.5 L17 7.5"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+        ) : null}
+        <h2
+          className={clsx(
+            'font-heading text-2xl text-brand-950 sm:text-3xl',
+            hub && 'mt-4',
+          )}
+        >
           Thank you for reaching out
         </h2>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
@@ -160,7 +194,7 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
           representative will follow up using the details you provided.
         </p>
         <Link
-          to={contactTopicPath(topic.slug)}
+          to={hub ? contactHubPath() : contactTopicPath(topic.slug)}
           className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-electric-600 underline decoration-electric-500/40 underline-offset-4 hover:text-electric-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-600"
         >
           Submit another request
@@ -172,18 +206,31 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
 
   return (
     <form
-      className="max-w-3xl rounded-2xl border border-line bg-white p-6 shadow-md sm:p-8 sm:shadow-lg"
+      className={clsx(
+        hub
+          ? shell
+            ? 'contact-hub-form__card max-w-none border-0 p-0 shadow-none'
+            : 'contact-hub-form__inner relative'
+          : 'max-w-3xl rounded-2xl border border-line bg-white p-6 shadow-md sm:p-8 sm:shadow-lg',
+      )}
       onSubmit={handleSubmit}
       noValidate
       aria-describedby={submitError ? statusId : undefined}
     >
       <HoneypotField value={honeypot} onChange={setHoneypot} />
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div
+        className={clsx(
+          hub
+            ? 'contact-hub-form__grid contact-hub-form__grid--2'
+            : 'grid gap-5 sm:grid-cols-2',
+        )}
+      >
         <ContactFieldShell
           id={`${formId}-name`}
           label="Name"
           required
+          layout={fieldLayout}
           error={touched ? errors.name : undefined}
         >
           <input
@@ -194,7 +241,7 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
             required
             value={values.name}
             onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-            className={contactFieldClass}
+            className={fieldClass}
             aria-invalid={touched && !!errors.name}
             aria-describedby={
               touched && errors.name ? `${formId}-name-error` : undefined
@@ -206,6 +253,7 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
           id={`${formId}-company`}
           label="Company"
           required
+          layout={fieldLayout}
           error={touched ? errors.company : undefined}
         >
           <input
@@ -218,7 +266,7 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
             onChange={(e) =>
               setValues((v) => ({ ...v, company: e.target.value }))
             }
-            className={contactFieldClass}
+            className={fieldClass}
             aria-invalid={touched && !!errors.company}
             aria-describedby={
               touched && errors.company ? `${formId}-company-error` : undefined
@@ -230,6 +278,7 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
           id={`${formId}-email`}
           label="Business email"
           required
+          layout={fieldLayout}
           error={touched ? errors.email : undefined}
         >
           <input
@@ -240,7 +289,7 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
             required
             value={values.email}
             onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
-            className={contactFieldClass}
+            className={fieldClass}
             aria-invalid={touched && !!errors.email}
             aria-describedby={
               touched && errors.email ? `${formId}-email-error` : undefined
@@ -248,7 +297,11 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
           />
         </ContactFieldShell>
 
-        <ContactFieldShell id={`${formId}-phone`} label="Phone">
+        <ContactFieldShell
+          id={`${formId}-phone`}
+          label="Phone"
+          layout={fieldLayout}
+        >
           <input
             id={`${formId}-phone`}
             name="phone"
@@ -256,76 +309,157 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
             autoComplete="tel"
             value={values.phone}
             onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
-            className={contactFieldClass}
+            className={fieldClass}
           />
         </ContactFieldShell>
       </div>
 
-      <div className="mt-5">
-        <ContactFieldShell
-          id={`${formId}-service`}
-          label="Service of interest"
-          required
-          error={touched ? errors.service : undefined}
-        >
-          <select
-            id={`${formId}-service`}
-            name="service"
-            required
-            value={values.service}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, service: e.target.value }))
-            }
-            className={clsx(contactFieldClass, 'appearance-none pr-10')}
-            aria-invalid={touched && !!errors.service}
-            aria-describedby={
-              touched && errors.service ? `${formId}-service-error` : undefined
-            }
-          >
-            <option value="" disabled>
-              Select…
-            </option>
-            {options.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        </ContactFieldShell>
-      </div>
+      {hub ? (
+        <div className="contact-hub-form__grid contact-hub-form__grid--2">
+          <div className="contact-hub-form__span-2">
+            <ContactFieldShell
+              id={`${formId}-service`}
+              label="Service of interest"
+              required
+              layout={fieldLayout}
+              error={touched ? errors.service : undefined}
+            >
+              <ContactHubSelectWrap>
+                <select
+                  id={`${formId}-service`}
+                  name="service"
+                  required
+                  value={values.service}
+                  onChange={(e) =>
+                    setValues((v) => ({ ...v, service: e.target.value }))
+                  }
+                  className={clsx(fieldClass, 'contact-hub-field--select')}
+                  aria-invalid={touched && !!errors.service}
+                  aria-describedby={
+                    touched && errors.service
+                      ? `${formId}-service-error`
+                      : undefined
+                  }
+                >
+                  <option value="" disabled>
+                    Select…
+                  </option>
+                  {options.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </ContactHubSelectWrap>
+            </ContactFieldShell>
+          </div>
+          <div className="contact-hub-form__span-2">
+            <ContactFieldShell
+              id={`${formId}-message`}
+              label="Message"
+              required
+              layout={fieldLayout}
+              error={touched ? errors.message : undefined}
+            >
+              <textarea
+                id={`${formId}-message`}
+                name="message"
+                rows={5}
+                required
+                value={values.message}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, message: e.target.value }))
+                }
+                className={clsx(fieldClass, 'contact-hub-field--area')}
+                aria-invalid={touched && !!errors.message}
+                aria-describedby={
+                  touched && errors.message
+                    ? `${formId}-message-error`
+                    : undefined
+                }
+              />
+            </ContactFieldShell>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="mt-5">
+            <ContactFieldShell
+              id={`${formId}-service`}
+              label="Service of interest"
+              required
+              layout={fieldLayout}
+              error={touched ? errors.service : undefined}
+            >
+              <select
+                id={`${formId}-service`}
+                name="service"
+                required
+                value={values.service}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, service: e.target.value }))
+                }
+                className={clsx(fieldClass, 'appearance-none pr-10')}
+                aria-invalid={touched && !!errors.service}
+                aria-describedby={
+                  touched && errors.service
+                    ? `${formId}-service-error`
+                    : undefined
+                }
+              >
+                <option value="" disabled>
+                  Select…
+                </option>
+                {options.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </ContactFieldShell>
+          </div>
+          <div className="mt-5">
+            <ContactFieldShell
+              id={`${formId}-message`}
+              label="Message"
+              required
+              layout={fieldLayout}
+              error={touched ? errors.message : undefined}
+            >
+              <textarea
+                id={`${formId}-message`}
+                name="message"
+                rows={5}
+                required
+                value={values.message}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, message: e.target.value }))
+                }
+                className={clsx(fieldClass, 'resize-y min-h-[8rem]')}
+                aria-invalid={touched && !!errors.message}
+                aria-describedby={
+                  touched && errors.message
+                    ? `${formId}-message-error`
+                    : undefined
+                }
+              />
+            </ContactFieldShell>
+          </div>
+        </>
+      )}
 
-      <div className="mt-5">
-        <ContactFieldShell
-          id={`${formId}-message`}
-          label="Message"
-          required
-          error={touched ? errors.message : undefined}
-        >
-          <textarea
-            id={`${formId}-message`}
-            name="message"
-            rows={5}
-            required
-            value={values.message}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, message: e.target.value }))
-            }
-            className={clsx(contactFieldClass, 'resize-y min-h-[8rem]')}
-            aria-invalid={touched && !!errors.message}
-            aria-describedby={
-              touched && errors.message ? `${formId}-message-error` : undefined
-            }
-          />
-        </ContactFieldShell>
-      </div>
-
-      <div className="mt-8 space-y-5">
+      <div
+        className={clsx(
+          hub ? 'contact-hub-form__footer' : 'mt-8 space-y-5',
+        )}
+      >
         <ContactToggleSwitch
           id={`${formId}-marketing`}
           checked={values.marketingOptIn}
           onChange={(marketingOptIn) =>
             setValues((v) => ({ ...v, marketingOptIn }))
           }
+          tone={hub ? 'hub' : 'default'}
           label="Opt in for marketing communication"
         />
         <ContactToggleSwitch
@@ -335,12 +469,17 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
           onChange={(privacyAgreed) =>
             setValues((v) => ({ ...v, privacyAgreed }))
           }
+          tone={hub ? 'hub' : 'default'}
           label={
             <>
               I agree to the{' '}
               <Link
                 to="/privacy"
-                className="font-medium text-electric-600 underline decoration-electric-500/40 underline-offset-2 hover:text-electric-500"
+                className={
+                  hub
+                    ? undefined
+                    : 'font-medium text-electric-600 underline decoration-electric-500/40 underline-offset-2 hover:text-electric-500'
+                }
               >
                 Privacy Policy
               </Link>
@@ -348,45 +487,56 @@ export function ContactForm({ topic, initialServiceSlug }: ContactFormProps) {
           }
         />
         {touched && errors.privacyAgreed ? (
-          <p className="text-xs text-red-700" role="alert">
+          <p
+            className={clsx('text-xs', hub ? 'contact-hub-error' : 'text-red-700')}
+            role="alert"
+          >
             {errors.privacyAgreed}
           </p>
         ) : null}
-      </div>
 
-      {submitError ? (
-        <div
-          id={statusId}
-          role="alert"
-          className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
-        >
-          {submitError}{' '}
-          <button
-            type="submit"
-            className="font-semibold underline underline-offset-2"
+        {submitError ? (
+          <div
+            id={statusId}
+            role="alert"
+            className={clsx(
+              hub
+                ? 'contact-hub-form__alert'
+                : 'rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900',
+            )}
           >
-            Try again
-          </button>
-        </div>
-      ) : null}
+            {submitError}{' '}
+            <button
+              type="submit"
+              className="font-semibold underline underline-offset-2"
+            >
+              Try again
+            </button>
+          </div>
+        ) : null}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-950 px-8 py-3.5 text-sm font-semibold text-on-dark shadow-lg shadow-brand-950/25 transition-colors hover:bg-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-600 disabled:opacity-60"
-      >
-        {submitting ? (
-          <>
-            <Loader2 size={18} className="animate-spin" aria-hidden />
-            Sending…
-          </>
-        ) : (
-          <>
-            Submit
-            <ArrowRight size={18} aria-hidden />
-          </>
-        )}
-      </button>
+        <button
+          type="submit"
+          disabled={submitting}
+          className={clsx(
+            hub
+              ? 'contact-hub-form__submit'
+              : 'mt-8 inline-flex items-center gap-2 rounded-full bg-brand-950 px-8 py-3.5 text-sm font-semibold text-on-dark shadow-lg shadow-brand-950/25 transition-colors hover:bg-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-600 disabled:opacity-60',
+          )}
+        >
+          {submitting ? (
+            <>
+              <Loader2 size={18} className="animate-spin" aria-hidden />
+              Sending…
+            </>
+          ) : (
+            <>
+              Submit
+              {!hub ? <ArrowRight size={18} aria-hidden /> : null}
+            </>
+          )}
+        </button>
+      </div>
     </form>
   )
 }

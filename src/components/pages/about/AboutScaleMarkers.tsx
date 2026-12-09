@@ -43,7 +43,7 @@ function AnimatedStatValue({
   }, [active, reduceMotion, target])
 
   return (
-    <span className="font-heading text-4xl tabular-nums tracking-tight text-electric-600 sm:text-5xl">
+    <span className="about-scale-card__value font-heading text-4xl tabular-nums tracking-tight sm:text-5xl">
       {Number.isNaN(target) ? value : display}
     </span>
   )
@@ -65,7 +65,7 @@ function ScaleMarkerCard({
   return (
     <motion.div
       ref={ref}
-      className="group relative overflow-hidden rounded-2xl border border-line bg-surface-0 px-6 py-8 text-center shadow-sm"
+      className="about-scale-card group relative overflow-hidden rounded-2xl border px-6 py-8 text-center shadow-sm"
       initial={reduceMotion ? undefined : { opacity: 0, y: 28, scale: 0.98 }}
       animate={
         reduceMotion || inView
@@ -87,16 +87,16 @@ function ScaleMarkerCard({
       }
     >
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-electric-500 to-electric-400 transition-transform duration-500 group-hover:scale-x-100"
+        className="about-scale-card__accent pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-electric-500/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+        className="about-scale-card__glow pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
         aria-hidden
       />
       <div className="relative">
         <AnimatedStatValue value={value} active={inView} />
-        <p className="mt-3 text-sm font-medium leading-snug text-brand-950">{label}</p>
+        <p className="about-scale-card__label mt-3 text-sm font-medium leading-snug">{label}</p>
       </div>
     </motion.div>
   )
@@ -104,10 +104,10 @@ function ScaleMarkerCard({
 
 export function AboutScaleMarkers() {
   return (
-    <section className="border-y border-line bg-surface-50 py-12 sm:py-14">
+    <section className="about-scale-band border-y border-line py-12 sm:py-14">
       <Container>
         <motion.p
-          className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-electric-600"
+          className="about-eyebrow text-center text-xs font-semibold uppercase tracking-[0.14em]"
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.8 }}

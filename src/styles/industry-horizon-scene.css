@@ -1,0 +1,202 @@
+/* Industry horizon scene — opacity & transform only */
+
+.industry-horizon-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  animation: ids-scene-fade-in 1s ease-out both;
+}
+
+.industry-horizon-scene__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.industry-horizon-scene__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes ids-scene-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ids-hill-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes ids-node-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes ids-link-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes ids-hub-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes ids-beacon-blink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.ids-hill--back {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: ids-hill-drift 14s ease-in-out infinite;
+}
+
+.ids-hill--mid {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: ids-hill-drift 11s ease-in-out 2s infinite reverse;
+}
+
+.ids-node--1 {
+  animation: ids-node-float 6.5s ease-in-out infinite;
+}
+.ids-node--2 {
+  animation: ids-node-float 7.5s ease-in-out 0.4s infinite;
+}
+.ids-node--3 {
+  animation: ids-node-float 6s ease-in-out 0.9s infinite;
+}
+.ids-node--4 {
+  animation: ids-node-float 8s ease-in-out 1.2s infinite;
+}
+.ids-node--5 {
+  animation: ids-node-float 7s ease-in-out 0.6s infinite;
+}
+.ids-node--6 {
+  animation: ids-node-float 6.8s ease-in-out 1.5s infinite;
+}
+.ids-node--7 {
+  animation: ids-node-float 7.2s ease-in-out 2s infinite;
+}
+.ids-node--8 {
+  animation: ids-node-float 6.2s ease-in-out 2.4s infinite;
+}
+
+.ids-node--1,
+.ids-node--2,
+.ids-node--3,
+.ids-node--4,
+.ids-node--5,
+.ids-node--6,
+.ids-node--7,
+.ids-node--8 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ids-link {
+  animation: ids-link-flow 1.6s linear infinite;
+}
+
+.ids-hub-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ids-hub-pulse 4.5s ease-in-out infinite;
+}
+
+.ids-beacon {
+  animation: ids-beacon-blink 2.8s ease-in-out infinite;
+}
+
+.industry-horizon-scene--paused .ids-hill--back,
+.industry-horizon-scene--paused .ids-hill--mid,
+.industry-horizon-scene--paused .ids-node--1,
+.industry-horizon-scene--paused .ids-node--2,
+.industry-horizon-scene--paused .ids-node--3,
+.industry-horizon-scene--paused .ids-node--4,
+.industry-horizon-scene--paused .ids-node--5,
+.industry-horizon-scene--paused .ids-node--6,
+.industry-horizon-scene--paused .ids-node--7,
+.industry-horizon-scene--paused .ids-node--8,
+.industry-horizon-scene--paused .ids-link,
+.industry-horizon-scene--paused .ids-hub-glow,
+.industry-horizon-scene--paused .ids-beacon {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-horizon-scene {
+    animation: none;
+    opacity: 1;
+  }
+
+  .ids-hill--back,
+  .ids-hill--mid,
+  .ids-node--1,
+  .ids-node--2,
+  .ids-node--3,
+  .ids-node--4,
+  .ids-node--5,
+  .ids-node--6,
+  .ids-node--7,
+  .ids-node--8,
+  .ids-link,
+  .ids-hub-glow,
+  .ids-beacon {
+    animation: none !important;
+  }
+
+  .ids-hub-glow {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  .ids-beacon {
+    opacity: 0.9;
+  }
+}

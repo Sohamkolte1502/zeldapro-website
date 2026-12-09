@@ -1,0 +1,43 @@
+.catalog-index--services,
+.catalog-index--solutions,
+.catalog-index--industries {
+  min-height: auto;
+  background: #ffffff;
+  --cat-navy: #000000;
+  --cat-body: #000000;
+  color: #000000;
+}
+
+.catalog-index {
+  --cat-canvas: var(--zp-canvas);
+  --cat-tint: var(--zp-tint);
+  --cat-navy: var(--zp-prose-heading, #16181d);
+  --cat-blue: var(--zp-cta-mid);
+  --cat-violet: var(--zp-cta-violet);
+  --cat-teal: var(--zp-cta-accent);
+  --cat-border: var(--zp-border);
+  --cat-body: var(--zp-prose-body, #5a6270);
+  min-height: calc(100svh - var(--nav-h));
+  background: var(--cat-canvas);
+  color: var(--cat-navy);
+}
+
+.catalog-card {
+  border: 1px solid var(--cat-border);
+  background: rgb(255 255 255 / 0.72);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.catalog-card:hover {
+  border-color: var(--zp-border);
+  background: #fff;
+  box-shadow: 0 18px 40px rgb(22 24 29 / 0.07);
+  transform: translateY(-3px);
+}
+
+.catalog-card__link {
+  color: var(--zp-prose-heading, #16181d);
+}

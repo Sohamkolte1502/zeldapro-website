@@ -1,11 +1,12 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { company } from '../data'
+import { contactFormPath } from '../utils/contactPaths'
 import { Container, Reveal } from '../components/ui'
 
 export function FinalCta() {
   return (
-    <section className="dark-surface relative overflow-hidden bg-brand-950 py-[var(--spacing-section-y)] text-on-dark">
+    <section className="zp-gradient-closing dark-surface relative overflow-hidden py-[var(--spacing-section-y)]">
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.12]"
         style={{
@@ -35,7 +36,7 @@ export function FinalCta() {
           </Reveal>
           <Reveal delay={0.06} className="mt-8 flex w-full shrink-0 flex-col gap-3 sm:flex-row lg:mt-0 lg:w-auto lg:flex-col xl:flex-row">
             <Link
-              to="/contact"
+              to={contactFormPath()}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-on-dark px-6 py-3 text-sm font-semibold text-brand-950 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
             >
               Talk to our team

@@ -1,0 +1,109 @@
+/* Careers — split-card hero (34% art / 66% content), aligned with catalog index heroes */
+
+.careers-split-hero__breadcrumb {
+  margin: 0 0 14px;
+}
+
+.careers-split-hero__illust {
+  display: flex;
+  background: #b8b4e8;
+}
+
+@media (max-width: 767px) {
+  .careers-split-hero__illust {
+    height: min(52vh, 440px);
+  }
+}
+
+.careers-door-art {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.careers-door-art__scene,
+.careers-door-art__door {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.careers-door-art__door-hinge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  perspective: 1400px;
+  perspective-origin: 50% 46%;
+}
+
+.careers-door-art__door {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(38.5% 30%, 56.5% 30%, 56.5% 61%, 38.5% 61%);
+  transform-origin: 38.5% 45%;
+  transform: perspective(1200px) rotateY(-6deg);
+  will-change: transform;
+}
+
+.careers-split-hero__content {
+  background: #eceef6;
+}
+
+.careers-split-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+@media (min-width: 1024px) {
+  .careers-split-hero .catalog-split-hero__panels {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 20px;
+    height: clamp(520px, calc(100vh - var(--nav-h) - 44px), 760px);
+  }
+
+  .careers-split-hero .catalog-split-hero__illust {
+    flex: 0 0 34%;
+    width: 34%;
+    min-height: 0;
+    align-self: stretch;
+    height: auto;
+  }
+
+  .careers-split-hero .catalog-split-hero__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes careers-door-open {
+    0% {
+      transform: perspective(1200px) rotateY(14deg);
+    }
+    100% {
+      transform: perspective(1200px) rotateY(-6deg);
+    }
+  }
+
+  .careers-door-art__door {
+    animation: careers-door-open 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers-door-art__door {
+    animation: none;
+    transform: perspective(1200px) rotateY(-6deg);
+  }
+}

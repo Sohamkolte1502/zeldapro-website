@@ -1,13 +1,15 @@
 import clsx from 'clsx'
 import { ArrowRight, Loader2 } from 'lucide-react'
-import { type FormEvent, useId, useMemo, useState } from 'react'
+import { type FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { careerRoleAreas } from '../../data/careersForm'
 import type { ContactTopic } from '../../data/contactTopics'
-import { contactTopicPath } from '../../utils/contactPaths'
+import { contactHubPath, contactTopicPath } from '../../utils/contactPaths'
 import {
   contactFieldClass,
+  contactHubFieldClass,
   ContactFieldShell,
+  ContactHubSelectWrap,
   ContactToggleSwitch,
 } from './contactFormShared'
 
@@ -25,19 +27,25 @@ type CareersFieldKey =
 
 type CareersContactFormProps = {
   topic: ContactTopic
-  variant?: 'default' | 'elevated'
+  variant?: 'default' | 'elevated' | 'hub'
 }
 
 export function CareersContactForm({
   topic,
   variant = 'default',
 }: CareersContactFormProps) {
+  const hub = variant === 'hub'
   const elevated = variant === 'elevated'
+  const fieldClass = hub ? contactHubFieldClass : contactFieldClass
+  const fieldLayout = hub ? 'stacked' : 'floating'
   const shellClass = clsx(
-    'rounded-2xl border border-line bg-white p-6 sm:p-8',
-    elevated
-      ? 'w-full max-w-none border-t-4 border-t-electric-500 shadow-xl shadow-brand-950/10 ring-1 ring-brand-950/5 sm:p-10'
-      : 'max-w-3xl shadow-md sm:shadow-lg',
+    hub
+      ? 'contact-hub-form__inner relative'
+      : 'rounded-2xl border border-line bg-white p-6 sm:p-8',
+    !hub &&
+      (elevated
+        ? 'w-full max-w-none border-t-4 border-t-[var(--zp-red)] shadow-xl shadow-brand-950/10 ring-1 ring-brand-950/5 sm:p-10'
+        : 'max-w-3xl shadow-md sm:shadow-lg'),
   )
   const formId = useId()
   const statusId = `${formId}-status`
@@ -58,6 +66,24 @@ export function CareersContactForm({
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const [honeypot, setHoneypot] = useState('')
+  const formRef = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    const form = formRef.current
+    if (!form) return
+    const mq = window.matchMedia('(max-width: 1023px)')
+    const onFocusIn = (event: FocusEvent) => {
+      if (!mq.matches) return
+      const target = event.target
+      if (!(target instanceof HTMLElement)) return
+      if (!target.matches('input, textarea, select')) return
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      })
+    }
+    form.addEventListener('focusin', onFocusIn)
+    return () => form.removeEventListener('focusin', onFocusIn)
+  }, [submitted])
 
   const errors = useMemo(() => {
     const next: Partial<Record<CareersFieldKey, string>> = {}
@@ -165,7 +191,7 @@ export function CareersContactForm({
           reach out if there is a suitable match.
         </p>
         <Link
-          to={contactTopicPath(topic.slug)}
+          to={hub ? contactHubPath() : contactTopicPath(topic.slug)}
           className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-electric-600 underline decoration-electric-500/40 underline-offset-4 hover:text-electric-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-600"
         >
           Submit another application
@@ -177,7 +203,8 @@ export function CareersContactForm({
 
   return (
     <form
-      className={shellClass}
+      ref={formRef}
+      className={clsx(shellClass, 'careers-contact-form')}
       onSubmit={handleSubmit}
       noValidate
       aria-describedby={submitError ? statusId : undefined}
@@ -194,11 +221,18 @@ export function CareersContactForm({
       ) : null}
       <CareersHoneypot value={honeypot} onChange={setHoneypot} />
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div
+        className={clsx(
+          hub
+            ? 'contact-hub-form__grid contact-hub-form__grid--2'
+            : 'grid gap-5 sm:grid-cols-2',
+        )}
+      >
         <ContactFieldShell
           id={`${formId}-name`}
           label="Full name"
           required
+          layout={fieldLayout}
           error={touched ? errors.name : undefined}
         >
           <input
@@ -209,7 +243,7 @@ export function CareersContactForm({
             required
             value={values.name}
             onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-            className={contactFieldClass}
+            className={fieldClass}
             aria-invalid={touched && !!errors.name}
           />
         </ContactFieldShell>
@@ -218,6 +252,7 @@ export function CareersContactForm({
           id={`${formId}-email`}
           label="Email"
           required
+          layout={fieldLayout}
           error={touched ? errors.email : undefined}
         >
           <input
@@ -228,12 +263,16 @@ export function CareersContactForm({
             required
             value={values.email}
             onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
-            className={contactFieldClass}
+            className={fieldClass}
             aria-invalid={touched && !!errors.email}
           />
         </ContactFieldShell>
 
-        <ContactFieldShell id={`${formId}-phone`} label="Phone">
+        <ContactFieldShell
+          id={`${formId}-phone`}
+          label="Phone"
+          layout={fieldLayout}
+        >
           <input
             id={`${formId}-phone`}
             name="phone"
@@ -241,13 +280,14 @@ export function CareersContactForm({
             autoComplete="tel"
             value={values.phone}
             onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
-            className={contactFieldClass}
+            className={fieldClass}
           />
         </ContactFieldShell>
 
         <ContactFieldShell
           id={`${formId}-location`}
           label="Location (city or region)"
+          layout={fieldLayout}
         >
           <input
             id={`${formId}-location`}
@@ -258,90 +298,134 @@ export function CareersContactForm({
             onChange={(e) =>
               setValues((v) => ({ ...v, location: e.target.value }))
             }
-            className={contactFieldClass}
+            className={fieldClass}
           />
         </ContactFieldShell>
       </div>
 
-      <div className="mt-5">
-        <ContactFieldShell
-          id={`${formId}-role`}
-          label="Area of interest"
-          required
-          error={touched ? errors.roleArea : undefined}
-        >
-          <select
+      <div
+        className={clsx(
+          hub ? 'contact-hub-form__grid contact-hub-form__grid--2' : undefined,
+        )}
+      >
+        <div className={clsx(hub && 'contact-hub-form__span-2', !hub && 'mt-5')}>
+          <ContactFieldShell
             id={`${formId}-role`}
-            name="roleArea"
+            label="Area of interest"
             required
-            value={values.roleArea}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, roleArea: e.target.value }))
-            }
-            className={clsx(contactFieldClass, 'appearance-none pr-10')}
-            aria-invalid={touched && !!errors.roleArea}
+            layout={fieldLayout}
+            error={touched ? errors.roleArea : undefined}
           >
-            <option value="" disabled>
-              Select…
-            </option>
-            {roleOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        </ContactFieldShell>
-      </div>
+            {hub ? (
+              <ContactHubSelectWrap>
+                <select
+                  id={`${formId}-role`}
+                  name="roleArea"
+                  required
+                  value={values.roleArea}
+                  onChange={(e) =>
+                    setValues((v) => ({ ...v, roleArea: e.target.value }))
+                  }
+                  className={clsx(fieldClass, 'contact-hub-field--select')}
+                  aria-invalid={touched && !!errors.roleArea}
+                >
+                  <option value="" disabled>
+                    Select…
+                  </option>
+                  {roleOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </ContactHubSelectWrap>
+            ) : (
+              <select
+                id={`${formId}-role`}
+                name="roleArea"
+                required
+                value={values.roleArea}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, roleArea: e.target.value }))
+                }
+                className={clsx(fieldClass, 'appearance-none pr-10')}
+                aria-invalid={touched && !!errors.roleArea}
+              >
+                <option value="" disabled>
+                  Select…
+                </option>
+                {roleOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            )}
+          </ContactFieldShell>
+        </div>
 
-      <div className="mt-5">
-        <ContactFieldShell
-          id={`${formId}-linkedin`}
-          label="LinkedIn, portfolio, or résumé link"
-          error={touched ? errors.linkedinUrl : undefined}
-        >
-          <input
+        <div className={clsx(hub && 'contact-hub-form__span-2', !hub && 'mt-5')}>
+          <ContactFieldShell
             id={`${formId}-linkedin`}
-            name="linkedinUrl"
-            type="url"
-            inputMode="url"
-            placeholder="https://"
-            value={values.linkedinUrl}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, linkedinUrl: e.target.value }))
+            label="LinkedIn, portfolio, or résumé link"
+            layout={fieldLayout}
+            error={touched ? errors.linkedinUrl : undefined}
+            hint={
+              hub
+                ? 'Share a link to your profile or a résumé stored in the cloud (optional but recommended).'
+                : undefined
             }
-            className={contactFieldClass}
-            aria-invalid={touched && !!errors.linkedinUrl}
-          />
-        </ContactFieldShell>
-        <p className="mt-2 text-xs text-ink-subtle">
-          Share a link to your profile or a résumé stored in the cloud (optional but
-          recommended).
-        </p>
-      </div>
+          >
+            <input
+              id={`${formId}-linkedin`}
+              name="linkedinUrl"
+              type="url"
+              inputMode="url"
+              placeholder="https://"
+              value={values.linkedinUrl}
+              onChange={(e) =>
+                setValues((v) => ({ ...v, linkedinUrl: e.target.value }))
+              }
+              className={fieldClass}
+              aria-invalid={touched && !!errors.linkedinUrl}
+            />
+          </ContactFieldShell>
+          {!hub ? (
+            <p className="mt-2 text-xs text-ink-subtle">
+              Share a link to your profile or a résumé stored in the cloud (optional but
+              recommended).
+            </p>
+          ) : null}
+        </div>
 
-      <div className="mt-5">
-        <ContactFieldShell
-          id={`${formId}-message`}
-          label="About you"
-          required
-          error={touched ? errors.message : undefined}
-        >
-          <textarea
+        <div className={clsx(hub && 'contact-hub-form__span-2', !hub && 'mt-5')}>
+          <ContactFieldShell
             id={`${formId}-message`}
-            name="message"
-            rows={5}
+            label="About you"
             required
-            value={values.message}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, message: e.target.value }))
-            }
-            className={clsx(contactFieldClass, 'min-h-[8rem] resize-y')}
-            aria-invalid={touched && !!errors.message}
-          />
-        </ContactFieldShell>
+            layout={fieldLayout}
+            error={touched ? errors.message : undefined}
+          >
+            <textarea
+              id={`${formId}-message`}
+              name="message"
+              rows={5}
+              required
+              value={values.message}
+              onChange={(e) =>
+                setValues((v) => ({ ...v, message: e.target.value }))
+              }
+              className={clsx(
+                fieldClass,
+                hub ? 'contact-hub-field--area' : 'min-h-[8rem] resize-y',
+              )}
+              aria-invalid={touched && !!errors.message}
+            />
+          </ContactFieldShell>
+        </div>
       </div>
 
-      <div className="mt-8">
+      <div className={clsx(hub ? 'contact-hub-form__footer' : 'mt-8')}>
         <ContactToggleSwitch
           id={`${formId}-privacy`}
           required
@@ -349,12 +433,17 @@ export function CareersContactForm({
           onChange={(privacyAgreed) =>
             setValues((v) => ({ ...v, privacyAgreed }))
           }
+          tone={hub ? 'hub' : 'default'}
           label={
             <>
               I agree to the{' '}
               <Link
                 to="/privacy"
-                className="font-medium text-electric-600 underline decoration-electric-500/40 underline-offset-2 hover:text-electric-500"
+                className={
+                  hub
+                    ? undefined
+                    : 'font-medium text-electric-600 underline decoration-electric-500/40 underline-offset-2 hover:text-electric-500'
+                }
               >
                 Privacy Policy
               </Link>
@@ -362,45 +451,58 @@ export function CareersContactForm({
           }
         />
         {touched && errors.privacyAgreed ? (
-          <p className="mt-2 text-xs text-red-700" role="alert">
+          <p
+            className={clsx(
+              hub ? 'contact-hub-error' : 'mt-2 text-xs text-red-700',
+            )}
+            role="alert"
+          >
             {errors.privacyAgreed}
           </p>
         ) : null}
-      </div>
 
-      {submitError ? (
-        <div
-          id={statusId}
-          role="alert"
-          className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
-        >
-          {submitError}{' '}
-          <button
-            type="submit"
-            className="font-semibold underline underline-offset-2"
+        {submitError ? (
+          <div
+            id={statusId}
+            role="alert"
+            className={clsx(
+              hub
+                ? 'contact-hub-form__alert'
+                : 'mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900',
+            )}
           >
-            Try again
-          </button>
-        </div>
-      ) : null}
+            {submitError}{' '}
+            <button
+              type="submit"
+              className="font-semibold underline underline-offset-2"
+            >
+              Try again
+            </button>
+          </div>
+        ) : null}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-950 px-8 py-3.5 text-sm font-semibold text-on-dark shadow-lg shadow-brand-950/25 transition-colors hover:bg-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-600 disabled:opacity-60"
-      >
-        {submitting ? (
-          <>
-            <Loader2 size={18} className="animate-spin" aria-hidden />
-            Sending…
-          </>
-        ) : (
-          <>
-            Submit application
-            <ArrowRight size={18} aria-hidden />
-          </>
-        )}
-      </button>
+        <button
+          type="submit"
+          disabled={submitting}
+          className={clsx(
+            hub
+              ? 'contact-hub-form__submit'
+              : 'mt-8 inline-flex items-center gap-2 rounded-full bg-brand-950 px-8 py-3.5 text-sm font-semibold text-on-dark shadow-lg shadow-brand-950/25 transition-colors hover:bg-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-600 disabled:opacity-60',
+          )}
+        >
+          {submitting ? (
+            <>
+              <Loader2 size={18} className="animate-spin" aria-hidden />
+              Sending…
+            </>
+          ) : (
+            <>
+              Submit application
+              {!hub ? <ArrowRight size={18} aria-hidden /> : null}
+            </>
+          )}
+        </button>
+      </div>
     </form>
   )
 }

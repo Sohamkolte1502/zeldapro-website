@@ -1,4 +1,4 @@
-﻿import clsx from 'clsx'
+import clsx from 'clsx'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Container, Reveal } from '../../components/ui'

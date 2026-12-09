@@ -4,7 +4,7 @@ export const aboutPageMeta = {
   eyebrow: 'About Zeldapro',
   title: 'We do not just build technology. We build possibilities.',
   subtitle:
-    'Zeldapro Consultancy Private Limited is an enterprise AI and technology partner—connecting business ambition with engineering discipline across advisory, delivery, and product innovation.',
+    'Enterprise AI partner for advisory, engineering delivery, and product innovation.',
   seoDescription:
     'Who we are, how we work, and why enterprises choose Zeldapro for AI strategy, engineering, and digital products.',
 }
@@ -66,6 +66,12 @@ export const aboutCapabilityPillars = [
     href: '/innovation',
   },
 ] as const
+
+export const aboutApproachCardLead =
+  'Discover → Design → Engineer → Integrate → Evolve. We clarify goals and readiness, shape architecture and governance, deliver with security and documentation, connect people and systems for adoption, and refine capabilities as needs mature.'
+
+export const aboutValuesCardLead =
+  'Business-led thinking keeps technology anchored to outcomes and context. Engineering discipline builds integration, security, and quality in from the start. Responsible innovation plans for transparency, privacy, and human oversight so teams can adopt with confidence.'
 
 export const aboutScaleMarkers = [
   { label: 'Service practices', value: '9' },

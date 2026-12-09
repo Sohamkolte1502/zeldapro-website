@@ -1,0 +1,6298 @@
+[
+  {
+    "route": "/",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 14,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "svg.hn-shift-orbit.hn-orbit.pointer-events-none",
+        "right": 456,
+        "left": 96,
+        "width": 360
+      },
+      {
+        "selector": "circle",
+        "right": 420,
+        "left": 132,
+        "width": 288
+      },
+      {
+        "selector": "circle",
+        "right": 375,
+        "left": 177,
+        "width": 198
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 160,
+        "left": -64,
+        "width": 224
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 408,
+        "left": 152,
+        "width": 256
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 160,
+        "left": -64,
+        "width": 224
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 408,
+        "left": 152,
+        "width": 256
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\_360x800.png"
+  },
+  {
+    "route": "/",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 14,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "svg.hn-shift-orbit.hn-orbit.pointer-events-none",
+        "right": 487,
+        "left": 95,
+        "width": 393
+      },
+      {
+        "selector": "circle",
+        "right": 448,
+        "left": 134,
+        "width": 314
+      },
+      {
+        "selector": "circle",
+        "right": 399,
+        "left": 183,
+        "width": 216
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 160,
+        "left": -64,
+        "width": 224
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 438,
+        "left": 182,
+        "width": 256
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 160,
+        "left": -64,
+        "width": 224
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 438,
+        "left": 182,
+        "width": 256
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\_390x844.png"
+  },
+  {
+    "route": "/",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 6,
+    "offenders": [
+      {
+        "selector": "svg.hn-shift-orbit.hn-orbit.pointer-events-none",
+        "right": 868,
+        "left": 364,
+        "width": 503
+      },
+      {
+        "selector": "circle",
+        "right": 817,
+        "left": 415,
+        "width": 403
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 160,
+        "left": -64,
+        "width": 224
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 816,
+        "left": 560,
+        "width": 256
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 160,
+        "left": -64,
+        "width": 224
+      },
+      {
+        "selector": "span.hn-float.pointer-events-none.absolute",
+        "right": 816,
+        "left": 560,
+        "width": 256
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\_768x1024.png"
+  },
+  {
+    "route": "/about",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 17,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "polygon",
+        "right": 56,
+        "left": -2,
+        "width": 59
+      },
+      {
+        "selector": "polygon",
+        "right": 369,
+        "left": 261,
+        "width": 108
+      },
+      {
+        "selector": "polygon",
+        "right": 72,
+        "left": -18,
+        "width": 90
+      },
+      {
+        "selector": "polygon",
+        "right": 45,
+        "left": -2,
+        "width": 48
+      },
+      {
+        "selector": "polygon",
+        "right": 392,
+        "left": 311,
+        "width": 81
+      },
+      {
+        "selector": "polygon",
+        "right": 367,
+        "left": 324,
+        "width": 42
+      },
+      {
+        "selector": "div.about-scale-card__glow.pointer-events-none.absolute",
+        "right": 367,
+        "left": 273,
+        "width": 94
+      },
+      {
+        "selector": "div.about-scale-card__glow.pointer-events-none.absolute",
+        "right": 367,
+        "left": 273,
+        "width": 94
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\about_360x800.png"
+  },
+  {
+    "route": "/about",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 17,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "polygon",
+        "right": 61,
+        "left": -2,
+        "width": 63
+      },
+      {
+        "selector": "polygon",
+        "right": 400,
+        "left": 283,
+        "width": 117
+      },
+      {
+        "selector": "polygon",
+        "right": 78,
+        "left": -19,
+        "width": 98
+      },
+      {
+        "selector": "polygon",
+        "right": 49,
+        "left": -2,
+        "width": 52
+      },
+      {
+        "selector": "polygon",
+        "right": 424,
+        "left": 336,
+        "width": 88
+      },
+      {
+        "selector": "polygon",
+        "right": 397,
+        "left": 351,
+        "width": 46
+      },
+      {
+        "selector": "div.about-scale-card__glow.pointer-events-none.absolute",
+        "right": 397,
+        "left": 303,
+        "width": 94
+      },
+      {
+        "selector": "div.about-scale-card__glow.pointer-events-none.absolute",
+        "right": 397,
+        "left": 303,
+        "width": 94
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\about_390x844.png"
+  },
+  {
+    "route": "/about",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 59,
+    "offenders": [
+      {
+        "selector": "div.about-gems-band__track",
+        "right": 1081,
+        "left": -313,
+        "width": 1393
+      },
+      {
+        "selector": "div.about-gems-band__panel.about-gems-band__panel--side",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "div.about-gems-band__landscape",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "svg",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "rect",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "path",
+        "right": 141,
+        "left": -313,
+        "width": 453
+      },
+      {
+        "selector": "path",
+        "right": 107,
+        "left": -290,
+        "width": 396
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\about_768x1024.png"
+  },
+  {
+    "route": "/services",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 7,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\services_360x800.png"
+  },
+  {
+    "route": "/services",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 7,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\services_390x844.png"
+  },
+  {
+    "route": "/services",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 0,
+    "offenders": [],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\services_768x1024.png"
+  },
+  {
+    "route": "/ai-solutions",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 7,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_360x800.png"
+  },
+  {
+    "route": "/ai-solutions",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 7,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_390x844.png"
+  },
+  {
+    "route": "/ai-solutions",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 0,
+    "offenders": [],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_768x1024.png"
+  },
+  {
+    "route": "/ai-solutions/enterprise-generative-ai",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 44,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 644,
+        "left": 373,
+        "width": 271
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 637,
+        "left": 380,
+        "width": 257
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 280,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 280,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 864,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_enterprise-generative-ai_360x800.png"
+  },
+  {
+    "route": "/ai-solutions/enterprise-generative-ai",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 42,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 310,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 310,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 908,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_enterprise-generative-ai_390x844.png"
+  },
+  {
+    "route": "/ai-solutions/enterprise-generative-ai",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 30,
+    "offenders": [
+      {
+        "selector": "div.shrink-0",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "h3.font-heading.text-xl.leading-tight",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "p.mt-3.line-clamp-3.text-sm",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "a.mt-5.inline-flex.w-fit",
+        "right": 885,
+        "left": 770,
+        "width": 115
+      },
+      {
+        "selector": "svg.lucide.lucide-arrow-right",
+        "right": 885,
+        "left": 873,
+        "width": 12
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 2013,
+        "left": 1433,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 194,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 214,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "div",
+        "cls": "sticky top-0 z-0 h-[calc(100svh-var(--nav-h))] w-full",
+        "top": 64,
+        "height": 960
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 1024,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_enterprise-generative-ai_768x1024.png"
+  },
+  {
+    "route": "/ai-solutions/agentic-workflow-systems",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 45,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 644,
+        "left": 373,
+        "width": 271
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 637,
+        "left": 380,
+        "width": 257
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 280,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 280,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 864,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_agentic-workflow-systems_360x800.png"
+  },
+  {
+    "route": "/ai-solutions/agentic-workflow-systems",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 43,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 310,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 310,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 908,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_agentic-workflow-systems_390x844.png"
+  },
+  {
+    "route": "/ai-solutions/agentic-workflow-systems",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 30,
+    "offenders": [
+      {
+        "selector": "div.shrink-0",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "h3.font-heading.text-xl.leading-tight",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "p.mt-3.line-clamp-3.text-sm",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "a.mt-5.inline-flex.w-fit",
+        "right": 885,
+        "left": 770,
+        "width": 115
+      },
+      {
+        "selector": "svg.lucide.lucide-arrow-right",
+        "right": 885,
+        "left": 873,
+        "width": 12
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 2013,
+        "left": 1433,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 194,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 214,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "div",
+        "cls": "sticky top-0 z-0 h-[calc(100svh-var(--nav-h))] w-full",
+        "top": 64,
+        "height": 960
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 1024,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_agentic-workflow-systems_768x1024.png"
+  },
+  {
+    "route": "/ai-solutions/predictive-decision-intelligence",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 43,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 644,
+        "left": 373,
+        "width": 271
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 637,
+        "left": 380,
+        "width": 257
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 280,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 280,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 864,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_predictive-decision-intelligence_360x800.png"
+  },
+  {
+    "route": "/ai-solutions/predictive-decision-intelligence",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 41,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 310,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 310,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 908,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_predictive-decision-intelligence_390x844.png"
+  },
+  {
+    "route": "/ai-solutions/predictive-decision-intelligence",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 30,
+    "offenders": [
+      {
+        "selector": "div.shrink-0",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "h3.font-heading.text-xl.leading-tight",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "p.mt-3.line-clamp-3.text-sm",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "a.mt-5.inline-flex.w-fit",
+        "right": 885,
+        "left": 770,
+        "width": 115
+      },
+      {
+        "selector": "svg.lucide.lucide-arrow-right",
+        "right": 885,
+        "left": 873,
+        "width": 12
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 2013,
+        "left": 1433,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 194,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 214,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "div",
+        "cls": "sticky top-0 z-0 h-[calc(100svh-var(--nav-h))] w-full",
+        "top": 64,
+        "height": 960
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 1024,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_predictive-decision-intelligence_768x1024.png"
+  },
+  {
+    "route": "/ai-solutions/computer-vision",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 44,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 644,
+        "left": 373,
+        "width": 271
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 637,
+        "left": 380,
+        "width": 257
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 280,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 280,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 864,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_computer-vision_360x800.png"
+  },
+  {
+    "route": "/ai-solutions/computer-vision",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 42,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 310,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 310,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 908,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_computer-vision_390x844.png"
+  },
+  {
+    "route": "/ai-solutions/computer-vision",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 30,
+    "offenders": [
+      {
+        "selector": "div.shrink-0",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "h3.font-heading.text-xl.leading-tight",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "p.mt-3.line-clamp-3.text-sm",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "a.mt-5.inline-flex.w-fit",
+        "right": 885,
+        "left": 770,
+        "width": 115
+      },
+      {
+        "selector": "svg.lucide.lucide-arrow-right",
+        "right": 885,
+        "left": 873,
+        "width": 12
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 2013,
+        "left": 1433,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 194,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 214,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "div",
+        "cls": "sticky top-0 z-0 h-[calc(100svh-var(--nav-h))] w-full",
+        "top": 64,
+        "height": 960
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 1024,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_computer-vision_768x1024.png"
+  },
+  {
+    "route": "/ai-solutions/industrial-iot-intelligence",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 44,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 644,
+        "left": 373,
+        "width": 271
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 637,
+        "left": 380,
+        "width": 257
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 280,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 280,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 864,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_industrial-iot-intelligence_360x800.png"
+  },
+  {
+    "route": "/ai-solutions/industrial-iot-intelligence",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 42,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 310,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 310,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 908,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_industrial-iot-intelligence_390x844.png"
+  },
+  {
+    "route": "/ai-solutions/industrial-iot-intelligence",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 30,
+    "offenders": [
+      {
+        "selector": "div.shrink-0",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "h3.font-heading.text-xl.leading-tight",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "p.mt-3.line-clamp-3.text-sm",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "a.mt-5.inline-flex.w-fit",
+        "right": 885,
+        "left": 770,
+        "width": 115
+      },
+      {
+        "selector": "svg.lucide.lucide-arrow-right",
+        "right": 885,
+        "left": 873,
+        "width": 12
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 2013,
+        "left": 1433,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 194,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 214,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "div",
+        "cls": "sticky top-0 z-0 h-[calc(100svh-var(--nav-h))] w-full",
+        "top": 64,
+        "height": 960
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 1024,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_industrial-iot-intelligence_768x1024.png"
+  },
+  {
+    "route": "/ai-solutions/ai-enabled-digital-products",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 43,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 376,
+        "left": 266,
+        "width": 111
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 645,
+        "left": 372,
+        "width": 272
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 644,
+        "left": 373,
+        "width": 271
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 637,
+        "left": 380,
+        "width": 257
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 280,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 280,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 864,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_ai-enabled-digital-products_360x800.png"
+  },
+  {
+    "route": "/ai-solutions/ai-enabled-digital-products",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 41,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "li.shrink-0",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "a.inline-flex.whitespace-nowrap.rounded-full",
+        "right": 515,
+        "left": 380,
+        "width": 135
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 695,
+        "left": 400,
+        "width": 295
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 687,
+        "left": 407,
+        "width": 279
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 694,
+        "left": 400,
+        "width": 293
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 310,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 310,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 908,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_ai-enabled-digital-products_390x844.png"
+  },
+  {
+    "route": "/ai-solutions/ai-enabled-digital-products",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 30,
+    "offenders": [
+      {
+        "selector": "div.shrink-0",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 1329,
+        "left": 748,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 1320,
+        "left": 758,
+        "width": 562
+      },
+      {
+        "selector": "div.flex.flex-1.flex-col",
+        "right": 1328,
+        "left": 749,
+        "width": 579
+      },
+      {
+        "selector": "h3.font-heading.text-xl.leading-tight",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "p.mt-3.line-clamp-3.text-sm",
+        "right": 1307,
+        "left": 770,
+        "width": 537
+      },
+      {
+        "selector": "a.mt-5.inline-flex.w-fit",
+        "right": 885,
+        "left": 770,
+        "width": 115
+      },
+      {
+        "selector": "svg.lucide.lucide-arrow-right",
+        "right": 885,
+        "left": 873,
+        "width": 12
+      },
+      {
+        "selector": "div.shrink-0",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "article.flex.h-full.w-full",
+        "right": 2014,
+        "left": 1433,
+        "width": 581
+      },
+      {
+        "selector": "div.aspect-[16/10].w-full.overflow-hidden",
+        "right": 2013,
+        "left": 1433,
+        "width": 579
+      },
+      {
+        "selector": "div.h-full.w-full.overflow-hidden",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      },
+      {
+        "selector": "img.h-full.w-full.object-cover",
+        "right": 2004,
+        "left": 1442,
+        "width": 562
+      }
+    ],
+    "smallTapCount": 16,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "What it is",
+        "w": 86,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Relevant industries",
+        "w": 152,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "How it works",
+        "w": 111,
+        "h": 32
+      },
+      {
+        "tag": "a",
+        "label": "Related services",
+        "w": 135,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "label": "Previous slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "label": "Next slide",
+        "w": 36,
+        "h": 36
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 131,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "Explore industry",
+        "w": 115,
+        "h": 18
+      },
+      {
+        "tag": "a",
+        "label": "View service detail",
+        "w": 194,
+        "h": 42
+      },
+      {
+        "tag": "a",
+        "label": "Discuss with Zeldapro",
+        "w": 214,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      },
+      {
+        "tag": "div",
+        "cls": "sticky top-0 z-0 h-[calc(100svh-var(--nav-h))] w-full",
+        "top": 64,
+        "height": 960
+      },
+      {
+        "tag": "nav",
+        "cls": "sticky top-[var(--nav-h)] z-40 border-b border-[#DCE5EA] bg-",
+        "top": 1024,
+        "height": 53
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\ai-solutions_ai-enabled-digital-products_768x1024.png"
+  },
+  {
+    "route": "/industries",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 7,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\industries_360x800.png"
+  },
+  {
+    "route": "/industries",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 7,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\industries_390x844.png"
+  },
+  {
+    "route": "/industries",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 0,
+    "offenders": [],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\industries_768x1024.png"
+  },
+  {
+    "route": "/insights",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 7,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Return to home",
+        "w": 117,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\insights_360x800.png"
+  },
+  {
+    "route": "/insights",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 7,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      }
+    ],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Return to home",
+        "w": 117,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\insights_390x844.png"
+  },
+  {
+    "route": "/insights",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 0,
+    "offenders": [],
+    "smallTapCount": 4,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Return to home",
+        "w": 117,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\insights_768x1024.png"
+  },
+  {
+    "route": "/contact/careers",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 11,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "span.pointer-events-none.absolute.-bottom-44",
+        "right": 500,
+        "left": 60,
+        "width": 440
+      },
+      {
+        "selector": "span.pointer-events-none.absolute.-bottom-28",
+        "right": 436,
+        "left": 136,
+        "width": 300
+      },
+      {
+        "selector": "label",
+        "right": -9907,
+        "left": -9979,
+        "width": 72
+      },
+      {
+        "selector": "input#careers-website-url",
+        "right": -9764,
+        "left": -9979,
+        "width": 215
+      }
+    ],
+    "smallTapCount": 7,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 74,
+        "h": 17
+      },
+      {
+        "tag": "button",
+        "label": "",
+        "w": 48,
+        "h": 28
+      },
+      {
+        "tag": "a",
+        "label": "Privacy Policy",
+        "w": 94,
+        "h": 17
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\contact_careers_360x800.png"
+  },
+  {
+    "route": "/contact/careers",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 11,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "span.pointer-events-none.absolute.-bottom-44",
+        "right": 530,
+        "left": 90,
+        "width": 440
+      },
+      {
+        "selector": "span.pointer-events-none.absolute.-bottom-28",
+        "right": 466,
+        "left": 166,
+        "width": 300
+      },
+      {
+        "selector": "label",
+        "right": -9907,
+        "left": -9979,
+        "width": 72
+      },
+      {
+        "selector": "input#careers-website-url",
+        "right": -9764,
+        "left": -9979,
+        "width": 215
+      }
+    ],
+    "smallTapCount": 7,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 74,
+        "h": 17
+      },
+      {
+        "tag": "button",
+        "label": "",
+        "w": 48,
+        "h": 28
+      },
+      {
+        "tag": "a",
+        "label": "Privacy Policy",
+        "w": 94,
+        "h": 17
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\contact_careers_390x844.png"
+  },
+  {
+    "route": "/contact/careers",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 5,
+    "offenders": [
+      {
+        "selector": "img.careers-door-art__door",
+        "right": 786,
+        "left": 28,
+        "width": 758
+      },
+      {
+        "selector": "span.pointer-events-none.absolute.-bottom-44",
+        "right": 904,
+        "left": 464,
+        "width": 440
+      },
+      {
+        "selector": "span.pointer-events-none.absolute.-bottom-28",
+        "right": 840,
+        "left": 540,
+        "width": 300
+      },
+      {
+        "selector": "label",
+        "right": -9903,
+        "left": -9975,
+        "width": 72
+      },
+      {
+        "selector": "input#careers-website-url",
+        "right": -9760,
+        "left": -9975,
+        "width": 215
+      }
+    ],
+    "smallTapCount": 7,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 74,
+        "h": 17
+      },
+      {
+        "tag": "button",
+        "label": "",
+        "w": 48,
+        "h": 28
+      },
+      {
+        "tag": "a",
+        "label": "Privacy Policy",
+        "w": 94,
+        "h": 17
+      },
+      {
+        "tag": "a",
+        "label": "Careers",
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\contact_careers_768x1024.png"
+  },
+  {
+    "route": "/contact",
+    "viewport": "360x800",
+    "status": 200,
+    "vw": 360,
+    "docW": 360,
+    "horizontalScroll": false,
+    "offenderCount": 9,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "label",
+        "right": -9867,
+        "left": -9939,
+        "width": 72
+      },
+      {
+        "selector": "input#contact-website-url",
+        "right": -9724,
+        "left": -9939,
+        "width": 215
+      }
+    ],
+    "smallTapCount": 6,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Privacy Policy",
+        "w": 93,
+        "h": 17
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\contact_360x800.png"
+  },
+  {
+    "route": "/contact",
+    "viewport": "390x844",
+    "status": 200,
+    "vw": 390,
+    "docW": 390,
+    "horizontalScroll": false,
+    "offenderCount": 9,
+    "offenders": [
+      {
+        "selector": "a.shrink-0.rounded-md.focus-visible:outline",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "span.inline-flex.max-w-full.items-center",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "img.w-auto.max-w-[min(100%,10rem)].object-contain",
+        "right": 532,
+        "left": 20,
+        "width": 512
+      },
+      {
+        "selector": "div.flex.shrink-0.items-center",
+        "right": 705,
+        "left": 544,
+        "width": 161
+      },
+      {
+        "selector": "a.inline-flex.items-center.justify-center",
+        "right": 653,
+        "left": 544,
+        "width": 109
+      },
+      {
+        "selector": "button.inline-flex.min-h-11.min-w-11",
+        "right": 705,
+        "left": 661,
+        "width": 44
+      },
+      {
+        "selector": "svg.lucide.lucide-menu",
+        "right": 695,
+        "left": 671,
+        "width": 24
+      },
+      {
+        "selector": "label",
+        "right": -9867,
+        "left": -9939,
+        "width": 72
+      },
+      {
+        "selector": "input#contact-website-url",
+        "right": -9724,
+        "left": -9939,
+        "width": 215
+      }
+    ],
+    "smallTapCount": 6,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Privacy Policy",
+        "w": 93,
+        "h": 17
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\contact_390x844.png"
+  },
+  {
+    "route": "/contact",
+    "viewport": "768x1024",
+    "status": 200,
+    "vw": 768,
+    "docW": 768,
+    "horizontalScroll": false,
+    "offenderCount": 2,
+    "offenders": [
+      {
+        "selector": "label",
+        "right": -9864,
+        "left": -9936,
+        "width": 72
+      },
+      {
+        "selector": "input#contact-website-url",
+        "right": -9721,
+        "left": -9936,
+        "width": 215
+      }
+    ],
+    "smallTapCount": 6,
+    "smallTaps": [
+      {
+        "tag": "a",
+        "label": "Skip to main content",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Contact Us",
+        "w": 109,
+        "h": 40
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tag": "a",
+        "label": "Privacy Policy",
+        "w": 93,
+        "h": 17
+      },
+      {
+        "tag": "a",
+        "label": "",
+        "w": 20,
+        "h": 26
+      }
+    ],
+    "smallInputs": [],
+    "fixedSticky": [
+      {
+        "tag": "header",
+        "cls": "site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b ",
+        "top": 0,
+        "height": 65
+      }
+    ],
+    "mainTop": 64,
+    "screenshot": "D:\\zeldapro\\scripts\\audit-output\\contact_768x1024.png"
+  }
+]

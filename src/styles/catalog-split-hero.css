@@ -1,0 +1,240 @@
+/* Catalog index split heroes (Services, AI Solutions, Industries) */
+
+.catalog-split-hero {
+  background: var(--zp-canvas);
+  overflow-x: clip;
+  padding: 22px 1.6vw;
+}
+
+.catalog-split-hero__panels {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.catalog-split-hero__illust,
+.catalog-split-hero__content {
+  border-radius: clamp(20px, 2vw, 40px);
+  overflow: hidden;
+}
+
+.catalog-split-hero__illust {
+  position: relative;
+  height: 280px;
+  flex-shrink: 0;
+}
+
+.catalog-split-hero__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.catalog-split-hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #eceef6;
+  padding: 1.75rem 1.25rem;
+}
+
+.catalog-split-hero__label {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #000000;
+}
+
+.catalog-split-hero__title {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #000000;
+  text-wrap: balance;
+}
+
+.catalog-split-hero__title b {
+  font-weight: 700;
+}
+
+.catalog-split-hero__title-light {
+  font-weight: 300;
+}
+
+.catalog-split-hero__lead {
+  margin: 1rem 0 0;
+  max-width: 100%;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #000000;
+}
+
+.catalog-split-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 1.5rem;
+  height: clamp(48px, 3.3vw, 64px);
+  padding: 0 0.45rem 0 1.25rem;
+  border-radius: 14px;
+  background: #0b1530;
+  color: #ffffff;
+  font-size: clamp(15px, 1.15vw, 22px);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.catalog-split-hero__cta:hover {
+  background: #060d1f;
+}
+
+.catalog-split-hero__cta:focus-visible {
+  outline: 2px solid var(--zp-cta-violet);
+  outline-offset: 3px;
+}
+
+.catalog-split-hero__cta-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: clamp(34px, 2.31vw, 45px);
+  height: clamp(34px, 2.31vw, 45px);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .catalog-split-hero__panels {
+    flex-direction: row;
+    align-items: stretch;
+    height: clamp(520px, calc(100vh - var(--nav-h) - 44px), 760px);
+  }
+
+  .catalog-split-hero__illust {
+    flex: 0 0 31.6%;
+    width: auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  .catalog-split-hero__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem)
+      clamp(1.5rem, 3vw, 2.5rem) clamp(32px, 5vw, 100px);
+  }
+
+  .catalog-split-hero__label {
+    font-size: clamp(16px, 1.25vw, 24px);
+  }
+
+  .catalog-split-hero__title {
+    font-size: clamp(40px, 3.75vw, 76px);
+  }
+
+  .catalog-split-hero__lead {
+    max-width: 46vw;
+    margin-top: 1.3vw;
+    font-size: clamp(16px, 1.25vw, 26px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes catalog-split-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes catalog-split-glow {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.65;
+    }
+  }
+
+  @keyframes catalog-split-tw {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes catalog-split-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    50% {
+      transform: scale(1.15);
+      opacity: 0.9;
+    }
+  }
+
+  .catalog-split-hero__illust--services #slab-bottom {
+    animation: catalog-split-float 6.5s ease-in-out infinite;
+  }
+
+  .catalog-split-hero__illust--services #slab-middle {
+    animation: catalog-split-float 5.5s ease-in-out 0.4s infinite;
+  }
+
+  .catalog-split-hero__illust--services #slab-top {
+    animation: catalog-split-float 7s ease-in-out 0.8s infinite;
+  }
+
+  .catalog-split-hero__illust--services #cube-left {
+    animation: catalog-split-float 5s ease-in-out 0.2s infinite;
+  }
+
+  .catalog-split-hero__illust--services #cube-right {
+    animation: catalog-split-float 6s ease-in-out 0.6s infinite;
+  }
+
+  .catalog-split-hero__illust--services #cube-top {
+    animation: catalog-split-float 5.8s ease-in-out 1s infinite;
+  }
+
+  .catalog-split-hero__glow {
+    animation: catalog-split-glow 4.5s ease-in-out infinite;
+  }
+
+  .catalog-split-hero__glow:nth-of-type(2) {
+    animation-delay: 0.5s;
+  }
+
+  .catalog-split-hero__glow:nth-of-type(3) {
+    animation-delay: 1s;
+  }
+
+  .catalog-split-hero__glow:nth-of-type(4) {
+    animation-delay: 1.4s;
+  }
+
+  .catalog-split-hero__glow:nth-of-type(5) {
+    animation-delay: 0.3s;
+  }
+
+  .catalog-split-hero__glow:nth-of-type(6) {
+    animation-delay: 0.9s;
+  }
+
+}

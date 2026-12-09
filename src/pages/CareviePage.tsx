@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Seo } from '../components/layout/Seo'
 import overviewHero from '../assets/carevie/overview.png'
 import { carevie } from '../data/carevie'
+import { contactFormPath } from '../utils/contactPaths'
 import { Badge, Card, Container } from '../components/ui'
 
 function ScreenPlaceholder({ title }: { title: string }) {
@@ -40,7 +41,7 @@ export default function CareviePage() {
             <p className="mt-5 text-on-dark-muted">{carevie.headline}</p>
             <p className="mt-4 text-sm text-on-dark-subtle">{carevie.summary}</p>
             <Link
-              to="/contact"
+              to={contactFormPath({ topic: 'ai-solutions' })}
               className="mt-8 inline-flex rounded-md bg-on-dark px-5 py-2.5 text-sm font-semibold text-brand-950"
             >
               Discuss Carevie with our team

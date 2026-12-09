@@ -1,0 +1,464 @@
+@import './inner-theme.css';
+
+.about-cyera-fold {
+  background: #f9f8f4;
+}
+
+.about-cyera-hero {
+  --hero-gap-nav-title: clamp(56px, 5.8vw, 112px);
+  --hero-gap-title-lead: clamp(24px, 2.2vw, 44px);
+  --hero-gap-lead-cta: clamp(28px, 2.6vw, 52px);
+  --hero-gap-btn-panels: clamp(56px, 4.2vw, 84px);
+  background: #f9f8f4;
+  padding-top: var(--hero-gap-nav-title);
+  padding-bottom: var(--hero-gap-btn-panels);
+}
+
+.about-cyera-hero__container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.2vw, 2rem);
+  text-align: center;
+}
+
+.about-cyera-hero__title {
+  margin: 0;
+  max-width: 1280px;
+  margin-inline: auto;
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 3.9vw, 76px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--zp-prose-heading);
+  text-align: center;
+}
+
+.about-cyera-hero__title-line {
+  display: block;
+}
+
+.about-cyera-hero__title-light {
+  font-weight: 300;
+}
+
+.about-cyera-hero__lead {
+  margin: var(--hero-gap-title-lead) 0 0;
+  max-width: 1100px;
+  margin-inline: auto;
+  font-size: clamp(17px, 1.4vw, 28px);
+  line-height: 1.45;
+  color: var(--zp-prose-heading);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.about-cyera-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: var(--hero-gap-lead-cta);
+  height: clamp(52px, 3.3vw, 64px);
+  padding: 0 0.45rem 0 1.25rem;
+  border-radius: 14px;
+  background: #0b1530;
+  color: #ffffff;
+  font-size: clamp(16px, 1.15vw, 22px);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.about-cyera-hero__cta:hover {
+  background: #060d1f;
+}
+
+.about-cyera-hero__cta:focus-visible {
+  outline: 2px solid var(--zp-cta-violet);
+  outline-offset: 3px;
+}
+
+.about-cyera-hero__cta-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 2.6vw, 44px);
+  height: clamp(36px, 2.6vw, 44px);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+@media (min-width: 1440px) {
+  .about-cyera-hero__lead {
+    text-wrap: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-cyera-hero {
+    --hero-gap-nav-title: clamp(33.6px, 3.48vw, 67.2px);
+    --hero-gap-title-lead: clamp(14.4px, 1.32vw, 26.4px);
+    --hero-gap-lead-cta: clamp(16.8px, 1.56vw, 31.2px);
+    --hero-gap-btn-panels: clamp(33.6px, 2.52vw, 50.4px);
+  }
+
+  .about-cyera-hero__container {
+    padding-inline: 20px;
+  }
+
+  .about-cyera-hero__title {
+    font-size: clamp(32px, 9vw, 44px);
+    text-wrap: balance;
+  }
+
+  .about-cyera-hero__title-line {
+    display: inline;
+  }
+}
+
+.about-section-tint {
+  background: color-mix(in srgb, var(--zp-canvas) 97%, var(--zp-cta-violet) 3%);
+}
+
+.about-scale-band {
+  background: var(--zp-canvas);
+}
+
+.about-scale-card {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--zp-border);
+  background: var(--zp-card);
+}
+
+.about-scale-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--zp-accent-spectrum);
+  opacity: 0.55;
+}
+
+.about-scale-card:hover {
+  box-shadow: 0 12px 32px rgb(22 24 29 / 0.06);
+}
+
+.about-scale-card__value {
+  color: var(--zp-prose-heading);
+  transition: color 0.25s ease;
+}
+
+.about-scale-card:hover .about-scale-card__value {
+  background: var(--zp-accent-spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-scale-card__label {
+  color: var(--zp-prose-body);
+}
+
+.about-scale-card__glow {
+  opacity: 0;
+}
+
+/* Floating gems landscape band (below About hero) */
+.about-gems-band {
+  --about-gem-panel-w: 59vw;
+  overflow-x: hidden;
+  margin-top: 0;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.about-gems-band__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.about-gems-band__viewport {
+  position: relative;
+  width: 100%;
+}
+
+.about-gems-band__track {
+  display: flex;
+  gap: 2.2vw;
+  width: calc(59vw * 3 + 2.2vw * 2);
+  margin-left: calc(50vw - 29.5vw - 59vw - 2.2vw);
+}
+
+.about-gems-band__panel {
+  position: relative;
+  flex: 0 0 59vw;
+  width: 59vw;
+  height: clamp(320px, 33vw, 640px);
+  overflow: hidden;
+  border-radius: clamp(28px, 2.9vw, 56px);
+  background: linear-gradient(
+    180deg,
+    #c28fe8 0%,
+    #a39cf0 40%,
+    #869ff0 56%,
+    #7f9cf0 100%
+  );
+}
+
+.about-gems-band__panel--center {
+  outline: none;
+}
+
+.about-gems-band__landscape {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 44%;
+}
+
+.about-gems-band__landscape svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-gems-band__panel-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .10 0 0 0 0 .32 2.6 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.about-gems-band__pause {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgb(15 30 92 / 0.55);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease;
+  pointer-events: none;
+}
+
+.about-gems-band__panel--center:hover .about-gems-band__pause,
+.about-gems-band__panel--center:focus-within .about-gems-band__pause,
+.about-gems-band__pause:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.about-gems-band__pause:hover {
+  background: rgb(15 30 92 / 0.72);
+}
+
+.about-gems-band__pause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.about-gems-band__gems {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.about-gems-band__gem {
+  position: absolute;
+  width: var(--gem-size);
+  height: var(--gem-size);
+  margin-left: calc(var(--gem-size) * -0.5);
+  margin-top: calc(var(--gem-size) * -0.5);
+  will-change: transform;
+  animation: about-gem-float var(--dur) ease-in-out var(--delay) infinite alternate;
+  animation-duration: calc(var(--dur) / var(--float-speed, 1));
+}
+
+.about-gems-band__gem-tumble {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: about-gem-tumble var(--spin-dur) linear var(--delay) infinite;
+}
+
+.about-gems-band__gem-flip {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: about-gem-flip var(--flip-dur) ease-in-out var(--flip-delay) infinite alternate;
+}
+
+.about-gems-band__gem-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.about-gems-band--paused .about-gems-band__gem,
+.about-gems-band--paused .about-gems-band__gem-tumble,
+.about-gems-band--paused .about-gems-band__gem-flip {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-gems-band__gem,
+  .about-gems-band__gem-tumble,
+  .about-gems-band__gem-flip {
+    animation: none;
+  }
+}
+
+@keyframes about-gem-float {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  33% {
+    transform: translate(var(--dx1), var(--dy1));
+  }
+
+  66% {
+    transform: translate(var(--dx2), var(--dy2));
+  }
+
+  100% {
+    transform: translate(var(--dx1), var(--dy1));
+  }
+}
+
+@keyframes about-gem-tumble {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(var(--spin));
+  }
+}
+
+@keyframes about-gem-flip {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0.4);
+  }
+}
+
+/* Cyera-style approach + values dual cards */
+.about-dual-cards {
+  background: #f9f8f4;
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  border-block: 1px solid #e8ecef;
+}
+
+.about-dual-cards__grid {
+  display: grid;
+  gap: clamp(1rem, 2.2vw, 1.35rem);
+}
+
+@media (min-width: 900px) {
+  .about-dual-cards__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+}
+
+.about-dual-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: clamp(420px, 42vw, 520px);
+  padding: clamp(2.25rem, 4vw, 3.25rem) clamp(1.35rem, 3vw, 2.35rem)
+    clamp(1.75rem, 3vw, 2.25rem);
+  border: 1px solid #e6eaed;
+  border-radius: clamp(28px, 3vw, 48px);
+  background: #fff;
+}
+
+.about-dual-card__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--zp-prose-heading);
+}
+
+.about-dual-card__body {
+  margin: clamp(1rem, 2vw, 1.35rem) 0 0;
+  max-width: 38ch;
+  font-size: clamp(0.94rem, 1.05vw, 1.08rem);
+  line-height: 1.58;
+  color: var(--zp-prose-body);
+  text-wrap: balance;
+}
+
+.about-dual-card__diagram {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-bottom: 0.25rem;
+}
+
+.about-dual-card__svg {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .about-gems-band {
+    --about-gem-panel-w: 100vw;
+  }
+
+  .about-gems-band__track {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .about-gems-band__panel--side {
+    display: none;
+  }
+
+  .about-gems-band__panel--center {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 280px;
+  }
+
+  .about-gems-band__gem--hide-mobile {
+    display: none;
+  }
+}

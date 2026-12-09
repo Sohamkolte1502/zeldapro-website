@@ -65,11 +65,11 @@ export function SimpleDropPanel({
                     className={clsx(
                       'block rounded-lg border px-4 py-3 transition-colors duration-200',
                       isLightNav
-                        ? 'border-[#DCE5EA] hover:border-[#078BCB]/35 hover:bg-[#E8EEF1]'
+                        ? 'border-[#DCE5EA] hover:border-[var(--zp-blue)]/35 hover:bg-[#E8EEF1]'
                         : 'border-line-dark hover:border-electric-500/40 hover:bg-white/5',
                       'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
                       isLightNav
-                        ? 'focus-visible:outline-[#078BCB]'
+                        ? 'focus-visible:outline-[var(--zp-blue)]'
                         : 'focus-visible:outline-electric-600',
                     )}
                     onClick={onClose}
@@ -77,7 +77,7 @@ export function SimpleDropPanel({
                     <span
                       className={clsx(
                         'font-heading text-base',
-                        isLightNav ? 'text-[#172B3A]' : 'text-on-dark',
+                        isLightNav ? 'text-[var(--zp-navy)]' : 'text-on-dark',
                       )}
                     >
                       {item.title}

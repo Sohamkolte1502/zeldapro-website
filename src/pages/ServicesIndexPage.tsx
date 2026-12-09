@@ -1,11 +1,12 @@
 import { Seo } from '../components/layout/Seo'
-import { CategoryIndexBand } from '../components/category/CategoryIndexBand'
-import { CategoryPanelList } from '../components/category/CategoryPanelList'
+import { CatalogCardGrid } from '../components/catalog/CatalogCardGrid'
+import { ServicesCyeraHero } from '../components/catalog/ServicesCyeraHero'
 import { Container } from '../components/ui'
-import servicesHeroBg from '../assets/services/hero-bg.png'
 import { services } from '../data'
+import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
+import '../styles/catalog-index.css'
+import '../styles/inner-theme.css'
 
-const TITLE = 'AI & Technology Services'
 const DESCRIPTION =
   'A connected portfolio of advisory, engineering, and transformation services designed around real business outcomes.'
 
@@ -19,17 +20,13 @@ export default function ServicesIndexPage() {
   return (
     <>
       <Seo title="AI & Technology Services" description={DESCRIPTION} />
-      <div className="overflow-x-hidden bg-[#F5F7FA] pb-16 sm:pb-20">
-        <CategoryIndexBand
-          eyebrow="Services"
-          title={TITLE}
-          description={DESCRIPTION}
-          heroImageSrc={servicesHeroBg}
-        />
-        <Container className="relative z-10 -mt-10 sm:-mt-12">
-          <CategoryPanelList title="Services" items={items} basePath="/services" />
+      <div className="zp-inner-page catalog-index catalog-index--services overflow-x-hidden pb-16 sm:pb-20">
+        <ServicesCyeraHero description={DESCRIPTION} />
+        <Container className="zp-inner-section-tint relative z-10 px-4 pt-10 sm:pt-12">
+          <CatalogCardGrid items={items} basePath="/services" />
         </Container>
       </div>
+      <HomeNewClosing />
     </>
   )
 }

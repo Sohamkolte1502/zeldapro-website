@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { contactFormPath } from '../utils/contactPaths'
 import { motion, useReducedMotion, type MotionValue } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Container } from '../components/ui'
@@ -11,7 +12,7 @@ const HERO_HEADLINE_ACCENT = 'Smarter Enterprise.'
 const HERO_DESCRIPTION =
   'We help enterprises harness AI, modern software engineering and connected technologies to transform operations, unlock new possibilities and build lasting advantage.'
 const EXPLORE_CTA = { label: 'Explore our capabilities', to: '/services' }
-const TALK_CTA = { label: 'Talk to our experts', to: '/contact' }
+const TALK_CTA = { label: 'Talk to our experts', to: contactFormPath() }
 
 const heroStagger = {
   hidden: {},

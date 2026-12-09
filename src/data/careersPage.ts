@@ -1,12 +1,12 @@
 /**
- * Hero background — `src/assets/careers-hero.webp` or `src/assets/images/careers-hero.*`
+ * Split-hero illustration — `src/assets/images/careers-door-landscape.png`
  */
 export const careersHeroImageSpec = {
-  width: 1920,
-  height: 720,
-  aspectRatio: '8:3',
-  recommendedFormats: ['webp', 'jpg', 'png'] as const,
-  assetBasename: 'careers-hero',
+  width: 1024,
+  height: 1024,
+  aspectRatio: '1:1',
+  recommendedFormats: ['png', 'webp', 'jpg'] as const,
+  assetBasename: 'careers-door-landscape',
 } as const
 
 /**

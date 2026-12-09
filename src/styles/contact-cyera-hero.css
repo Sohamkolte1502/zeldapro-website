@@ -1,0 +1,146 @@
+/* Contact — Cyera-style panel, full-bleed low-poly landscape + form card */
+
+.contact-page {
+  --contact-canvas: #ffffff;
+  min-height: calc(100svh - var(--nav-h));
+  background: var(--contact-canvas);
+  padding-bottom: 0;
+}
+
+.contact-cyera-hero {
+  position: relative;
+  isolation: isolate;
+  margin: clamp(18px, 2vw, 26px) clamp(14px, 1.6vw, 28px) clamp(1.5rem, 3vw, 2.5rem);
+  min-height: clamp(680px, calc(100vh - var(--nav-h) - 40px), 920px);
+  overflow: hidden;
+  border-radius: clamp(22px, 2.4vw, 44px);
+  color: #ffffff;
+}
+
+.contact-cyera-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #5a8ec8;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 52% 46%;
+  transform: scale(1.03);
+}
+
+.contact-cyera-hero__atmo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      112deg,
+      rgb(8 20 51 / 0.42) 0%,
+      rgb(17 39 112 / 0.22) 34%,
+      rgb(36 66 192 / 0.08) 58%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, transparent 38%),
+    linear-gradient(0deg, rgb(42 18 24 / 0.28) 0%, transparent 42%);
+}
+
+.contact-cyera-hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.contact-cyera-hero__inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  min-height: clamp(640px, calc(100vh - var(--nav-h, 64px) - 40px), 920px);
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.35rem, 3.2vw, 3.25rem);
+}
+
+@media (min-width: 900px) {
+  .contact-cyera-hero__inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(2rem, 4vw, 4.5rem);
+    padding: clamp(2.75rem, 5vw, 4rem) clamp(2rem, 4vw, 3.75rem);
+  }
+}
+
+.contact-cyera-hero__copy {
+  flex: 0 1 38%;
+  max-width: 26rem;
+  padding-top: clamp(0.25rem, 1.5vw, 1.75rem);
+}
+
+@media (min-width: 900px) {
+  .contact-cyera-hero__copy {
+    padding-top: clamp(1rem, 2.5vw, 2.25rem);
+  }
+}
+
+.contact-cyera-hero__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 6vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.contact-cyera-hero__lead {
+  margin: clamp(1rem, 2vw, 1.35rem) 0 0;
+  max-width: 20rem;
+  font-size: clamp(1.0625rem, 1.45vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.94);
+}
+
+@media (min-width: 900px) {
+  .contact-cyera-hero__lead {
+    max-width: 22rem;
+  }
+}
+
+.contact-cyera-hero__card {
+  position: relative;
+  flex: 0 1 54%;
+  width: 100%;
+  max-width: 42rem;
+  border-radius: clamp(16px, 1.35vw, 24px);
+  background: #ffffff;
+  padding: clamp(1.65rem, 2.8vw, 2.65rem) clamp(1.5rem, 2.6vw, 2.35rem);
+  box-shadow:
+    0 32px 72px rgb(8 20 51 / 0.2),
+    0 10px 28px rgb(8 20 51 / 0.08);
+}
+
+@media (min-width: 900px) {
+  .contact-cyera-hero__card {
+    margin-top: clamp(0.25rem, 1.5vw, 1rem);
+    margin-left: auto;
+  }
+}
+
+.contact-hub-form-section--hero {
+  padding-bottom: 0;
+}
+
+.contact-hub-form-section--hero .contact-hub-form__shell {
+  max-width: none;
+  margin: 0;
+}

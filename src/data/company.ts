@@ -143,6 +143,6 @@ export const company: CompanyProfile = {
       },
     ],
     enquiriesNote:
-      'For enterprise AI, technology, and software enquiries worldwide.',
+      'For enterprise AI, technology, and software enquiries.',
   },
 }

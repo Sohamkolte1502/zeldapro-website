@@ -1,0 +1,110 @@
+import clsx from 'clsx'
+import { useReducedMotion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { ArrowButton } from '../../components/home-new/ArrowButton'
+import { HeroIllustration } from '../../components/home-new/HeroIllustration'
+import { Container } from '../../components/ui'
+import { homeNewHero } from '../../data/homeNew'
+
+export function HomeNewHero() {
+  const reduceMotion = useReducedMotion()
+  const animateHero = reduceMotion === false
+
+  return (
+    <>
+      {/* Mobile: copy on solid gradient, illustration fully below (no absolute layers). */}
+      <section
+        className={clsx(
+          'hn-hero hn-hero--mobile relative overflow-x-clip lg:hidden',
+          !animateHero && 'hn-hero--static',
+        )}
+        aria-label="Hero"
+      >
+        <div className="hn-hero-mobile__copy relative z-10">
+          <Container size="wide" className="px-5 pb-8 pt-24">
+            <HeroCopyContent animateHero={animateHero} />
+          </Container>
+        </div>
+        <HeroIllustration layout="stacked" mobileLite />
+      </section>
+
+      {/* Desktop: unchanged full-bleed backdrop + overlay. */}
+      <section
+        className={clsx(
+          'hn-hero hn-hero--desktop relative isolate hidden min-h-svh overflow-hidden bg-[#0d2163] text-white lg:block',
+          !animateHero && 'hn-hero--static',
+        )}
+        aria-label="Hero"
+      >
+        <HeroIllustration layout="backdrop" />
+        <HeroDesktopOverlay />
+        <div className="relative z-10">
+          <Container
+            size="wide"
+            className="flex min-h-svh flex-col justify-center pb-0 pt-28"
+          >
+            <HeroCopyContent animateHero={animateHero} />
+          </Container>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function HeroCopyContent({ animateHero }: { animateHero: boolean }) {
+  return (
+    <>
+      <h1 className="hn-display max-w-[16ch] text-[clamp(2.7rem,6.4vw,5.1rem)]">
+        <span
+          className={clsx(
+            'block font-semibold',
+            animateHero && 'hn-hero-copy hn-hero-copy--lead',
+          )}
+        >
+          {homeNewHero.lead}
+        </span>
+        <span
+          className={clsx(
+            'mt-1 block font-light text-white/88',
+            animateHero && 'hn-hero-copy hn-hero-copy--rest',
+          )}
+        >
+          {homeNewHero.rest}
+        </span>
+      </h1>
+      <p
+        className={clsx(
+          'mt-6 max-w-xl text-base leading-relaxed text-white/78 sm:text-lg',
+          animateHero && 'hn-hero-copy hn-hero-copy--sub',
+        )}
+      >
+        {homeNewHero.subline}
+      </p>
+      <div
+        className={clsx(
+          'mt-8 flex w-full max-w-md flex-col items-stretch gap-3 lg:max-w-none lg:flex-row lg:items-center lg:gap-5',
+          animateHero && 'hn-hero-copy hn-hero-copy--actions',
+        )}
+      >
+        <ArrowButton href={homeNewHero.primary.href}>
+          {homeNewHero.primary.label}
+        </ArrowButton>
+        <Link
+          to={homeNewHero.secondary.href}
+          className="link-underline text-sm font-semibold text-white/90"
+        >
+          {homeNewHero.secondary.label}
+        </Link>
+      </div>
+    </>
+  )
+}
+
+function HeroDesktopOverlay() {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(8,29,41,0.88)_0%,rgba(8,29,41,0.48)_38%,rgba(232,72,85,0.1)_58%,rgba(8,29,41,0.06)_72%,transparent_100%)]"
+      aria-hidden
+    />
+  )
+}
