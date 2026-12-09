@@ -330,3 +330,15 @@
 
 - `/contact`: rounded panel; left white “Contact us” copy; right white card with existing `ContactHubFormSection` (`layout="hero"`).
 - Full-section `contact-lowpoly-landscape.jpg` (`cover`, grain + atmospheric overlays); Cyera proportions; form logic unchanged; closing CTA below unchanged.
+
+## 2026-12-09 — Mobile experience (≤1023px)
+
+- Added `src/styles/mobile.css` (imported from `globals.css`) for touch targets, forms, footer, split-hero stacking, `100svh` contact hero heights, and `(hover: none)` pressed states.
+- Nav drawer: backdrop dismiss, `aria-controls`, 44px menu control, 48px link rows, focus on open, safe-area padding.
+- Breakpoint hygiene: catalog/careers split heroes, capability/outcome/challenge grids, and journey timeline align to `lg` (1024px) so tablet matches mobile stacking rules.
+- Viewport meta: `viewport-fit=cover` in `index.html`.
+
+## 2026-12-09 — Home (/) mobile animation + hero stack
+
+- Mobile hero: copy first, deferred stacked `HeroIllustration` (`xMidYMax meet`, clamp 280–340px); desktop keeps full-bleed backdrop unchanged at `lg+`.
+- Fewer hero shapes/towers/flows on mobile; slower CSS loops; IO + `visibilitychange` pause; GSAP scroll scenes skipped ≤1023px; `Reveal` shorter on mobile; section atmosphere decor thinned + pause off-screen.

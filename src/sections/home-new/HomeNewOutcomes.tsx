@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
+import { useMatchMobile } from '../../hooks/useMatchMobile'
 import { OutcomeIllustration } from '../../components/home-new/OutcomeIllustration'
 import { Reveal } from '../../components/home-new/Reveal'
 import { SectionAtmosphere } from '../../components/home-new/SectionAtmosphere'
@@ -14,10 +15,11 @@ gsap.registerPlugin(ScrollTrigger)
 export function HomeNewOutcomes() {
   const root = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
+  const mobile = useMatchMobile()
 
   useGSAP(
     () => {
-      if (reduce) return
+      if (reduce || mobile) return
       const ctx = gsap.context(() => {
         gsap.utils.toArray<SVGGeometryElement>('[data-hn-outcome-stroke]').forEach((el, i) => {
           const len =
@@ -44,7 +46,7 @@ export function HomeNewOutcomes() {
       }, root)
       return () => ctx.revert()
     },
-    { scope: root, dependencies: [reduce] },
+    { scope: root, dependencies: [reduce, mobile] },
   )
 
   return (
@@ -65,7 +67,7 @@ export function HomeNewOutcomes() {
             </h2>
           </div>
         </Reveal>
-        <ul className="hn-outcomes-grid mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+        <ul className="hn-outcomes-grid mt-14 grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-0">
           {homeNewOutcomes.cards.map((card, index) => (
             <li
               key={card.title}

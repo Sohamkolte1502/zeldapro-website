@@ -110,7 +110,7 @@
   background: #ffffff;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .catalog-split-hero__panels {
     flex-direction: row;
     align-items: stretch;

@@ -2,6 +2,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useRef } from 'react'
+import { useMatchMobile } from '../../hooks/useMatchMobile'
 import { homeNewCapabilities } from '../../data/homeNew'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -17,11 +18,12 @@ const nodes = [
 
 export function CapabilityDiagram() {
   const root = useRef<HTMLDivElement>(null)
+  const mobile = useMatchMobile()
 
   useGSAP(
     () => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduce) return
+      if (reduce || mobile) return
       const tl = gsap.timeline({
         scrollTrigger: { trigger: root.current, start: 'top 82%' },
       })
@@ -43,7 +45,7 @@ export function CapabilityDiagram() {
         )
         .from('[data-hn-core]', { scale: 0.7, opacity: 0, duration: 0.45 }, '-=0.35')
     },
-    { scope: root },
+    { scope: root, dependencies: [mobile] },
   )
 
   return (

@@ -4,7 +4,13 @@ import { useEffect, useRef, useState } from 'react'
 
 type HeroIllustrationProps = {
   className?: string
+  /** `backdrop` = full-bleed behind copy (desktop). `stacked` = below copy on mobile. */
+  layout?: 'backdrop' | 'stacked'
+  /** Mobile stacked: skip heavy entrance; keep subtle loops only. */
+  mobileLite?: boolean
 }
+
+const STACKED_VIEWBOX = '120 200 1200 700'
 
 /** Core in right sky — below navbar safe zone */
 const CORE = { x: 1080, y: 318 }
@@ -25,7 +31,13 @@ function FacetedTower({
   const base = top + h
   const w = 22 + h * 0.12
   return (
-    <g className={clsx('hn-hero-intro-tower', intro)}>
+    <g
+      className={clsx(
+        'hn-hero-intro-tower',
+        intro,
+        intro === 'hn-hero-intro-tower--b' && 'hn-hero-shape--hide-mobile',
+      )}
+    >
       <g transform={`translate(${x} ${base})`} style={{ transformBox: 'fill-box' }}>
         <polygon points={`${-w},0 0,${-h} ${w},0`} fill="#0E5A60" />
         <polygon
@@ -48,28 +60,48 @@ function FacetedTower({
   )
 }
 
-export function HeroIllustration({ className }: HeroIllustrationProps) {
+export function HeroIllustration({
+  className,
+  layout = 'backdrop',
+  mobileLite = false,
+}: HeroIllustrationProps) {
   const root = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
   const animateHero = reduceMotion === false
-  const [paused, setPaused] = useState(false)
+  const stacked = layout === 'stacked'
+  const [inView, setInView] = useState(true)
+  const [tabHidden, setTabHidden] = useState(false)
+  const paused = !inView || tabHidden
 
   useEffect(() => {
     const node = root.current
     if (!node || !animateHero) return
-    const io = new IntersectionObserver(([e]) => setPaused(!e.isIntersecting), {
-      threshold: 0.08,
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
+      threshold: 0.05,
+      rootMargin: '40px 0px',
     })
     io.observe(node)
     return () => io.disconnect()
+  }, [animateHero])
+
+  useEffect(() => {
+    if (!animateHero) return
+    const onVisibility = () => setTabHidden(document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    setTabHidden(document.hidden)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [animateHero])
 
   return (
     <div
       ref={root}
       className={clsx(
-        'hn-hero-scene pointer-events-none absolute inset-0 overflow-hidden bg-[#0d2163]',
+        'hn-hero-scene pointer-events-none overflow-hidden bg-[#0d2163]',
+        stacked
+          ? 'hn-hero-scene--stacked relative w-full'
+          : 'hn-hero-scene--backdrop absolute inset-0',
         !animateHero && 'hn-hero-scene--static',
+        mobileLite && stacked && 'hn-hero-scene--mobile-lite',
         paused && 'hn-hero-scene--paused',
         className,
       )}
@@ -77,16 +109,35 @@ export function HeroIllustration({ className }: HeroIllustrationProps) {
     >
       <div className="hn-hero-scene__sky hn-hero-intro-sky absolute inset-0" />
       <svg
-        className="hn-hero-scene__art absolute inset-0 h-full w-full"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
+        className={clsx(
+          'hn-hero-scene__art h-full w-full',
+          stacked ? 'hn-hero-scene__art--stacked' : 'absolute inset-0',
+        )}
+        viewBox={stacked ? STACKED_VIEWBOX : '0 0 1440 900'}
+        preserveAspectRatio={stacked ? 'xMidYMax meet' : 'xMidYMid slice'}
       >
         <g className="hn-hero-scene__shapes hn-hero-intro-shapes" opacity="0.42">
           <rect x="168" y="200" width="20" height="20" rx="6" fill="#B7C6FF" />
           <circle cx="280" cy="268" r="10" fill="#9FB4FF" />
           <polygon points="380,168 398,142 416,168" fill="#C9D6FF" />
-          <rect x="120" y="340" width="18" height="18" rx="5" fill="#C9D6FF" opacity="0.85" />
-          <circle cx="220" cy="420" r="8" fill="#9FB4FF" opacity="0.7" />
+          <rect
+            className="hn-hero-shape--hide-mobile"
+            x="120"
+            y="340"
+            width="18"
+            height="18"
+            rx="5"
+            fill="#C9D6FF"
+            opacity="0.85"
+          />
+          <circle
+            className="hn-hero-shape--hide-mobile"
+            cx="220"
+            cy="420"
+            r="8"
+            fill="#9FB4FF"
+            opacity="0.7"
+          />
         </g>
 
         <g className="hn-hero-scene__hill-back hn-hero-intro-hill-back">
@@ -148,6 +199,7 @@ export function HeroIllustration({ className }: HeroIllustrationProps) {
           {TOWERS.map((t) => (
             <line
               key={`flow-${t.x}`}
+              className={clsx(t.intro === 'hn-hero-intro-tower--b' && 'hn-hero-shape--hide-mobile')}
               x1={CORE.x}
               y1={CORE.y}
               x2={t.x}

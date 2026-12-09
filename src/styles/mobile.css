@@ -1,0 +1,264 @@
+/* Mobile-only overrides — max-width: 1023px. Desktop (1024px+) unchanged. */
+
+@media (max-width: 1023px) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .site-header-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  header[class*='fixed'] {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .mobile-nav-drawer {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 1023px) and (hover: none) {
+  .home-new .hn-problem-card:hover,
+  .home-new .hn-capability-link:hover,
+  .home-new .hn-journey-card:hover,
+  .home-new .hn-outcomes-grid .hn-outcome-col:hover,
+  .catalog-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: inherit;
+  }
+
+  .home-new .hn-problem-card:active {
+    border-color: var(--hn-red-bright);
+    transform: translateY(-0.12rem);
+  }
+
+  .home-new .hn-capability-link:active {
+    border-color: var(--hn-red-bright);
+  }
+
+  .catalog-card:active {
+    border-color: var(--zp-border);
+    background: #fff;
+    box-shadow: 0 12px 28px rgb(22 24 29 / 0.06);
+    transform: translateY(-2px);
+  }
+
+  .contact-hub-form__submit:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+}
+
+@media (max-width: 1023px) {
+  .home-new .hn-eyebrow,
+  .about-eyebrow,
+  .zp-inner-eyebrow {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .home-new .hn-problem-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-new .hn-outcomes-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .home-new .hn-hero .link-underline {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    padding-block: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .home-new .hn-hero .hn-arrow-btn,
+  .home-new .hn-hero a[class*='hn-arrow-btn'] {
+    width: 100%;
+    max-width: 20rem;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  .contact-cyera-hero {
+    min-height: clamp(520px, calc(100svh - var(--nav-h) - 40px), 920px);
+  }
+
+  .contact-cyera-hero__inner {
+    min-height: clamp(480px, calc(100svh - var(--nav-h, 64px) - 48px), 920px);
+  }
+
+  .catalog-split-hero__panels {
+    flex-direction: column;
+    height: auto !important;
+  }
+
+  .catalog-split-hero__illust {
+    order: -1;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 240px;
+    border-radius: 20px;
+  }
+
+  .catalog-split-hero__content {
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 1.75rem 1.25rem;
+  }
+
+  .catalog-split-hero__title {
+    font-size: clamp(1.75rem, 7vw, 2.35rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .catalog-split-hero__cta {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+  }
+
+  .careers-split-hero .catalog-split-hero__illust {
+    height: 240px;
+    min-height: 240px;
+  }
+
+  .contact-hub-form__grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .cu-line {
+    padding-top: 1.35rem;
+  }
+
+  .cu-line__control {
+    min-height: 52px;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .cu-line__control--area {
+    min-height: 7rem;
+  }
+
+  .cu-line__label {
+    font-size: 1rem;
+  }
+
+  .cu-line:focus-within .cu-line__label,
+  .cu-line.is-filled .cu-line__label {
+    font-size: 0.875rem;
+  }
+
+  .cu-line__error {
+    font-size: 0.875rem;
+  }
+
+  .contact-hub-form__submit {
+    width: 100%;
+    min-height: 52px;
+    font-size: 1rem;
+  }
+
+  #contact-form input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+  #contact-form select,
+  #contact-form textarea,
+  form.careers-contact-form
+    input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+  form.careers-contact-form select,
+  form.careers-contact-form textarea {
+    min-height: 52px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  form.careers-contact-form textarea,
+  #contact-form textarea.cu-line__control--area {
+    min-height: 7rem;
+  }
+
+  form.careers-contact-form button[type='submit'] {
+    width: 100%;
+    min-height: 52px;
+    font-size: 1rem;
+  }
+
+  .site-footer {
+    padding-top: 3rem;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .site-footer__link-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+
+  .site-footer__connect--wide {
+    grid-column: 1 / -1;
+  }
+
+  .cu-check {
+    min-height: 48px;
+    align-items: center;
+  }
+
+  .cu-check__box {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .detail-section-nav a {
+    min-height: 48px;
+    padding-inline: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .home-new h1,
+  .home-new h2,
+  .catalog-split-hero__title,
+  .about-cyera-hero__title,
+  .contact-cyera-hero__title {
+    text-wrap: balance;
+  }
+
+  .site-footer__intro,
+  .site-footer__links a,
+  .site-footer__heading,
+  .site-footer__bottom {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .site-footer__links a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    margin: 0;
+    padding-block: 0.35rem;
+  }
+
+  .site-footer__carevie {
+    min-height: 48px;
+    padding: 0.65rem 0.85rem;
+  }
+}

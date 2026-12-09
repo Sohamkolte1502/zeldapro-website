@@ -32,7 +32,7 @@ export function HomeNewCapabilities() {
           <CapabilityDiagram />
         </div>
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-12 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
           {homeNewCapabilities.areas.map((area, index) => (
             <li key={area.title}>
               <Reveal className="h-full" delay={index * 0.04}>

@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { ArrowRight, Loader2 } from 'lucide-react'
-import { type FormEvent, useId, useMemo, useState } from 'react'
+import { type FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { careerRoleAreas } from '../../data/careersForm'
 import type { ContactTopic } from '../../data/contactTopics'
@@ -66,6 +66,24 @@ export function CareersContactForm({
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const [honeypot, setHoneypot] = useState('')
+  const formRef = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    const form = formRef.current
+    if (!form) return
+    const mq = window.matchMedia('(max-width: 1023px)')
+    const onFocusIn = (event: FocusEvent) => {
+      if (!mq.matches) return
+      const target = event.target
+      if (!(target instanceof HTMLElement)) return
+      if (!target.matches('input, textarea, select')) return
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      })
+    }
+    form.addEventListener('focusin', onFocusIn)
+    return () => form.removeEventListener('focusin', onFocusIn)
+  }, [submitted])
 
   const errors = useMemo(() => {
     const next: Partial<Record<CareersFieldKey, string>> = {}
@@ -185,7 +203,8 @@ export function CareersContactForm({
 
   return (
     <form
-      className={shellClass}
+      ref={formRef}
+      className={clsx(shellClass, 'careers-contact-form')}
       onSubmit={handleSubmit}
       noValidate
       aria-describedby={submitError ? statusId : undefined}

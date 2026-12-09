@@ -66,7 +66,7 @@
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .home-new .hn-problem-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -612,17 +612,157 @@
   animation-play-state: paused;
 }
 
-@media (max-width: 1024px) {
-  .home-new .hn-hero-scene__art {
-    transform: scale(0.92);
-    transform-origin: 74% 42%;
+@media (max-width: 1023px) {
+  .home-new .hn-hero--desktop,
+  .home-new .hn-hero-scene--backdrop {
+    display: none !important;
+  }
+
+  .home-new .hn-hero--mobile {
+    display: block;
+    background: #0d2163;
+  }
+
+  .home-new .hn-hero-mobile__copy {
+    background: var(--hn-cta-sky-gradient, var(--zp-hero-gradient));
+  }
+
+  .home-new .hn-hero-scene--stacked {
+    height: clamp(280px, 52vw, 340px);
+    margin-top: 0;
+    border-radius: 20px 20px 0 0;
+    flex-shrink: 0;
+  }
+
+  .home-new .hn-hero-scene__art--stacked {
+    position: absolute;
+    inset: 0;
+    transform: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-new .hn-hero-shape--hide-mobile {
+    display: none;
+  }
+
+  .home-new .hn-hero--mobile:not(.hn-hero--static) .hn-hero-copy {
+    opacity: 1;
+    transform: translateY(12px);
+    animation: hn-hero-copy-in-mobile 0.4s ease-out both;
+  }
+
+  .home-new .hn-hero--mobile:not(.hn-hero--static) .hn-hero-copy--lead {
+    animation-delay: 0.05s;
+  }
+
+  .home-new .hn-hero--mobile:not(.hn-hero--static) .hn-hero-copy--rest {
+    animation-delay: 0.1s;
+  }
+
+  .home-new .hn-hero--mobile:not(.hn-hero--static) .hn-hero-copy--sub {
+    animation-delay: 0.15s;
+  }
+
+  .home-new .hn-hero--mobile:not(.hn-hero--static) .hn-hero-copy--actions {
+    animation-delay: 0.2s;
+  }
+
+  .home-new .hn-hero-scene--mobile-lite:not(.hn-hero-scene--static) .hn-hero-intro-sky,
+  .home-new .hn-hero-scene--mobile-lite:not(.hn-hero-scene--static) .hn-hero-intro-hill-back,
+  .home-new .hn-hero-scene--mobile-lite:not(.hn-hero-scene--static) .hn-hero-intro-hill-mid,
+  .home-new .hn-hero-scene--mobile-lite:not(.hn-hero-scene--static) .hn-hero-intro-hill-front,
+  .home-new .hn-hero-scene--mobile-lite:not(.hn-hero-scene--static) .hn-hero-intro-tower,
+  .home-new .hn-hero-scene--mobile-lite:not(.hn-hero-scene--static) .hn-hero-intro-core,
+  .home-new .hn-hero-scene--mobile-lite:not(.hn-hero-scene--static) .hn-hero-intro-flows,
+  .home-new .hn-hero-scene--mobile-lite:not(.hn-hero-scene--static) .hn-hero-intro-shapes {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .home-new .hn-hero-scene:not(.hn-hero-scene--static) .hn-hero-halo-breathe {
+    animation-duration: 11s;
+    will-change: transform, opacity;
+  }
+
+  .home-new .hn-hero-scene:not(.hn-hero-scene--static) .hn-hero-beacon {
+    animation-duration: 7s;
+    will-change: opacity;
+  }
+
+  .home-new .hn-float {
+    animation-duration: 12s;
+    will-change: transform;
+  }
+
+  .home-new .hn-orbit {
+    animation-duration: 64s;
+    will-change: transform;
+  }
+
+  .home-new .hn-dash {
+    animation-duration: 22s;
+  }
+
+  .home-new .hn-atmos-blur {
+    filter: none;
+    opacity: 0.14;
+  }
+
+  .home-new .hn-atmos-decor--b,
+  .home-new .hn-atmos-decor--d,
+  .home-new .hn-atmos-decor--e {
+    display: none;
+  }
+
+  .home-new .hn-shift-orbit {
+    opacity: 0.35;
+    animation-duration: 72s;
+  }
+
+  .home-new .hn-section-atmosphere--paused .hn-float,
+  .home-new .hn-section-atmosphere--paused .hn-orbit,
+  .home-new .hn-section-atmosphere--paused .hn-dash,
+  .home-new .hn-section-atmosphere--paused .hn-pulse,
+  .home-new .hn-section-atmosphere--paused .hn-ring-spin,
+  .home-new .hn-hero-scene--paused .hn-hero-halo-breathe,
+  .home-new .hn-hero-scene--paused .hn-hero-beacon {
+    animation-play-state: paused;
   }
 }
 
-@media (max-width: 640px) {
-  .home-new .hn-hero-scene__art {
-    transform: scale(0.78);
-    transform-origin: 72% 38%;
+@keyframes hn-hero-rise-mobile {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hn-hero-core-in-mobile {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hn-hero-copy-in-mobile {
+  from {
+    transform: translateY(14px);
+  }
+
+  to {
+    transform: translateY(0);
   }
 }
 
@@ -646,8 +786,7 @@
     animation: none;
   }
 
-  .home-new .hn-hero-scene__art {
-    transform: scale(0.78);
-    transform-origin: 72% 38%;
+  .home-new .hn-hero-scene--backdrop .hn-hero-scene__art {
+    transform: none;
   }
 }

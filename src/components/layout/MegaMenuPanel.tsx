@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { useEffect, useId, type ReactNode } from 'react'
+import { useEffect, useId, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { NAV_THEME } from '../../data/navTheme'
 import { Container } from '../ui'
@@ -243,15 +243,19 @@ export function MobileAccordionSection({
 }
 
 export function MobileNavDrawer({
+  id,
   open,
   onClose,
   children,
   light = false,
+  panelRef,
 }: {
+  id?: string
   open: boolean
   onClose: () => void
   children: ReactNode
   light?: boolean
+  panelRef?: RefObject<HTMLDivElement | null>
 }) {
   const reduceMotion = useReducedMotion()
 
@@ -272,23 +276,33 @@ export function MobileNavDrawer({
   if (!open) return null
 
   return (
-    <motion.div
-      className={clsx(
-        'fixed inset-0 z-[120] lg:hidden',
-        light
-          ? 'bg-[#F0F4F6] text-[var(--zp-navy)] shadow-[0_4px_18px_rgba(7,19,31,0.08)]'
-          : 'dark-surface bg-[#000000]',
-      )}
-      initial={reduceMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Mobile navigation"
-    >
-      <div className="flex h-full flex-col overflow-y-auto px-5 pb-8 pt-4">
-        {children}
-      </div>
-    </motion.div>
+    <div className="fixed inset-0 z-[120] lg:hidden" role="presentation">
+      <button
+        type="button"
+        className="absolute inset-0 bg-black/35"
+        aria-label="Close menu"
+        onClick={onClose}
+      />
+      <motion.div
+        id={id}
+        ref={panelRef}
+        className={clsx(
+          'mobile-nav-drawer absolute inset-y-0 right-0 flex w-full max-w-none flex-col shadow-[0_4px_18px_rgba(7,19,31,0.12)]',
+          light
+            ? 'bg-[#F0F4F6] text-[var(--zp-navy)]'
+            : 'dark-surface bg-[#000000]',
+        )}
+        initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: 16 }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <div className="flex h-full min-h-0 flex-col overflow-y-auto px-5 pb-8 pt-4">
+          {children}
+        </div>
+      </motion.div>
+    </div>
   )
 }

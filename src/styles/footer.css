@@ -11,6 +11,10 @@
   gap: 2.375rem;
 }
 
+.site-footer__link-columns {
+  display: contents;
+}
+
 .site-footer__intro {
   max-width: 18.125rem;
   margin-top: 1.125rem;

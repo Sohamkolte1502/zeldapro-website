@@ -57,10 +57,12 @@ export function Footer() {
             <p className="site-footer__intro">{footerIntro}</p>
           </div>
 
-          <FooterLinkColumn title="Explore" links={footerExploreLinks} activePath={pathname} />
-          <FooterLinkColumn title="Discover" links={footerDiscoverLinks} activePath={pathname} />
-          <div className="site-footer__connect">
-            <FooterLinkColumn title="Connect" links={footerConnectLinks} activePath={pathname} />
+          <div className="site-footer__link-columns">
+            <FooterLinkColumn title="Explore" links={footerExploreLinks} activePath={pathname} />
+            <FooterLinkColumn title="Discover" links={footerDiscoverLinks} activePath={pathname} />
+            <div className="site-footer__connect site-footer__connect--wide">
+              <FooterLinkColumn title="Connect" links={footerConnectLinks} activePath={pathname} />
+            </div>
           </div>
         </div>
 

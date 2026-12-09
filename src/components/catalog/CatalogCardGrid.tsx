@@ -20,7 +20,7 @@ export function CatalogCardGrid({
   linkLabel = 'Learn more',
 }: CatalogCardGridProps) {
   return (
-    <ul className="grid gap-5 sm:gap-6 md:grid-cols-2">
+    <ul className="grid gap-5 sm:gap-6 lg:grid-cols-2">
       {items.map((item, index) => (
         <li key={item.slug}>
           <Link

@@ -371,6 +371,73 @@
   }
 }
 
+/* Cyera-style approach + values dual cards */
+.about-dual-cards {
+  background: #f9f8f4;
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  border-block: 1px solid #e8ecef;
+}
+
+.about-dual-cards__grid {
+  display: grid;
+  gap: clamp(1rem, 2.2vw, 1.35rem);
+}
+
+@media (min-width: 900px) {
+  .about-dual-cards__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+}
+
+.about-dual-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: clamp(420px, 42vw, 520px);
+  padding: clamp(2.25rem, 4vw, 3.25rem) clamp(1.35rem, 3vw, 2.35rem)
+    clamp(1.75rem, 3vw, 2.25rem);
+  border: 1px solid #e6eaed;
+  border-radius: clamp(28px, 3vw, 48px);
+  background: #fff;
+}
+
+.about-dual-card__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--zp-prose-heading);
+}
+
+.about-dual-card__body {
+  margin: clamp(1rem, 2vw, 1.35rem) 0 0;
+  max-width: 38ch;
+  font-size: clamp(0.94rem, 1.05vw, 1.08rem);
+  line-height: 1.58;
+  color: var(--zp-prose-body);
+  text-wrap: balance;
+}
+
+.about-dual-card__diagram {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-bottom: 0.25rem;
+}
+
+.about-dual-card__svg {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+}
+
 @media (max-width: 767px) {
   .about-gems-band {
     --about-gem-panel-w: 100vw;

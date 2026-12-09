@@ -110,6 +110,23 @@ export function ContactHubFormSection({
   useContactFormAnchor()
 
   useEffect(() => {
+    const form = formRef.current
+    if (!form) return
+    const mq = window.matchMedia('(max-width: 1023px)')
+    const onFocusIn = (event: FocusEvent) => {
+      if (!mq.matches) return
+      const target = event.target
+      if (!(target instanceof HTMLElement)) return
+      if (!target.matches('input, textarea, select')) return
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      })
+    }
+    form.addEventListener('focusin', onFocusIn)
+    return () => form.removeEventListener('focusin', onFocusIn)
+  }, [submitted, hero])
+
+  useEffect(() => {
     setValues((v) => ({
       ...v,
       topicSlug: slugFromTopicQuery(queryTopic) ?? '',

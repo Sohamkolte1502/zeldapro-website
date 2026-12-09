@@ -5,14 +5,13 @@ import { Seo } from '../components/layout/Seo'
 import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
 import { AboutCyeraHero } from '../components/pages/about/AboutCyeraHero'
 import { AboutFloatingGemsBand } from '../components/pages/about/AboutFloatingGemsBand'
+import { AboutApproachValuesCards } from '../components/pages/about/AboutApproachValuesCards'
 import { AboutScaleMarkers } from '../components/pages/about/AboutScaleMarkers'
 import '../styles/about-page.css'
 import { Container } from '../components/ui'
 import { company } from '../data'
 import {
   aboutCapabilityPillars,
-  aboutHighlights,
-  aboutMetaFields,
   aboutPageMeta,
   aboutWhoWeAre,
 } from '../data/aboutPage'
@@ -29,86 +28,9 @@ export default function AboutPage() {
 
       <AboutWhoWeAreSection />
 
-      <section className="border-b border-line bg-surface-0">
-        <Container className="py-10 sm:py-12">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {aboutMetaFields.map((field) => (
-              <div
-                key={field.label}
-                className="rounded-xl border border-line bg-surface-50 px-4 py-4 shadow-sm"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-                  {field.label}
-                </p>
-                <p className="mt-2 text-sm font-medium leading-snug text-brand-950">
-                  {field.value}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {aboutHighlights.map((card) => (
-              <div
-                key={card.title}
-                className="about-highlight-card rounded-xl border px-5 py-5 shadow-sm"
-              >
-                <h2 className="font-heading text-base text-brand-950">{card.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{card.body}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       <AboutScaleMarkers />
 
-      <section className="bg-surface-50 py-12 sm:py-16">
-        <Container>
-          <h2 className="font-heading text-2xl text-brand-950 sm:text-3xl">Core values</h2>
-          <p className="mt-2 max-w-2xl text-sm text-ink-muted">
-            Principles that shape how we advise, build, and support enterprise programmes.
-          </p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {company.values.map((value) => (
-              <li
-                key={value.title}
-                className="rounded-2xl border border-line bg-surface-0 p-6 shadow-sm"
-              >
-                <h3 className="font-heading text-lg text-brand-950">{value.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  {value.description}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section className="bg-surface-0 py-12 sm:py-16">
-        <Container>
-          <div className="max-w-2xl">
-            <h2 className="font-heading text-2xl text-brand-950 sm:text-3xl">Our approach</h2>
-            <p className="mt-2 text-ink-muted">
-              Discover → Design → Engineer → Integrate → Evolve.
-            </p>
-          </div>
-          <ol className="mt-10 grid gap-4 lg:grid-cols-5">
-            {company.approachSteps.map((step, index) => (
-              <li
-                key={step.slug}
-                className="about-approach-card relative rounded-2xl border border-line bg-surface-50 p-5"
-              >
-                <span className="about-approach-index font-heading text-sm font-semibold">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-2 font-heading text-base text-brand-950">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.summary}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <AboutApproachValuesCards />
 
       <section className="bg-surface-50 py-12 sm:py-16">
         <Container>

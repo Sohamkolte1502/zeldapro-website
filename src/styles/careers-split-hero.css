@@ -62,7 +62,7 @@
   margin-top: clamp(1.25rem, 2vw, 1.75rem);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .careers-split-hero .catalog-split-hero__panels {
     display: flex;
     flex-direction: row;

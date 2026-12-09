@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
+import { useMatchMobile } from '../../hooks/useMatchMobile'
 import { Reveal } from '../../components/home-new/Reveal'
 import { SectionAtmosphere } from '../../components/home-new/SectionAtmosphere'
 import { Container } from '../../components/ui'
@@ -14,10 +15,11 @@ export function HomeNewJourney() {
   const root = useRef<HTMLElement>(null)
   const timeline = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+  const mobile = useMatchMobile()
 
   useGSAP(
     () => {
-      if (reduce || !timeline.current) return
+      if (reduce || mobile || !timeline.current) return
       const trigger = timeline.current
       const st = { trigger, start: 'top 88%', once: true }
       const ctx = gsap.context(() => {
@@ -61,7 +63,7 @@ export function HomeNewJourney() {
       }, timeline)
       return () => ctx.revert()
     },
-    { scope: timeline, dependencies: [reduce] },
+    { scope: timeline, dependencies: [reduce, mobile] },
   )
 
   return (
@@ -86,7 +88,7 @@ export function HomeNewJourney() {
           </div>
         </Reveal>
 
-        <div ref={timeline} className="hn-journey-timeline relative mt-14 hidden md:block">
+        <div ref={timeline} className="hn-journey-timeline relative mt-14 hidden lg:block">
           <span
             data-hn-journey-rail
             className="pointer-events-none absolute left-[4%] right-[4%] top-[1.65rem] z-[1] block h-px origin-left bg-[var(--hn-violet)]"
@@ -126,7 +128,7 @@ export function HomeNewJourney() {
           </ul>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:hidden">
+        <ul className="mt-10 grid grid-cols-1 gap-4 lg:hidden">
           {homeNewJourney.steps.map((step, stepIndex) => (
             <li key={step.title}>
               <Reveal delay={stepIndex * 0.06}>

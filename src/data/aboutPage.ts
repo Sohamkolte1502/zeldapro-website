@@ -67,6 +67,12 @@ export const aboutCapabilityPillars = [
   },
 ] as const
 
+export const aboutApproachCardLead =
+  'Discover → Design → Engineer → Integrate → Evolve. We clarify goals and readiness, shape architecture and governance, deliver with security and documentation, connect people and systems for adoption, and refine capabilities as needs mature.'
+
+export const aboutValuesCardLead =
+  'Business-led thinking keeps technology anchored to outcomes and context. Engineering discipline builds integration, security, and quality in from the start. Responsible innovation plans for transparency, privacy, and human oversight so teams can adopt with confidence.'
+
 export const aboutScaleMarkers = [
   { label: 'Service practices', value: '9' },
   { label: 'AI solution patterns', value: '6' },

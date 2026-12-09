@@ -1,5 +1,6 @@
 import { HnGrainOverlay } from './HnGrainOverlay'
 import { motion, useReducedMotion } from 'framer-motion'
+import { useMatchMobile } from '../../hooks/useMatchMobile'
 
 const visuals: Record<string, { label: string; accent: string }> = {
   business: { label: 'Outcomes-led scope', accent: 'var(--hn-amber)' },
@@ -10,7 +11,9 @@ const visuals: Record<string, { label: string; accent: string }> = {
 
 export function AdvantageTabVisual({ tabId }: { tabId: string }) {
   const reduce = useReducedMotion()
+  const mobile = useMatchMobile()
   const meta = visuals[tabId] ?? visuals.business
+  const showShimmer = !reduce && !mobile
 
   return (
     <div className="hn-gradient-advantage-visual relative h-full min-h-[22rem] w-full overflow-hidden rounded-[1.8rem]">
@@ -86,11 +89,11 @@ export function AdvantageTabVisual({ tabId }: { tabId: string }) {
           </g>
         )}
       </svg>
-      {!reduce ? (
+      {showShimmer ? (
         <motion.div
-          className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"
+          className="hn-advantage-shimmer absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"
           animate={{ x: ['-30%', '30%'] }}
-          transition={{ duration: 6, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+          transition={{ duration: 10, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
         />
       ) : null}
       <p className="absolute bottom-6 left-6 right-6 z-[1] font-heading text-xl font-medium text-white sm:text-2xl">

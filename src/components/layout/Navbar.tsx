@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { Menu, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV_THEME } from '../../data/navTheme'
 import { contactFormPath, contactTopicPath } from '../../utils/contactPaths'
@@ -51,6 +51,8 @@ const primaryNavItems = [
 export function Navbar() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const mobileMenuId = useId()
+  const menuPanelRef = useRef<HTMLDivElement>(null)
   const cinematic = location.pathname === '/'
   const chrome: NavChrome = cinematic ? 'cinematic' : 'default'
   const drawerLight = isLightNav || cinematic
@@ -59,10 +61,19 @@ export function Navbar() {
     setMobileOpen(false)
   }, [location.pathname])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const panel = menuPanelRef.current
+    const focusable = panel?.querySelector<HTMLElement>(
+      'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    )
+    focusable?.focus()
+  }, [mobileOpen])
+
   return (
     <header
       className={clsx(
-        'fixed inset-x-0 top-0 z-50 w-full border-b transition-colors duration-200 print:hidden',
+        'site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b transition-colors duration-200 print:hidden',
         cinematic
           ? 'border-[#E5ECEF] bg-white text-[#172B3A] shadow-[0_4px_20px_rgba(8,29,41,0.08)]'
           : isLightNav
@@ -111,7 +122,7 @@ export function Navbar() {
             <button
               type="button"
               className={clsx(
-                'inline-flex items-center justify-center rounded-md p-2 lg:hidden',
+                'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 lg:hidden',
                 cinematic
                   ? 'text-[#172B3A] hover:bg-[#EEF3F5]'
                   : isLightNav
@@ -119,6 +130,7 @@ export function Navbar() {
                     : 'text-white hover:bg-white/10',
               )}
               aria-expanded={mobileOpen}
+              aria-controls={mobileMenuId}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMobileOpen((v) => !v)}
             >
@@ -129,9 +141,11 @@ export function Navbar() {
       </Container>
 
       <MobileNavDrawer
+        id={mobileMenuId}
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
         light={drawerLight}
+        panelRef={menuPanelRef}
       >
         <div className="mb-6 flex items-center justify-between">
           <HomeLogoLink onNavigate={() => setMobileOpen(false)}>
@@ -140,7 +154,7 @@ export function Navbar() {
           <button
             type="button"
             className={clsx(
-              'rounded-md p-2 transition-colors duration-200',
+              'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 transition-colors duration-200',
               drawerLight
                 ? 'text-[#172B3A] hover:bg-[#DCE5EA]/60'
                 : 'text-on-dark hover:bg-white/10',
@@ -151,7 +165,7 @@ export function Navbar() {
             <X size={24} />
           </button>
         </div>
-        <nav aria-label="Mobile primary">
+        <nav aria-label="Mobile primary" className="flex min-h-0 flex-1 flex-col">
           <ul
             className={clsx(
               'space-y-1 border-b pb-4',
@@ -164,7 +178,7 @@ export function Navbar() {
                   to={item.to}
                   className={({ isActive }) =>
                     clsx(
-                      'block rounded-md border-l-2 py-3 pl-3 text-base font-medium transition-colors duration-200',
+                      'flex min-h-12 items-center rounded-md border-l-2 py-2 pl-3 text-base font-medium transition-colors duration-200',
                       drawerLight
                         ? isActive
                           ? 'border-[#078BCB] text-[#078BCB]'
@@ -184,7 +198,7 @@ export function Navbar() {
           <Link
             to={contactFormPath()}
             className={clsx(
-              'mt-6 flex w-full items-center justify-center rounded-md px-5 py-3 text-sm font-semibold transition-colors duration-200',
+              'mt-auto flex min-h-12 w-full items-center justify-center rounded-md px-5 py-3 text-base font-semibold transition-colors duration-200',
               'bg-[#081d29] text-white hover:bg-[#0f3346]',
             )}
             onClick={() => setMobileOpen(false)}
