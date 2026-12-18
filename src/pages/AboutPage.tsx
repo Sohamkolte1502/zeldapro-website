@@ -46,7 +46,7 @@ export default function AboutPage() {
               <ScrollRevealItem key={pillar.href}>
               <Link
                 to={pillar.href}
-                className="about-pillar-card group flex h-full flex-col rounded-2xl border border-line bg-surface-0 p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="about-pillar-card zp-tilt group flex h-full flex-col rounded-2xl border border-line bg-surface-0 p-6 shadow-sm transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <h3 className="about-pillar-card__title font-heading text-lg font-medium tracking-tight">
                   {pillar.title}

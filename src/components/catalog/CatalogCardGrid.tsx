@@ -34,7 +34,7 @@ export function CatalogCardGrid({
         >
           <Link
             to={getItemTo ? getItemTo(item) : `${basePath}/${item.slug}`}
-            className="catalog-card catalog-card__link group flex h-full gap-5 rounded-[1.35rem] p-6 sm:gap-6 sm:p-8"
+            className="catalog-card catalog-card__link zp-tilt group flex h-full gap-5 rounded-[1.35rem] p-6 sm:gap-6 sm:p-8"
           >
             <CatalogWireIcon index={index} />
             <span className="flex min-w-0 flex-1 flex-col">

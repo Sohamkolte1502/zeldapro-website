@@ -1,3 +1,12 @@
+## 2026-12-18 — Preloader and route transitions (animations branch, Stage 5)
+
+- Session preloader (`SitePreloader`): brand + spectrum progress, slide-up exit; Skip / Esc; once per tab via sessionStorage.
+- `PageTransition`: AnimatePresence cross-fade + vertical drift between routes; toggles via `motionFeatures.pageTransitions`.
+
+## 2026-12-18 — Pointer interactions (animations branch, Stage 4)
+
+- Magnetic `.zp-magnetic` CTAs, `.zp-tilt` catalog/about cards, footer underline draws (custom cursor disabled per art direction); forms use `data-no-cursor` where needed.
+
 ## 2026-12-18 — Scroll section reveals (animations branch, Stage 3)
 
 - GSAP ScrollTrigger batch: `ScrollRevealGroup` / `ScrollRevealItem`, masked `ScrollRevealHeading` (`scroll-reveal.css`).

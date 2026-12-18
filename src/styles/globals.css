@@ -5,6 +5,8 @@
 @import './mobile.css';
 @import './hero-intro.css';
 @import './scroll-reveal.css';
+@import './interactions.css';
+@import './preloader-transitions.css';
 @import './software-page.css';
 
 @theme {
@@ -77,6 +79,7 @@ html.lenis body {
 
 :root {
   --nav-h: 64px;
+  --zp-cursor-size: 36px;
 
   /* Zeldapro theme — sourced from /home-new */
   --zp-hero-gradient: linear-gradient(

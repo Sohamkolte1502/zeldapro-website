@@ -24,7 +24,7 @@ export function ContactCyeraHero() {
             {LEAD}
           </p>
         </HeroIntroScope>
-        <div className="contact-cyera-hero__card">
+        <div className="contact-cyera-hero__card" data-no-cursor>
           <ContactHubFormSection layout="hero" />
         </div>
       </div>

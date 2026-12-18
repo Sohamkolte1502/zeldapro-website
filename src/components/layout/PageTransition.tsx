@@ -1,6 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useLocation } from 'react-router-dom'
 import { type ReactNode } from 'react'
+import { easeOutPremium, motionFeatures } from '../../animations/motionConfig'
+import { transitionConfig } from '../../animations/transitionConfig'
 
 type PageTransitionProps = {
   children: ReactNode
@@ -10,18 +12,24 @@ export function PageTransition({ children }: PageTransitionProps) {
   const { pathname } = useLocation()
   const reduceMotion = useReducedMotion()
 
-  if (reduceMotion) {
+  if (reduceMotion || !motionFeatures.pageTransitions) {
     return <div key={pathname}>{children}</div>
   }
 
+  const { enterY, exitY, duration } = transitionConfig.route
+
   return (
-    <motion.div
-      key={pathname}
-      initial={false}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={pathname}
+        className="page-transition-shell"
+        initial={{ opacity: 0, y: enterY }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: exitY }}
+        transition={{ duration, ease: easeOutPremium }}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
   )
 }

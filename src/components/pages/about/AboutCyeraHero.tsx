@@ -26,7 +26,11 @@ export function AboutCyeraHero() {
           <p data-hero="lead" className="about-cyera-hero__lead">
             {aboutPageMeta.subtitle}
           </p>
-          <Link data-hero="cta" to="/contact" className="about-cyera-hero__cta group">
+          <Link
+            data-hero="cta"
+            to="/contact"
+            className="about-cyera-hero__cta zp-magnetic group"
+          >
             <span className="about-cyera-hero__cta-label">Contact Us</span>
             <span className="about-cyera-hero__cta-icon" aria-hidden>
               <ArrowRight size={16} strokeWidth={2.25} className="text-[#0B1530]" />

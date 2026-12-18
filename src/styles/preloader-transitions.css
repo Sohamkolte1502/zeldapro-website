@@ -1,0 +1,68 @@
+html.zp-preloader-lock {
+  overflow: hidden;
+}
+
+.zp-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  background: linear-gradient(165deg, #0a081f 0%, #0d2163 45%, #193393 100%);
+  color: #fff;
+  will-change: transform;
+}
+
+.zp-preloader__logo {
+  width: min(11rem, 42vw);
+  height: auto;
+}
+
+.zp-preloader__track {
+  width: min(12rem, 50vw);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.zp-preloader__bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #4fd9c8, #7a62f0, #eb7b9f);
+}
+
+.zp-preloader__skip {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.08);
+  padding: 0.45rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.9);
+  transition: background 0.2s ease;
+}
+
+.zp-preloader__skip:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.zp-preloader__skip:focus-visible {
+  outline: 2px solid #7a62f0;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zp-preloader {
+    display: none;
+  }
+}

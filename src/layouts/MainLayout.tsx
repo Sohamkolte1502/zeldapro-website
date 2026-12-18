@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import { RouteScrollSync, SmoothScroll } from '../animations'
+import { RouteScrollSync, SiteInteractions, SitePreloader, SmoothScroll } from '../animations'
 import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PageTransition } from '../components/layout/PageTransition'
@@ -9,7 +9,9 @@ export function MainLayout() {
     <SmoothScroll>
     <div className="app-chrome flex min-h-svh flex-col">
       <SkipToContent />
+      <SitePreloader />
       <RouteScrollSync />
+      <SiteInteractions />
       <Navbar />
       <main
         id="main-content"

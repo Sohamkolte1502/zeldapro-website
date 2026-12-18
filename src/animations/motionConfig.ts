@@ -5,8 +5,7 @@
 
 export const motionFeatures = {
   lenis: true,
-  /** Reserved for Stage 4+ */
-  customCursor: true,
+  customCursor: false,
   magneticButtons: true,
   cardTilt: true,
   pageTransitions: true,

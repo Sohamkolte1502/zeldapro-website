@@ -158,7 +158,11 @@ function HeroContent({
       </p>
       {contactCta === 'brand' ? (
         <div data-hero="cta" className="detail-hero-cta">
-          <ArrowButton href={contactHref} tone="brand" className="min-h-14 text-base sm:text-lg">
+          <ArrowButton
+            href={contactHref}
+            tone="brand"
+            className="min-h-14 text-base sm:text-lg"
+          >
             Let&apos;s talk
           </ArrowButton>
         </div>
@@ -166,7 +170,7 @@ function HeroContent({
         <Link
           data-hero="cta"
           to={contactHref}
-          className="detail-hero-cta group inline-flex items-center gap-4 text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-400"
+          className="detail-hero-cta zp-magnetic group inline-flex items-center gap-4 text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-400"
         >
           <span className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">
             Let&apos;s talk

@@ -22,7 +22,7 @@ export function ArrowButton({
     <Link
       to={href}
       className={clsx(
-        'group inline-flex w-fit max-w-full min-h-12 items-stretch overflow-hidden rounded-md text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+        'zp-magnetic group inline-flex w-fit max-w-full min-h-12 items-stretch overflow-hidden rounded-md text-[15px] font-semibold transition-[box-shadow,filter] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
         light && 'bg-white text-[var(--hn-deep-navy)] focus-visible:outline-white',
         tone === 'dark' && 'bg-[var(--hn-navy)] text-white focus-visible:outline-[var(--hn-navy)]',
         brand &&

@@ -46,7 +46,7 @@ export function ServicesCyeraHero({ description }: ServicesCyeraHeroProps) {
           <Link
             data-hero="cta"
             to={contactServicesPath()}
-            className="catalog-split-hero__cta group"
+            className="catalog-split-hero__cta zp-magnetic group"
           >
             <span className="catalog-split-hero__cta-label">Talk to our experts</span>
             <span className="catalog-split-hero__cta-icon" aria-hidden>
