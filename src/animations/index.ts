@@ -1,0 +1,16 @@
+export { Reveal, type RevealProps } from './Reveal'
+export { RouteScrollSync } from './RouteScrollSync'
+export { SmoothScroll } from './SmoothScroll'
+export { ensureGsapPlugins, gsap, ScrollTrigger } from './gsap'
+export {
+  duration,
+  easeOutPremium,
+  gsapEase,
+  motionFeatures,
+  offsetY,
+  revealMotion,
+  stagger,
+  type RevealPreset,
+} from './motionConfig'
+export { getLenis, scrollToTop, setLenis } from './scrollControl'
+export { useMotionPreference, usePrefersReducedMotionMedia } from './useMotionPreference'

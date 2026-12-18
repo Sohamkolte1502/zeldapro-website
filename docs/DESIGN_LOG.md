@@ -1,3 +1,8 @@
+## 2026-12-18 — Motion foundation (animations branch, Stage 1)
+
+- Added `src/animations/`: shared `motionConfig`, GSAP plugin bootstrap, Lenis + ScrollTrigger sync (desktop lg+, off for reduced motion / mobile), `RouteScrollSync` on navigate, unified `Reveal` (`preset: section | home`).
+- `MainLayout` wrapped in `SmoothScroll`; merged duplicate Reveal implementations via re-exports.
+
 ## 2026-12-16 — Management Team page brand alignment
 
 - Retired mint/teal page tokens; `--zp-navy`, crimson accents, `#E1E8F2` borders, `--zp-prose-*` body copy across profiles, vision, shift, chips, tagline lockup.

@@ -1,14 +1,15 @@
 import { Outlet } from 'react-router-dom'
+import { RouteScrollSync, SmoothScroll } from '../animations'
 import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PageTransition } from '../components/layout/PageTransition'
-import { ScrollToTop } from '../components/layout/ScrollToTop'
 import { SkipToContent } from '../components/layout/SkipToContent'
 export function MainLayout() {
   return (
+    <SmoothScroll>
     <div className="app-chrome flex min-h-svh flex-col">
       <SkipToContent />
-      <ScrollToTop />
+      <RouteScrollSync />
       <Navbar />
       <main
         id="main-content"
@@ -21,5 +22,6 @@ export function MainLayout() {
       </main>
       <Footer />
     </div>
+    </SmoothScroll>
   )
 }
