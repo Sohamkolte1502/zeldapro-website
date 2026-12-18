@@ -11,6 +11,9 @@ export function RelatedCarousel(props: RelatedCarouselProps) {
         heading={props.heading}
         items={props.items}
         sectionId={props.sectionId}
+        description={props.description}
+        sectionBackground={props.sectionBackground}
+        accent={props.accent}
       />
     )
   }

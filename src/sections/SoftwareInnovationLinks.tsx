@@ -18,7 +18,7 @@ const linkItems: LinkItem[] = [
   })),
   ...innovationFocusAreas.map((p) => ({
     label: p.title,
-    href: '/innovation',
+    href: `/innovation#${p.id}`,
   })),
 ]
 

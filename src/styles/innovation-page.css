@@ -1,0 +1,37 @@
+/* /innovation — catalog split hero with telescope art panel */
+
+.catalog-split-hero__illust--innovation {
+  display: flex;
+  background: #3d5a6e;
+}
+
+.innovation-split-hero__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+@media (max-width: 1023px) {
+  .catalog-split-hero__illust--innovation {
+    height: min(40vh, 320px);
+  }
+
+  .innovation-split-hero__art {
+    object-position: center 45%;
+  }
+}
+
+@media (max-width: 767px) {
+  .catalog-split-hero__illust--innovation {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .innovation-split-hero__art {
+    object-fit: contain;
+    object-position: center center;
+  }
+}

@@ -2,6 +2,7 @@ import clsx from 'clsx'
 import { ArrowRight } from 'lucide-react'
 import { motion, type MotionValue } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { ArrowButton } from '../../home-new/ArrowButton'
 import { contactFormPath } from '../../../utils/contactPaths'
 import { getIndustryHeroImage } from './industryHeroImages'
 
@@ -27,33 +28,62 @@ export type DetailHeroProps = {
   resolveHeroImage?: ResolveHeroImage
   curtainMotion?: DetailCurtainMotion
   fillSticky?: boolean
+  /** Slow zoom-out on hero background (service detail pages). */
+  heroBackgroundZoom?: boolean
+  /** Home-new brand gradient CTA (AI solution detail). */
+  contactCta?: 'default' | 'brand'
 }
 
 function HeroMedia({
   slug,
   resolveHeroImage,
+  heroBackgroundZoom = false,
 }: {
   slug: string
   resolveHeroImage: ResolveHeroImage
+  heroBackgroundZoom?: boolean
 }) {
   const src = resolveHeroImage(slug)
   const dev = import.meta.env.DEV
 
   if (src) {
+    if (heroBackgroundZoom) {
+      return (
+        <div
+          key={slug}
+          className="detail-hero-bg-layer detail-hero-bg-layer--zoom"
+          aria-hidden
+        >
+          <div className="detail-hero-bg-layer__zoom">
+            <img
+              src={src}
+              alt=""
+              width={2400}
+              height={1100}
+              className="detail-hero-bg-layer__media"
+              decoding="async"
+            />
+          </div>
+        </div>
+      )
+    }
+
     return (
-      <img
-        src={src}
-        alt=""
-        width={2400}
-        height={1100}
-        className="absolute inset-0 h-full w-full object-cover"
-        decoding="async"
-      />
+      <div className="detail-hero-bg-layer" aria-hidden>
+        <img
+          src={src}
+          alt=""
+          width={2400}
+          height={1100}
+          className="detail-hero-bg-layer__media"
+          decoding="async"
+        />
+      </div>
     )
   }
 
   return (
-    <div className="absolute inset-0 bg-[#0B1424]">
+    <div className="detail-hero-bg-layer bg-[#0B1424]">
       <svg
         className="absolute inset-0 h-full w-full opacity-30"
         xmlns="http://www.w3.org/2000/svg"
@@ -95,12 +125,14 @@ function HeroContent({
   description,
   breadcrumb,
   contactHref = contactFormPath(),
+  contactCta = 'default',
   curtainMotion,
 }: {
   headline: string
   description: string
   breadcrumb: DetailHeroBreadcrumb
   contactHref?: string
+  contactCta?: 'default' | 'brand'
   curtainMotion?: DetailCurtainMotion
 }) {
   const categoryLabel = breadcrumb.parentLabel.toUpperCase()
@@ -116,20 +148,28 @@ function HeroContent({
       <div className="detail-hero-divider" aria-hidden />
       <h1 className="detail-hero-headline">{headline}</h1>
       <p className="detail-hero-description">{description}</p>
-      <Link
-        to={contactHref}
-        className="detail-hero-cta group inline-flex items-center gap-4 text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-400"
-      >
-        <span className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">
-          Let&apos;s talk
-        </span>
-        <span
-          className="inline-flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center rounded-full bg-white text-brand-950 shadow-lg shadow-black/30 transition-opacity group-hover:opacity-90 sm:h-14 sm:w-14"
-          aria-hidden
+      {contactCta === 'brand' ? (
+        <div className="detail-hero-cta">
+          <ArrowButton href={contactHref} tone="brand" className="min-h-14 text-base sm:text-lg">
+            Let&apos;s talk
+          </ArrowButton>
+        </div>
+      ) : (
+        <Link
+          to={contactHref}
+          className="detail-hero-cta group inline-flex items-center gap-4 text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-400"
         >
-          <ArrowRight size={23} strokeWidth={2.25} />
-        </span>
-      </Link>
+          <span className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">
+            Let&apos;s talk
+          </span>
+          <span
+            className="inline-flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center rounded-full bg-white text-brand-950 shadow-lg shadow-black/30 transition-opacity group-hover:opacity-90 sm:h-14 sm:w-14"
+            aria-hidden
+          >
+            <ArrowRight size={23} strokeWidth={2.25} />
+          </span>
+        </Link>
+      )}
     </div>
   )
 
@@ -160,6 +200,8 @@ export function DetailHero({
   resolveHeroImage = getIndustryHeroImage,
   curtainMotion,
   fillSticky = false,
+  heroBackgroundZoom = false,
+  contactCta = 'default',
 }: DetailHeroProps) {
   const heightClass = fillSticky
     ? 'detail-hero-header detail-hero-header--sticky h-full'
@@ -173,7 +215,11 @@ export function DetailHero({
       )}
     >
       <div className="detail-hero-overlay hero-section-overlay detail-hero-shell relative flex min-h-0 flex-1 flex-col">
-        <HeroMedia slug={slug} resolveHeroImage={resolveHeroImage} />
+        <HeroMedia
+          slug={slug}
+          resolveHeroImage={resolveHeroImage}
+          heroBackgroundZoom={heroBackgroundZoom}
+        />
 
         <div className="absolute inset-0 z-10 flex items-center">
           <div className="detail-hero-container w-full py-10 sm:py-12 lg:py-16">
@@ -182,6 +228,7 @@ export function DetailHero({
               description={description}
               breadcrumb={breadcrumb}
               contactHref={contactHref}
+              contactCta={contactCta}
               curtainMotion={curtainMotion}
             />
           </div>

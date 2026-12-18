@@ -1,3 +1,5 @@
+import type { DetailAccent } from './detailAccent'
+
 export type RelatedCarouselItem = {
   slug: string
   title: string
@@ -26,6 +28,9 @@ export type RelatedCarouselPeekProps = {
   heading: string
   items: RelatedCarouselItem[]
   sectionId?: string
+  description?: string
+  sectionBackground?: string
+  accent?: DetailAccent
 }
 
 export type RelatedCarouselProps =

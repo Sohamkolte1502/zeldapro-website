@@ -11,9 +11,11 @@ import {
   useState,
 } from 'react'
 import { Link } from 'react-router-dom'
-import { iconForSolutionSlug } from '../../catalog/catalogIcons'
 import { Container } from '../../ui'
-import { getSolutionHeroImage } from './solutionHeroImages'
+import {
+  resolveCarouselIcon,
+  resolveCarouselImage,
+} from './relatedCarouselMedia'
 import type { RelatedCarouselDefaultProps, RelatedCarouselItem } from './relatedCarouselTypes'
 
 const SWIPE_THRESHOLD_PX = 48
@@ -23,16 +25,14 @@ function CarouselSurface({ children }: { children: ReactNode }) {
 }
 
 function CarouselMedia({
-  slug,
-  title,
-  imageUrl,
+  item,
   className,
 }: {
-  slug: string
-  title: string
-  imageUrl: string | null
+  item: RelatedCarouselItem
   className?: string
 }) {
+  const { slug, title } = item
+  const imageUrl = resolveCarouselImage(item)
   const mediaClass = clsx(
     'relative h-full w-full overflow-hidden bg-brand-950',
     className,
@@ -48,7 +48,7 @@ function CarouselMedia({
           height={1100}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
       </div>
     )
@@ -79,7 +79,7 @@ function CarouselMedia({
         </defs>
         <rect width="100%" height="100%" fill={`url(#carousel-grid-${slug})`} />
       </svg>
-      {createElement(iconForSolutionSlug(slug), {
+      {createElement(resolveCarouselIcon(item), {
         size: 36,
         className: 'relative z-10 text-electric-400',
         'aria-hidden': true,
@@ -103,7 +103,7 @@ function CarouselCard({
   total: number
   onWhiteSurface?: boolean
 }) {
-  const imageUrl = item.image ?? getSolutionHeroImage(item.slug)
+  const exploreLabel = item.linkLabel ?? 'Explore solution'
 
   return (
     <Link
@@ -118,13 +118,8 @@ function CarouselCard({
         'lg:flex-row lg:items-stretch',
       )}
     >
-      <div className="h-52 w-full shrink-0 sm:h-56 lg:h-auto lg:min-h-[17.5rem] lg:w-[55%] lg:rounded-l-[20px]">
-        <CarouselMedia
-          slug={item.slug}
-          title={item.title}
-          imageUrl={imageUrl}
-          className="lg:rounded-l-[20px]"
-        />
+      <div className="aspect-[16/10] w-full shrink-0 sm:aspect-[16/9] lg:aspect-auto lg:h-[17.5rem] lg:w-[48%] lg:max-w-[28rem] lg:rounded-l-[20px] xl:h-[18.5rem]">
+        <CarouselMedia item={item} className="lg:rounded-l-[20px]" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center bg-white px-6 py-6 sm:px-8 sm:py-8 lg:py-10">
         {item.badge ? (
@@ -144,7 +139,7 @@ function CarouselCard({
             'transition-colors group-hover:bg-brand-900',
           )}
         >
-          Explore solution
+          {exploreLabel}
           <ArrowRight
             size={16}
             aria-hidden

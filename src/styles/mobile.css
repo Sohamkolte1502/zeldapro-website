@@ -5,15 +5,38 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  img,
-  svg,
+  img:not(.site-logo),
   video {
     max-width: 100%;
     height: auto;
   }
 
+  svg {
+    max-width: 100%;
+  }
+
+  .home-new .hn-outcome-col svg {
+    width: 5.25rem;
+    height: 4.25rem;
+    max-width: 5.25rem;
+  }
+
+  /* Keep the wordmark at a fixed height so the menu button stays on screen. */
+  .site-logo {
+    width: auto;
+    height: 2.25rem;
+    max-width: min(46vw, 9.5rem);
+    object-fit: contain;
+    object-position: left center;
+  }
+
   .site-header-safe {
     padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Later .app-chrome { padding-top: var(--nav-h) } must not drop the notch inset. */
+  .app-chrome.app-chrome {
+    padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
   }
 
   header[class*='fixed'] {
@@ -30,6 +53,7 @@
   .home-new .hn-problem-card:hover,
   .home-new .hn-capability-link:hover,
   .home-new .hn-journey-card:hover,
+  .home-new .hn-shift-point:hover,
   .home-new .hn-outcomes-grid .hn-outcome-col:hover,
   .catalog-card:hover {
     transform: none;
@@ -44,6 +68,16 @@
 
   .home-new .hn-capability-link:active {
     border-color: var(--hn-red-bright);
+  }
+
+  .home-new .hn-shift-point:active {
+    border-color: var(--hn-red-bright);
+    box-shadow:
+      0 0 0 1px var(--hn-red-bright),
+      0 20px 44px var(--hn-red-mist),
+      0 0 32px var(--hn-red-glow);
+    background: rgb(255 255 255 / 0.12);
+    transform: translateY(-2px);
   }
 
   .catalog-card:active {
@@ -75,7 +109,7 @@
     gap: 2.5rem;
   }
 
-  .home-new .hn-hero .link-underline {
+  .home-new .hn-hero:not(:has(.hn-hero-phone)) .link-underline {
     display: inline-flex;
     min-height: 48px;
     align-items: center;
@@ -83,12 +117,15 @@
     font-size: 1rem;
   }
 
-  .home-new .hn-hero .hn-arrow-btn,
-  .home-new .hn-hero a[class*='hn-arrow-btn'] {
-    width: 100%;
-    max-width: 20rem;
+  .home-new .hn-hero:not(:has(.hn-hero-phone)) .hn-arrow-btn,
+  .home-new .hn-hero:not(:has(.hn-hero-phone)) a[class*='hn-arrow-btn'],
+  .home-new .hn-hero:not(:has(.hn-hero-phone)) a.group,
+  .home-new a.group,
+  .hn-closing-band a.group {
+    width: fit-content;
+    max-width: 100%;
     justify-content: center;
-    min-height: 48px;
+    min-height: 44px;
   }
 
   .contact-cyera-hero {
@@ -108,7 +145,9 @@
     order: -1;
     flex: 0 0 auto;
     width: 100%;
-    height: 240px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
     border-radius: 20px;
   }
 
@@ -131,8 +170,21 @@
   }
 
   .careers-split-hero .catalog-split-hero__illust {
-    height: 240px;
-    min-height: 240px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    max-height: 92vw;
+  }
+
+  .careers-door-art__scene {
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .catalog-split-hero__illust--industries img,
+  .catalog-split-hero__illust--solutions .floating-islands-scene__svg {
+    object-fit: contain;
+    object-position: center center;
   }
 
   .contact-hub-form__grid--2 {
@@ -260,5 +312,83 @@
   .site-footer__carevie {
     min-height: 48px;
     padding: 0.65rem 0.85rem;
+  }
+}
+
+/* Phone widths only — tablet (768px+) and desktop button chrome stay as designed. */
+@media (max-width: 767px) {
+  .home-new .hn-hero a.group,
+  .home-new a.group,
+  .hn-closing-band a.group {
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .home-new .hn-hero-phone__actions a.group,
+  .home-new .hn-hero-phone__actions .link-underline {
+    width: 100% !important;
+    max-width: min(9.25rem, 38vw) !important;
+    min-height: 28px !important;
+  }
+
+  .home-new .hn-hero-phone__actions .link-underline {
+    min-height: 28px !important;
+    padding-block: 0 !important;
+    font-size: clamp(10px, 2.85vw, 12px) !important;
+  }
+
+  .home-new .hn-hero:not(:has(.hn-hero-phone)) .hn-arrow-btn__chevron {
+    width: auto;
+    border-left: 0;
+    background: transparent;
+    padding-right: 0.85rem;
+  }
+
+  .catalog-split-hero__cta {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    height: 44px;
+    min-height: 44px;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0 1.15rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .catalog-split-hero__cta-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .catalog-split-hero__cta-icon svg {
+    color: #fff;
+    stroke: #fff;
+  }
+
+  .mt-tagline__brand {
+    font-size: clamp(2.75rem, 16vw, 4.5rem);
+    letter-spacing: 0.04em;
+  }
+
+  .mt-tagline__script {
+    white-space: normal;
+    max-width: min(92vw, 20rem);
+    line-height: 1.15;
+  }
+
+  .mt-page .cta-band .btn,
+  .mt-page .btn-primary {
+    min-height: 44px;
+    width: 100%;
+    justify-content: center;
   }
 }

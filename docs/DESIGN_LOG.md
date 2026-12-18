@@ -1,3 +1,51 @@
+## 2026-12-16 — Management Team page brand alignment
+
+- Retired mint/teal page tokens; `--zp-navy`, crimson accents, `#E1E8F2` borders, `--zp-prose-*` body copy across profiles, vision, shift, chips, tagline lockup.
+- Hero: `--zp-cta-ink-warm` copy card; neutral portraits panel; crimson frame borders.
+- Statement band: `--zp-closing-gradient` with navy wash; blue/violet accents on counter and quotes.
+- Shift “glow” card: `--zp-cta-ink`; bottom CTA band matches warm crimson panel + white primary button.
+
+## 2026-12-16 — AI solution detail brand accent
+
+- `--zp-heading-spectrum` (crimson-first, blue tail) + `.zp-spectrum-heading` with `width: fit-content`; `/home-new` `.hn-spectrum-heading` uses the same token. AI detail eyebrows use the gradient too.
+- `/services/:slug` uses `accent="brand"` on overview label, section nav, **Related AI solutions**, **Key capabilities** (headings + capability cards).
+- `/industries/:slug` uses the same `accent="brand"` as AI solution detail: overview industry label, section titles, carousel, How AI helps cards, services panel + CTAs.
+- `/ai-solutions/:slug` uses `accent="brand"`: section titles (spectrum gradient), sub-labels/icons, step indices, carousel pager, section nav active, and services panel tabs/numbered list.
+- `--zp-brand-btn-gradient` + `.zp-brand-btn`: services panel **Discuss with Zeldapro** on industry + AI detail (brand accent); **View service detail** = spectrum outline pill.
+
+## 2026-12-15 — Management Team page
+
+- Mobile pass (phones ≤767px): header logo capped so the menu stays visible; phone CTAs share height, radius, and inline icon. Tablet/desktop button chrome unchanged. Vite `server.host: true` for LAN testing.
+
+## 2026-12-14 — Hero glass towers
+
+- Replaced three green faceted “tree” towers with `GlassTowers` (navy glass faces, seeded windows, crimson beacons); dashed flows terminate on beacons; mid hill still masks bases.
+
+## 2026-12-12 — Home hero “The Spotlight” (smart-focus pass)
+
+- Perspective process grid + indigo/violet sky inside `HeroSpotlight`; hills and landscape chrome removed from `HeroIllustration`.
+- GSAP sequence: grid scan → three golden beams → Forecast / Review / Approve tiles + caption “AI where it counts.”
+
+## 2026-12-12 — Home hero “The Reroute” (superseded)
+
+- Network map experiment; removed in favour of The Spotlight.
+
+## 2026-12-12 — About gems band: single full-width card
+
+- `AboutFloatingGemsBand`: removed left/right peek panels and track offset; one 16:9 card aligned to `max-w-content` + navbar padding; `max-height: calc(100vh - nav - 48px)`; crystals/pause unchanged.
+
+## 2026-12-12 — Services index hero art
+
+- `/services` split-hero left panel: cairn landscape (`services-hero-cairn.png`) replaces SVG slab illustration; full-bleed cover like Software / Innovation.
+
+## 2026-12-12 — Innovation index hero art
+
+- `/innovation`: telescope illustration in split-hero left panel (`innovation-hero-telescope.png`), cover fit matching Software hero pattern.
+
+## 2026-12-10 — Industry relevant services panel (horizontal tabs + split card)
+
+- `RelevantServicesOfferingsPanel`: horizontal scrollable tab row under intro; full-width bordered card with 40/60 grid on `lg+` (contain image on `#F5F7FA`, copy + 2-col capabilities + CTAs); stacked below `lg`; 200ms opacity on tab change.
+
 ## 2026-12-08 — About page Cyera-style fold
 
 - Replaced full-viewport gradient `InnerPageHero` (mountain scene) with light `#f9f8f4` editorial hero: large mixed-weight heading, subtitle, dark Contact CTA; gems band tucked directly underneath in `about-cyera-fold`.
@@ -342,3 +390,12 @@
 
 - Mobile hero: copy first, deferred stacked `HeroIllustration` (`xMidYMax meet`, clamp 280–340px); desktop keeps full-bleed backdrop unchanged at `lg+`.
 - Fewer hero shapes/towers/flows on mobile; slower CSS loops; IO + `visibilitychange` pause; GSAP scroll scenes skipped ≤1023px; `Reveal` shorter on mobile; section atmosphere decor thinned + pause off-screen.
+
+## 2026-12-10 — Industry overview geometric diagrams
+
+- `GeoIcons.jsx` + `diagram` on industry & service detail data; shared `DetailOverviewDiagram` in overview two-column grid (`lg+`), spectrum stroke, `--geo-bg: #fff`, fade-in; stacked ~220px on mobile.
+
+## 2026-12-10 — Service detail hero zoom-out
+
+- Service, AI solution, and industry detail pages: `DetailHero` background layer animates `scale(1.18)` → `1` over 8s (`heroZoomOut` in `globals.css`; tokens `--detail-hero-zoom-from`, `--detail-hero-zoom-duration`).
+- Background isolated in `.detail-hero-bg-layer`; overlay (`::before`) and copy unchanged; `prefers-reduced-motion` disables animation; `key={slug}` remounts background on route change.

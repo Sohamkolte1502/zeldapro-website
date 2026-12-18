@@ -1,5 +1,6 @@
 import type { Service } from './services'
 import type { Solution } from './solutions'
+import type { DetailDiagramName } from './industryDiagrams'
 
 export type IllustrativeScenario = {
   title: string
@@ -17,6 +18,8 @@ export type IndustryOverview = {
 export type Industry = {
   slug: string
   title: string
+  /** Geometric overview illustration (`GeoIcon` name). */
+  diagram: DetailDiagramName
   overview: IndustryOverview
   challenges: string[]
   howAiHelps: string[]
@@ -29,6 +32,7 @@ export const industries: Industry[] = [
   {
     slug: 'healthcare-life-sciences',
     title: 'Healthcare & Life Sciences',
+    diagram: 'radar',
     overview: {
       headline: 'Intelligence that respects clinical context',
       paragraphs: [
@@ -77,6 +81,7 @@ export const industries: Industry[] = [
   {
     slug: 'banking-financial-services',
     title: 'Banking & Financial Services',
+    diagram: 'shield',
     overview: {
       headline: 'Modern service without weakening control',
       paragraphs: [
@@ -125,6 +130,7 @@ export const industries: Industry[] = [
   {
     slug: 'manufacturing-industrial',
     title: 'Manufacturing & Industrial',
+    diagram: 'cube',
     overview: {
       headline: 'From plant data to earlier, safer decisions',
       paragraphs: [
@@ -173,6 +179,7 @@ export const industries: Industry[] = [
   {
     slug: 'logistics-supply-chain',
     title: 'Logistics & Supply Chain',
+    diagram: 'compass',
     overview: {
       headline: 'Visibility and foresight across volatile networks',
       paragraphs: [
@@ -221,6 +228,7 @@ export const industries: Industry[] = [
   {
     slug: 'retail-consumer',
     title: 'Retail & Consumer',
+    diagram: 'layers',
     overview: {
       headline: 'Consistent experiences across every channel',
       paragraphs: [
@@ -269,6 +277,7 @@ export const industries: Industry[] = [
   {
     slug: 'energy-utilities',
     title: 'Energy & Utilities',
+    diagram: 'gauge',
     overview: {
       headline: 'Resilient assets and informed field operations',
       paragraphs: [
@@ -317,6 +326,7 @@ export const industries: Industry[] = [
   {
     slug: 'technology-telecom',
     title: 'Technology & Telecom',
+    diagram: 'orbit',
     overview: {
       headline: 'Scale product velocity with operational discipline',
       paragraphs: [
@@ -365,6 +375,7 @@ export const industries: Industry[] = [
   {
     slug: 'public-sector-education',
     title: 'Public Sector & Education',
+    diagram: 'network',
     overview: {
       headline: 'Digital services citizens and learners can trust',
       paragraphs: [

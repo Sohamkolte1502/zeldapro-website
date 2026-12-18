@@ -54,6 +54,12 @@ export type CompanyProfile = {
   contact: ContactPlaceholders
 }
 
+/** Horizontal wordmark split — crimson “Zelda”, navy “pro” (logo-new lock-up). */
+export const brandWordmarkParts = {
+  crimson: 'Zelda',
+  navy: 'pro',
+} as const
+
 export const company: CompanyProfile = {
   tagline: 'Intelligence. Innovation. Impact.',
   positioningLine: 'Engineering intelligence for a smarter enterprise.',

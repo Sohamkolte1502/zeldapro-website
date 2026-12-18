@@ -3,6 +3,7 @@ import { useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowButton } from '../../components/home-new/ArrowButton'
 import { HeroIllustration } from '../../components/home-new/HeroIllustration'
+import { HeroSceneMobile } from '../../components/home-new/HeroSceneMobile'
 import { Container } from '../../components/ui'
 import { homeNewHero } from '../../data/homeNew'
 
@@ -12,7 +13,7 @@ export function HomeNewHero() {
 
   return (
     <>
-      {/* Mobile: copy on solid gradient, illustration fully below (no absolute layers). */}
+      {/* Below 768px: in-flow phone scene. 768–1023 keeps the previous stacked hero. */}
       <section
         className={clsx(
           'hn-hero hn-hero--mobile relative overflow-x-clip lg:hidden',
@@ -20,18 +21,28 @@ export function HomeNewHero() {
         )}
         aria-label="Hero"
       >
-        <div className="hn-hero-mobile__copy relative z-10">
-          <Container size="wide" className="px-5 pb-8 pt-24">
-            <HeroCopyContent animateHero={animateHero} />
-          </Container>
+        <div className="hn-hero-phone md:hidden">
+          <HeroSceneMobile />
+          <div className="hn-hero-phone__frame">
+            <div className="hn-hero-phone__copy">
+              <HeroCopyContent animateHero={animateHero} variant="phone" />
+            </div>
+          </div>
         </div>
-        <HeroIllustration layout="stacked" mobileLite />
+        <div className="hidden md:block">
+          <div className="hn-hero-mobile__copy relative z-10">
+            <Container size="wide" className="px-5 pb-8 pt-6">
+              <HeroCopyContent animateHero={animateHero} />
+            </Container>
+          </div>
+          <HeroIllustration layout="stacked" mobileLite />
+        </div>
       </section>
 
       {/* Desktop: unchanged full-bleed backdrop + overlay. */}
       <section
         className={clsx(
-          'hn-hero hn-hero--desktop relative isolate hidden min-h-svh overflow-hidden bg-[#0d2163] text-white lg:block',
+          'hn-hero hn-hero--desktop relative isolate hidden min-h-svh overflow-hidden bg-[#0a081f] text-white lg:block',
           !animateHero && 'hn-hero--static',
         )}
         aria-label="Hero"
@@ -51,7 +62,17 @@ export function HomeNewHero() {
   )
 }
 
-function HeroCopyContent({ animateHero }: { animateHero: boolean }) {
+type HeroCopyVariant = 'default' | 'phone'
+
+function HeroCopyContent({
+  animateHero,
+  variant = 'default',
+}: {
+  animateHero: boolean
+  variant?: HeroCopyVariant
+}) {
+  const showActions = variant === 'default' || variant === 'phone'
+
   return (
     <>
       <h1 className="hn-display max-w-[16ch] text-[clamp(2.7rem,6.4vw,5.1rem)]">
@@ -80,22 +101,26 @@ function HeroCopyContent({ animateHero }: { animateHero: boolean }) {
       >
         {homeNewHero.subline}
       </p>
-      <div
-        className={clsx(
-          'mt-8 flex w-full max-w-md flex-col items-stretch gap-3 lg:max-w-none lg:flex-row lg:items-center lg:gap-5',
-          animateHero && 'hn-hero-copy hn-hero-copy--actions',
-        )}
-      >
-        <ArrowButton href={homeNewHero.primary.href}>
-          {homeNewHero.primary.label}
-        </ArrowButton>
-        <Link
-          to={homeNewHero.secondary.href}
-          className="link-underline text-sm font-semibold text-white/90"
+      {showActions ? (
+        <div
+          className={clsx(
+            variant === 'phone'
+              ? 'hn-hero-phone__actions'
+              : 'mt-8 flex w-full max-w-md flex-col items-stretch gap-3 lg:max-w-none lg:flex-row lg:items-center lg:gap-5',
+            animateHero && 'hn-hero-copy hn-hero-copy--actions',
+          )}
         >
-          {homeNewHero.secondary.label}
-        </Link>
-      </div>
+          <ArrowButton href={homeNewHero.primary.href}>
+            {homeNewHero.primary.label}
+          </ArrowButton>
+          <Link
+            to={homeNewHero.secondary.href}
+            className="link-underline text-sm font-semibold text-white/90"
+          >
+            {homeNewHero.secondary.label}
+          </Link>
+        </div>
+      ) : null}
     </>
   )
 }
@@ -103,8 +128,9 @@ function HeroCopyContent({ animateHero }: { animateHero: boolean }) {
 function HeroDesktopOverlay() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(8,29,41,0.88)_0%,rgba(8,29,41,0.48)_38%,rgba(232,72,85,0.1)_58%,rgba(8,29,41,0.06)_72%,transparent_100%)]"
+      className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(8,12,32,0.92)_0%,rgba(12,18,48,0.52)_40%,rgba(18,14,42,0.12)_62%,transparent_100%)]"
       aria-hidden
     />
   )
 }
+

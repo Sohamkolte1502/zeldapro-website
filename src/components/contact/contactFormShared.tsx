@@ -4,6 +4,9 @@ import type { ReactNode } from 'react'
 export const contactFieldClass =
   'w-full rounded-xl border border-line bg-white px-4 pb-3 pt-8 text-sm text-ink shadow-sm transition-[box-shadow,border-color] placeholder:text-ink-subtle focus:border-electric-500 focus:outline-none focus:ring-2 focus:ring-electric-500/35'
 
+export const contactFieldInvalidClass =
+  'border-red-500 focus:border-red-500 focus:ring-red-500/35'
+
 export const contactHubFieldClass = 'contact-hub-field'
 
 export function ContactHubFieldShell({
@@ -29,7 +32,7 @@ export function ContactHubFieldShell({
         {label}
         {required ? (
           <>
-            <span className="contact-hub-req" aria-hidden>
+            <span className="text-[#e11d2e]" aria-hidden>
               *
             </span>
             <span className="sr-only"> (required)</span>
@@ -90,12 +93,17 @@ export function ContactFieldShell({
     <div className="relative">
       <label
         htmlFor={id}
-        className="pointer-events-none absolute left-4 top-3 z-10 text-xs font-medium text-ink-subtle"
+        className={clsx(
+          'pointer-events-none absolute left-4 top-3 z-10 text-xs font-medium',
+          error ? 'text-red-700' : 'text-ink-subtle',
+        )}
       >
         {label}
         {required ? (
           <>
-            <span aria-hidden>*</span>
+            <span className="text-[#e11d2e]" aria-hidden>
+              *
+            </span>
             <span className="sr-only"> (required)</span>
           </>
         ) : null}
@@ -181,9 +189,11 @@ export function ContactToggleSwitch({
       <span className="text-sm leading-relaxed text-ink-muted">
         {label}
         {required ? (
-          <span className="text-brand-950">
+          <span>
             {' '}
-            <span aria-hidden>*</span>
+            <span className="text-[#e11d2e]" aria-hidden>
+              *
+            </span>
             <span className="sr-only"> (required)</span>
           </span>
         ) : null}

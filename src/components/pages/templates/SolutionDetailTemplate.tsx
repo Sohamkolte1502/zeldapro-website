@@ -12,6 +12,7 @@ import { HowItWorksFlow } from '../detail/HowItWorksFlow'
 import { SolutionWhatItIs } from '../detail/SolutionWhatItIs'
 import { getSolutionHeroImage } from '../detail/solutionHeroImages'
 import { SectionNav, type SectionNavItem } from '../detail/SectionNav'
+import { DETAIL_BRAND_ACCENT } from '../detail/detailBrandAccent'
 
 type SolutionDetailTemplateProps = {
   solution: Solution
@@ -72,6 +73,7 @@ export function SolutionDetailTemplate({ solution }: SolutionDetailTemplateProps
         headline: heroCopy.headline,
         description: heroCopy.description,
         resolveHeroImage: getSolutionHeroImage,
+        heroBackgroundZoom: true,
         breadcrumb: {
           parentLabel: 'AI Solutions',
           currentLabel: solution.title,
@@ -80,7 +82,7 @@ export function SolutionDetailTemplate({ solution }: SolutionDetailTemplateProps
       }}
     >
       {sectionNavItems.length > 0 ? (
-        <SectionNav items={sectionNavItems} />
+        <SectionNav items={sectionNavItems} accent={DETAIL_BRAND_ACCENT} />
       ) : null}
 
       {solution.whatItIs.trim() ? (
@@ -89,8 +91,9 @@ export function SolutionDetailTemplate({ solution }: SolutionDetailTemplateProps
           title="What it is"
           description="What this solution pattern delivers—and the pressures it is designed to relieve."
           tone={tones['what-it-is']}
+          accent={DETAIL_BRAND_ACCENT}
         >
-          <SolutionWhatItIs solution={solution} />
+          <SolutionWhatItIs solution={solution} accent={DETAIL_BRAND_ACCENT} />
         </DetailSection>
       ) : null}
 
@@ -106,6 +109,7 @@ export function SolutionDetailTemplate({ solution }: SolutionDetailTemplateProps
             href: `/industries/${i.slug}`,
             linkLabel: 'Explore industry',
           }))}
+          accent={DETAIL_BRAND_ACCENT}
         />
       ) : null}
 
@@ -115,18 +119,20 @@ export function SolutionDetailTemplate({ solution }: SolutionDetailTemplateProps
           title="How it works"
           description="How we shape delivery—from data and controls to the teams who operate it."
           tone={tones['how-it-works']}
+          accent={DETAIL_BRAND_ACCENT}
         >
-          <HowItWorksFlow text={solution.howItWorks} />
+          <HowItWorksFlow text={solution.howItWorks} accent={DETAIL_BRAND_ACCENT} />
         </DetailSection>
       ) : null}
 
       {relatedServices.length > 0 ? (
         <RelevantServicesOfferingsPanel
           sectionId="related-services"
-          heading="Related services"
-          description="Explore the delivery services most often paired with this solution—then tell us about your context."
+          heading="Relevant Zeldapro services"
+          description="Select a service line to review how we deliver—and start a focused conversation about your programme."
           services={relatedServices}
-          bandTone="light"
+          bandTone={tones['related-services'] === 'muted' ? 'muted' : 'light'}
+          accent={DETAIL_BRAND_ACCENT}
         />
       ) : null}
 

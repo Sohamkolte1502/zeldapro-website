@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { CapabilityDiagram } from '../../components/home-new/CapabilityDiagram'
+import { OnePartnerOrbit } from '../../components/home-new/OnePartnerOrbit'
 import { Reveal } from '../../components/home-new/Reveal'
 import { SectionAtmosphere } from '../../components/home-new/SectionAtmosphere'
 import { Container } from '../../components/ui'
@@ -29,7 +29,7 @@ export function HomeNewCapabilities() {
         </Reveal>
 
         <div className="mt-10 lg:mt-14">
-          <CapabilityDiagram />
+          <OnePartnerOrbit />
         </div>
 
         <ul className="mt-12 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
@@ -41,7 +41,7 @@ export function HomeNewCapabilities() {
                   className="hn-capability-link group flex h-full flex-col rounded-[1.4rem] border border-[var(--hn-border)] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(11_31_92/0.08)]"
                 >
                   <span className="flex items-start justify-between gap-3">
-                    <h3 className="font-heading text-lg font-medium tracking-tight">
+                    <h3 className="hn-capability-heading font-heading text-lg font-medium tracking-tight">
                       {area.title}
                     </h3>
                     <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--hn-tint)] text-[var(--hn-blue)]">

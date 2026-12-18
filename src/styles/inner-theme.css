@@ -63,13 +63,17 @@
 
 .catalog-index--services .catalog-card__cta,
 .catalog-index--solutions .catalog-card__cta,
-.catalog-index--industries .catalog-card__cta {
+.catalog-index--industries .catalog-card__cta,
+.catalog-index--software .catalog-card__cta,
+.catalog-index--innovation .catalog-card__cta {
   color: #000000;
 }
 
 .catalog-index--services .catalog-card:hover .catalog-card__cta,
 .catalog-index--solutions .catalog-card:hover .catalog-card__cta,
-.catalog-index--industries .catalog-card:hover .catalog-card__cta {
+.catalog-index--industries .catalog-card:hover .catalog-card__cta,
+.catalog-index--software .catalog-card:hover .catalog-card__cta,
+.catalog-index--innovation .catalog-card:hover .catalog-card__cta {
   color: #000000;
 }
 

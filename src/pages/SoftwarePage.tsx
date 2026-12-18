@@ -1,62 +1,37 @@
 import { Seo } from '../components/layout/Seo'
-import { ContentSection } from '../components/pages/ContentSection'
-import { ConversationCta } from '../components/pages/ConversationCta'
-import { EnterprisePageHero } from '../components/pages/EnterprisePageHero'
-import { MarketingBreadcrumb } from '../components/pages/MarketingBreadcrumb'
+import { CatalogCardGrid } from '../components/catalog/CatalogCardGrid'
+import { SoftwareCyeraHero } from '../components/catalog/SoftwareCyeraHero'
 import { Container } from '../components/ui'
 import { softwareCapabilities, softwarePage } from '../data/software'
+import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
+import { contactServicesPath } from '../utils/contactPaths'
+import '../styles/catalog-index.css'
+import '../styles/inner-theme.css'
 
 export default function SoftwarePage() {
+  const items = softwareCapabilities.map((c) => ({
+    slug: c.id,
+    title: c.title,
+    summary: c.description,
+  }))
+
   return (
     <>
-      <Seo
-        title="Software Engineering"
-        description={softwarePage.subtext}
-      />
-      <div className="dark-surface bg-brand-950">
-        <Container className="relative z-10 pt-6 sm:pt-8">
-          <MarketingBreadcrumb current={softwarePage.breadcrumb} />
+      <Seo title="Software Engineering" description={softwarePage.subtext} />
+      <div className="zp-inner-page catalog-index catalog-index--software overflow-x-hidden pb-16 sm:pb-20">
+        <SoftwareCyeraHero />
+        <Container className="zp-inner-section-tint relative z-10 px-4 pt-10 sm:pt-12">
+          <h2 className="mb-8 font-heading text-2xl font-semibold tracking-tight text-black sm:mb-10 sm:text-3xl">
+            {softwarePage.sectionTitle}
+          </h2>
+          <CatalogCardGrid
+            items={items}
+            basePath="/software"
+            getItemTo={() => contactServicesPath()}
+          />
         </Container>
-        <EnterprisePageHero
-          eyebrow={softwarePage.eyebrow}
-          title={softwarePage.headline}
-          description={softwarePage.subtext}
-        />
       </div>
-
-      <ContentSection title={softwarePage.sectionTitle}>
-        <ul className="grid gap-6 sm:grid-cols-2">
-          {softwareCapabilities.map((item) => {
-            const Icon = item.icon
-            return (
-              <li
-                key={item.id}
-                id={item.id}
-                className="scroll-mt-nav rounded-2xl border border-line bg-surface-0 p-6 shadow-sm"
-              >
-                <div className="flex gap-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-electric-500/10 text-electric-600">
-                    <Icon size={22} aria-hidden />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-heading text-lg text-brand-950">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      </ContentSection>
-
-      <ConversationCta
-        heading={softwarePage.ctaHeading}
-        buttonLabel={softwarePage.ctaButton}
-      />
+      <HomeNewClosing />
     </>
   )
 }

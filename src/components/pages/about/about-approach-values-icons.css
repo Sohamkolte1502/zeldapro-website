@@ -1,0 +1,294 @@
+.about-approach-steps-svg {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.about-approach-steps-svg .about-av-stroke {
+  fill: none;
+  stroke: #c2294f;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about-approach-steps-svg .about-av-violet {
+  stroke: #6c63ff;
+}
+
+.about-approach-steps-svg .about-av-dash-track {
+  fill: none;
+  stroke: #6c63ff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 6 8;
+  animation: about-av-dash-slide 2s linear infinite;
+}
+
+.about-approach-steps-svg .about-av-node {
+  fill: #fff;
+  stroke: #c2294f;
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-av-node-pop 5s ease-in-out infinite;
+}
+
+.about-approach-steps-svg .about-av-node-wrap:nth-of-type(1) .about-av-node {
+  animation-delay: 0s;
+}
+
+.about-approach-steps-svg .about-av-node-wrap:nth-of-type(2) .about-av-node {
+  animation-delay: 0.5s;
+}
+
+.about-approach-steps-svg .about-av-node-wrap:nth-of-type(3) .about-av-node {
+  animation-delay: 1s;
+}
+
+.about-approach-steps-svg .about-av-node-wrap:nth-of-type(4) .about-av-node {
+  animation-delay: 1.5s;
+}
+
+.about-approach-steps-svg .about-av-node-wrap:nth-of-type(5) .about-av-node {
+  animation-delay: 2s;
+}
+
+.about-approach-steps-svg .about-av-travel-dot {
+  fill: #6c63ff;
+}
+
+.about-approach-steps-svg .about-av-travel-dot--motion,
+.about-values-icon-svg .about-av-hex-accent-dot--motion {
+  will-change: transform;
+}
+
+.about-approach-steps-svg .about-av-pulse-ring {
+  fill: none;
+  stroke: #6c63ff;
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-av-pulse-ring 2.6s ease-out infinite;
+}
+
+.about-approach-steps-svg .about-av-label {
+  fill: #9aa8b3;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.about-values-icons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.35rem, 2vw, 0.75rem);
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+
+.about-values-icon-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.25rem 0.5rem;
+  border-radius: 12px;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.about-values-icon-col:hover {
+  transform: translateY(-4px);
+  background: #faf9ff;
+}
+
+.about-values-icon-svg {
+  display: block;
+  width: 84px;
+  height: 84px;
+}
+
+.about-values-icon-svg .about-av-stroke {
+  fill: none;
+  stroke: #c2294f;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about-values-icon-svg .about-av-violet-stroke {
+  fill: none;
+  stroke: #6c63ff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about-values-icon-svg .about-av-violet-fill {
+  fill: #6c63ff;
+}
+
+.about-values-icon-svg .about-av-target-pulse {
+  fill: none;
+  stroke: #6c63ff;
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-av-target-pulse 2.6s ease-out infinite;
+}
+
+.about-values-icon-svg .about-av-crosshair {
+  transform-origin: center;
+  animation: about-av-spin 16s linear infinite;
+}
+
+.about-values-icon-svg .about-av-gear-spin {
+  transform-origin: center;
+  animation: about-av-spin 16s linear infinite;
+}
+
+.about-values-icon-svg .about-av-orbit-dot {
+  fill: #6c63ff;
+}
+
+.about-values-icon-svg .about-av-hex-accent-dot--static {
+  display: none;
+}
+
+.about-values-icon-svg .about-av-check {
+  fill: none;
+  stroke: #6c63ff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  pathLength: 1;
+  animation: about-av-check-draw 3.2s ease-in-out infinite;
+}
+
+.about-values-icon-caption {
+  margin: 0;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-align: center;
+  color: #9aa8b3;
+}
+
+@keyframes about-av-dash-slide {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes about-av-node-pop {
+  0%,
+  8%,
+  100% {
+    transform: scale(1);
+    fill: #fff;
+  }
+
+  4% {
+    transform: scale(1.7);
+    fill: #c2294f;
+  }
+}
+
+@keyframes about-av-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes about-av-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes about-av-target-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes about-av-check-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+
+  35% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-approach-steps-svg .about-av-dash-track,
+  .about-approach-steps-svg .about-av-node,
+  .about-approach-steps-svg .about-av-pulse-ring,
+  .about-values-icon-svg .about-av-target-pulse,
+  .about-values-icon-svg .about-av-crosshair,
+  .about-values-icon-svg .about-av-gear-spin,
+  .about-values-icon-svg .about-av-hex-accent-dot--motion,
+  .about-values-icon-svg .about-av-check,
+  .about-values-icon-col:hover {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .about-values-icon-col:hover {
+    background: transparent;
+  }
+
+  .about-approach-steps-svg .about-av-travel-dot--motion,
+  .about-values-icon-svg .about-av-hex-accent-dot--motion {
+    display: none;
+  }
+
+  .about-values-icon-svg .about-av-hex-accent-dot--static {
+    display: block;
+  }
+
+  .about-values-icon-svg .about-av-check {
+    stroke-dashoffset: 0;
+  }
+}
+
+.about-dual-card__diagram .about-approach-steps-svg {
+  width: min(100%, 340px);
+}
+
+.about-dual-card__diagram .about-values-icons {
+  width: min(100%, 320px);
+}

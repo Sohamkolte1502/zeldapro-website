@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import aboutCollaboration from '../assets/images/about-collaboration.png'
 import { Seo } from '../components/layout/Seo'
 import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
 import { AboutCyeraHero } from '../components/pages/about/AboutCyeraHero'
@@ -21,7 +20,7 @@ export default function AboutPage() {
     <>
       <Seo title="About Us" description={aboutPageMeta.seoDescription} />
       <div className="about-page">
-      <div className="about-cyera-fold overflow-x-hidden">
+      <div className="about-cyera-fold">
         <AboutCyeraHero />
         <AboutFloatingGemsBand />
       </div>
@@ -44,7 +43,7 @@ export default function AboutPage() {
                 to={pillar.href}
                 className="about-pillar-card group flex flex-col rounded-2xl border border-line bg-surface-0 p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
-                <h3 className="about-pillar-card__title font-heading text-lg text-brand-950">
+                <h3 className="about-pillar-card__title font-heading text-lg font-medium tracking-tight">
                   {pillar.title}
                 </h3>
                 <p className="about-pillar-card__body mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
@@ -74,9 +73,9 @@ function AboutWhoWeAreSection() {
           <div className="order-2 lg:order-1">
             <div className="overflow-hidden rounded-2xl border border-line bg-surface-100 shadow-md">
               <img
-                src={aboutCollaboration}
-                alt=""
-                className="aspect-[4/3] w-full object-cover object-[center_38%] sm:aspect-[5/4] lg:h-full lg:min-h-[min(520px,70vh)] lg:max-h-[560px] lg:aspect-auto"
+                src="/images/who-we-are-lighthouse.svg"
+                alt="A lighthouse shining its beam on a small sailboat"
+                className="aspect-[3/2] w-full object-cover lg:h-full lg:min-h-[min(520px,70vh)] lg:max-h-[560px] lg:aspect-auto"
                 width={900}
                 height={600}
                 decoding="async"

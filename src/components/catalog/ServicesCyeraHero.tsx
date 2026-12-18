@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { contactServicesPath } from '../../utils/contactPaths'
-import { ServicesHeroIllustration } from './ServicesHeroIllustration'
 import '../../styles/catalog-split-hero.css'
+import '../../styles/services-page.css'
 
 type ServicesCyeraHeroProps = {
   description: string
@@ -13,7 +13,15 @@ export function ServicesCyeraHero({ description }: ServicesCyeraHeroProps) {
     <section className="catalog-split-hero" aria-labelledby="services-hero-heading">
       <div className="catalog-split-hero__panels">
         <div className="catalog-split-hero__illust catalog-split-hero__illust--services">
-          <ServicesHeroIllustration />
+          <img
+            src="/images/services-hero.svg"
+            alt="Nine connected stones floating over calm water"
+            className="h-full w-full object-cover"
+            width={600}
+            height={760}
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
         <div className="catalog-split-hero__content">
           <p className="catalog-split-hero__label">Services</p>

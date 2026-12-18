@@ -11,6 +11,13 @@ import {
   Workflow,
 } from 'lucide-react'
 import { Reveal } from '../../ui'
+import {
+  detailCardGlowClass,
+  detailCardHoverBorderClass,
+  detailIconAccentClass,
+  detailIconBadgeClass,
+  type DetailAccent,
+} from './detailAccent'
 
 const DEFAULT_ICONS: LucideIcon[] = [
   Sparkles,
@@ -32,9 +39,14 @@ const ACCENT_GRADIENTS = [
 type IconCardGridProps = {
   items: string[]
   icons?: LucideIcon[]
+  accent?: DetailAccent
 }
 
-export function IconCardGrid({ items, icons = DEFAULT_ICONS }: IconCardGridProps) {
+export function IconCardGrid({
+  items,
+  icons = DEFAULT_ICONS,
+  accent = 'blue',
+}: IconCardGridProps) {
   const reduceMotion = useReducedMotion()
 
   if (items.length === 0) return null
@@ -43,36 +55,47 @@ export function IconCardGrid({ items, icons = DEFAULT_ICONS }: IconCardGridProps
     <ul className="grid gap-5 sm:grid-cols-2 lg:gap-6">
       {items.map((item, index) => {
         const Icon = icons[index % icons.length] ?? Sparkles
-        const accent = ACCENT_GRADIENTS[index % ACCENT_GRADIENTS.length]
+        const stripe = ACCENT_GRADIENTS[index % ACCENT_GRADIENTS.length]
         const num = String(index + 1).padStart(2, '0')
 
         const card = (
           <div
             className={clsx(
-              'group relative h-full overflow-hidden rounded-2xl border border-line bg-[#F5F7FA] p-6',
-              'shadow-[0_8px_30px_rgba(11,20,36,0.06)]',
+              'group relative h-full overflow-hidden rounded-2xl border border-line p-6',
+              accent === 'brand' ? 'bg-white shadow-sm' : 'bg-[#F5F7FA] shadow-[0_8px_30px_rgba(11,20,36,0.06)]',
               'transition-[transform,box-shadow,border-color] duration-300',
-              'hover:border-electric-500/40 hover:shadow-[0_14px_40px_rgba(11,20,36,0.12)]',
+              accent === 'brand' ? 'hover:shadow-lg' : 'hover:shadow-[0_14px_40px_rgba(11,20,36,0.12)]',
+              detailCardHoverBorderClass(accent),
             )}
           >
+            {accent === 'brand' ? (
+              <div
+                className={clsx(
+                  'pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl transition-opacity group-hover:opacity-100',
+                  detailCardGlowClass(accent),
+                )}
+                aria-hidden
+              />
+            ) : null}
             <div
               className={clsx(
-                'mb-4 h-0.5 w-10 rounded-full bg-gradient-to-r transition-[width] duration-300 group-hover:w-14',
-                accent,
+                'mb-4 h-0.5 w-10 rounded-full transition-[width] duration-300 group-hover:w-14',
+                accent === 'brand'
+                  ? 'bg-[image:var(--zp-heading-spectrum)]'
+                  : clsx('bg-gradient-to-r', stripe),
               )}
               aria-hidden
             />
-            <div className="flex items-start justify-between gap-3">
-              <span
-                className={clsx(
-                  'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md',
-                  accent,
-                )}
-                aria-hidden
-              >
+            <div className="relative flex items-start justify-between gap-3">
+              <span className={detailIconBadgeClass(accent, stripe)} aria-hidden>
                 <Icon size={22} strokeWidth={2} />
               </span>
-              <span className="font-heading text-xs font-medium tabular-nums text-electric-600">
+              <span
+                className={clsx(
+                  'font-heading text-xs font-medium tabular-nums',
+                  detailIconAccentClass(accent),
+                )}
+              >
                 {num}
               </span>
             </div>

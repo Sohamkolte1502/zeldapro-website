@@ -1,16 +1,19 @@
 type CatalogIconSpectrumProps = {
   id: string
+  /** Icon viewBox width (gradient runs left → right across the icon). */
+  span?: number
 }
 
 /** CTA spectrum — same stops as Services / AI Solutions / Industries card icons. */
-export function CatalogIconSpectrum({ id }: CatalogIconSpectrumProps) {
+export function CatalogIconSpectrum({ id, span = 80 }: CatalogIconSpectrumProps) {
+  const mid = span / 2
   return (
     <linearGradient
       id={id}
       x1="0"
-      y1="40"
-      x2="80"
-      y2="40"
+      y1={mid}
+      x2={span}
+      y2={mid}
       gradientUnits="userSpaceOnUse"
     >
       <stop offset="0%" stopColor="#4f5cf0" />

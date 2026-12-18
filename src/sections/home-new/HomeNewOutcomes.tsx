@@ -75,7 +75,7 @@ export function HomeNewOutcomes() {
               className="hn-outcome-col px-4 text-center sm:px-6 lg:border-l lg:border-[var(--hn-border)] lg:first:border-l-0"
             >
               <OutcomeIllustration index={index} />
-              <h3 className="mt-6 font-heading text-lg font-semibold tracking-tight text-[var(--hn-navy)] sm:text-xl">
+              <h3 className="hn-spectrum-heading mt-6 font-heading text-lg font-semibold tracking-tight sm:text-xl">
                 {card.title}
               </h3>
               <p className="hn-text-body mx-auto mt-3 max-w-[22ch] text-sm leading-relaxed sm:text-base">

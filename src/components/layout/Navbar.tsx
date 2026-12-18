@@ -45,6 +45,8 @@ const primaryNavItems = [
   { to: '/services', label: 'Services' },
   { to: '/ai-solutions', label: 'AI Solutions' },
   { to: '/industries', label: 'Industries' },
+  { to: '/software', label: 'Software' },
+  { to: '/innovation', label: 'Innovation' },
   { to: contactTopicPath('careers'), label: 'Careers' },
 ] as const
 
@@ -88,7 +90,7 @@ export function Navbar() {
         >
           <HomeLogoLink
             className={clsx(
-              'shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+              'min-w-0 shrink rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:shrink-0',
               cinematic || isLightNav
                 ? 'focus-visible:outline-[#078BCB]'
                 : 'focus-visible:outline-electric-400',

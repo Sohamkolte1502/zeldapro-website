@@ -1,3 +1,5 @@
+import type { DetailDiagramName } from './industryDiagrams'
+
 export type ServiceOverview = {
   headline: string
   paragraphs: [string, string]
@@ -7,6 +9,8 @@ export type Service = {
   slug: string
   title: string
   summary: string
+  /** Geometric overview illustration (`GeoIcon` name). */
+  diagram: DetailDiagramName
   overview: ServiceOverview
   challenges: string[]
   capabilities: string[]
@@ -18,6 +22,7 @@ export const services: Service[] = [
   {
     slug: 'ai-strategy-consulting',
     title: 'AI Strategy & Consulting',
+    diagram: 'lens',
     summary:
       'Align AI investment with business priorities through readiness assessment, use-case selection, operating models, and architecture direction you can execute.',
     overview: {
@@ -57,6 +62,7 @@ export const services: Service[] = [
   {
     slug: 'generative-agentic-ai-engineering',
     title: 'Generative & Agentic AI Engineering',
+    diagram: 'hexNest',
     summary:
       'Design and build enterprise assistants, retrieval-grounded applications, and agentic workflows with controls appropriate to your data and regulatory context.',
     overview: {
@@ -96,6 +102,7 @@ export const services: Service[] = [
   {
     slug: 'data-engineering-analytics',
     title: 'Data Engineering & Analytics',
+    diagram: 'dataStack',
     summary:
       'Establish trustworthy data pipelines and analytics foundations that support reporting, machine learning, and day-to-day operational decisions.',
     overview: {
@@ -136,6 +143,7 @@ export const services: Service[] = [
   {
     slug: 'application-platform-development',
     title: 'Application & Platform Development',
+    diagram: 'grid',
     summary:
       'Deliver custom software, APIs, and platforms engineered for security, integration, and long-term change—not one-off delivery.',
     overview: {
@@ -175,6 +183,7 @@ export const services: Service[] = [
   {
     slug: 'cloud-devops-platform-engineering',
     title: 'Cloud, DevOps & Platform Engineering',
+    diagram: 'steps',
     summary:
       'Build reliable delivery pipelines and cloud foundations so teams can ship changes frequently without compromising stability or security.',
     overview: {
@@ -214,6 +223,7 @@ export const services: Service[] = [
   {
     slug: 'iot-iiot-digital-systems',
     title: 'IoT, IIoT & Digital Systems',
+    diagram: 'waves',
     summary:
       'Connect devices, edge environments, and enterprise systems into coherent monitoring and control capabilities—without losing sight of security and uptime.',
     overview: {
@@ -253,6 +263,7 @@ export const services: Service[] = [
   {
     slug: 'cybersecurity-trust-engineering',
     title: 'Cybersecurity & Trust Engineering',
+    diagram: 'diamond',
     summary:
       'Embed security architecture, secure development practice, and AI-specific risk considerations into programmes—not as a late-stage audit.',
     overview: {
@@ -292,6 +303,7 @@ export const services: Service[] = [
   {
     slug: 'digital-transformation',
     title: 'Digital Transformation',
+    diagram: 'triCircle',
     summary:
       'Redesign how work flows across teams and systems—with automation and enablement so improvements stick after go-live.',
     overview: {
@@ -331,6 +343,7 @@ export const services: Service[] = [
   {
     slug: 'managed-technology-support',
     title: 'Managed Technology & Support',
+    diagram: 'arcs',
     summary:
       'Sustain and improve live applications and platforms through structured support, proactive maintenance, and an engineering partnership—not ticket-only handover.',
     overview: {

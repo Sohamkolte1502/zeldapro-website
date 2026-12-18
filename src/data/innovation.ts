@@ -10,28 +10,34 @@ export const innovationPage = {
 } as const
 
 export type InnovationFocus = {
+  id: string
   title: string
   description: string
 }
 
 export const innovationFocusAreas: InnovationFocus[] = [
   {
+    id: 'generative-ai-llms',
     title: 'Generative AI & LLMs',
     description: 'Knowledge, copilots, and RAG',
   },
   {
+    id: 'agentic-ai',
     title: 'Agentic AI',
     description: 'Multi-step workflow orchestration',
   },
   {
+    id: 'machine-learning',
     title: 'Machine Learning',
     description: 'Prediction, classification, optimisation',
   },
   {
+    id: 'healthcare-ai',
     title: 'Healthcare AI',
     description: 'Digital health experiences',
   },
   {
+    id: 'intelligent-automation',
     title: 'Intelligent Automation',
     description: 'Process automation and orchestration',
   },

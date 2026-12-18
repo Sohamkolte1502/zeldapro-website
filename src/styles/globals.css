@@ -3,6 +3,7 @@
 @import './home-new.css';
 @import './footer.css';
 @import './mobile.css';
+@import './software-page.css';
 
 @theme {
   --font-heading:
@@ -94,6 +95,28 @@
   --zp-logo-rose: #c23d58;
   --zp-logo-crimson: #b83652;
   --zp-logo-crimson-deep: #962839;
+  /* Flat fills matched to logo-new.png.png wordmark (sampled core reds/blues) */
+  --zp-logo-wordmark-crimson: #a20a0d;
+  --zp-logo-wordmark-navy: #062c68;
+  /* Glossy wordmark gradients (logo chrome — highlight → core → shadow) */
+  --zp-logo-gloss-red: linear-gradient(
+    168deg,
+    #ffffff 0%,
+    #ffc4c4 5%,
+    #ef3a3a 24%,
+    #a20a0d 50%,
+    #6b0205 76%,
+    #320002 100%
+  );
+  --zp-logo-gloss-blue: linear-gradient(
+    168deg,
+    #ffffff 0%,
+    #a8cfff 6%,
+    #2a6fd4 26%,
+    #062c68 52%,
+    #021547 78%,
+    #00081a 100%
+  );
   /* Two-stop ink from CTA stops — panels only, not the full rainbow */
   --zp-cta-ink: linear-gradient(165deg, #112770 0%, #2442c0 100%);
   /* Warm panel gradient (Careers build card, etc.) — logo crimson → rose */
@@ -112,6 +135,26 @@
     #dc4a6e 88%,
     #e04a5e 100%
   );
+  /* Outcomes / detail headings — crimson-first; blue only on the tail */
+  --zp-heading-spectrum: linear-gradient(
+    90deg,
+    var(--zp-logo-crimson-deep) 0%,
+    var(--zp-logo-crimson) 20%,
+    var(--zp-logo-rose) 42%,
+    #dc4a6e 58%,
+    #b8509a 72%,
+    #7a62f0 88%,
+    #5a68e8 100%
+  );
+  /* Home-new “Explore AI Solutions” / brand arrow CTA */
+  --zp-brand-btn-gradient: linear-gradient(
+    135deg,
+    var(--zp-navy) 0%,
+    var(--zp-blue) 42%,
+    color-mix(in srgb, var(--zp-violet) 65%, var(--zp-red) 35%) 100%
+  );
+  --zp-brand-btn-shadow: 0 12px 28px rgb(255 107 115 / 0.32);
+  --zp-brand-btn-shadow-hover: 0 16px 36px rgb(232 72 85 / 0.38);
   --zp-prose-heading: #16181d;
   --zp-prose-body: #5a6270;
   --zp-prose-muted: #787f8c;
@@ -150,6 +193,71 @@
     rgb(255 107 115 / 0.07) 42%,
     var(--zp-canvas) 100%
   );
+}
+
+/* Outcomes-style spectrum headings (home-new + AI solution detail) */
+.zp-spectrum-heading {
+  width: fit-content;
+  max-width: 100%;
+  background-image: var(--zp-heading-spectrum);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zp-brand-btn {
+  border-color: transparent;
+  background: var(--zp-brand-btn-gradient);
+  color: #ffffff;
+  box-shadow: var(--zp-brand-btn-shadow);
+  transition:
+    filter 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.zp-brand-btn:hover {
+  filter: brightness(1.05);
+  box-shadow: var(--zp-brand-btn-shadow-hover);
+}
+
+/* Relevant services tab — white box, #E1E8F2 frame, 2px accent bar on bottom (industry + AI detail) */
+.zp-offerings-tab-box {
+  position: relative;
+  border: 1px solid #E1E8F2;
+  border-bottom-width: 0;
+  background-color: var(--zp-card);
+  box-shadow: 0 1px 2px rgb(8 29 41 / 0.06);
+}
+
+.zp-offerings-tab-box::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 0 0 0.5rem 0.5rem;
+  pointer-events: none;
+}
+
+.zp-offerings-tab-box--brand::after {
+  background: var(--zp-heading-spectrum);
+}
+
+.zp-offerings-tab-box--blue::after {
+  background: #2878f0;
+}
+
+/* Outline pill — same 1px ring layout as industry blue outline */
+.zp-spectrum-outline {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--zp-card), var(--zp-card)) padding-box,
+    var(--zp-heading-spectrum) border-box;
+  background-clip: padding-box, border-box;
 }
 
 @media (min-width: 1024px) {
@@ -317,6 +425,10 @@
     @apply bg-surface-50 font-body text-base leading-relaxed text-ink;
   }
 
+  .app-chrome {
+    padding-top: var(--nav-h);
+  }
+
   h1,
   h2,
   h3,
@@ -360,6 +472,56 @@
   --detail-hero-pad-x: 1.5rem; /* 24px mobile */
   --detail-hero-divider-opacity: 0.35;
   --detail-hero-headline-max: 6rem; /* lower (e.g. 5.25rem) if long headlines wrap at 1440px */
+  --detail-hero-zoom-from: 1.18;
+  --detail-hero-zoom-duration: 8s;
+}
+
+@keyframes heroZoomOut {
+  from {
+    transform: scale(var(--detail-hero-zoom-from));
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.detail-hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.detail-hero-bg-layer__media {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.detail-hero-bg-layer--zoom .detail-hero-bg-layer__zoom {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  transform-origin: center center;
+  will-change: transform;
+  animation: heroZoomOut var(--detail-hero-zoom-duration)
+    cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.detail-hero-bg-layer--zoom .detail-hero-bg-layer__zoom > .detail-hero-bg-layer__media {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-hero-bg-layer--zoom .detail-hero-bg-layer__zoom {
+    animation: none;
+    transform: scale(1);
+    will-change: auto;
+  }
 }
 
 @media (min-width: 768px) {
@@ -545,6 +707,10 @@
 }
 
 @media print {
+  .app-chrome {
+    padding-top: 0;
+  }
+
   @page {
     margin: 1.2cm;
   }

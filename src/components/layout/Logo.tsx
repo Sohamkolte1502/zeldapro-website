@@ -23,7 +23,7 @@ export function Logo({ className, size = 'default' }: LogoProps) {
         height={40}
         decoding="async"
         className={clsx(
-          'w-auto max-w-[min(100%,10rem)] object-contain object-left sm:max-w-[11rem]',
+          'site-logo w-auto max-w-[min(100%,10rem)] object-contain object-left sm:max-w-[11rem]',
           height,
         )}
       />

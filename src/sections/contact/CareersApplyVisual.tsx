@@ -10,13 +10,13 @@ export function CareersApplyVisual() {
 
   if (careersApplyImageSrc) {
     return (
-      <figure className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface-0 shadow-sm">
+      <figure className="mt-8 overflow-hidden rounded-[16px] border border-line bg-surface-0 shadow-sm">
         <img
           src={careersApplyImageSrc}
           alt={careersApplyImageAlt()}
           width={width}
           height={height}
-          className="aspect-[4/3] h-auto w-full object-cover"
+          className="aspect-[4/3] h-auto w-full max-w-full object-cover"
           loading="lazy"
           decoding="async"
         />

@@ -1,8 +1,19 @@
 import clsx from 'clsx'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Reveal } from '../../ui'
+import {
+  detailCardGlowClass,
+  detailCardHoverBorderClass,
+  detailStepBadgeClass,
+  type DetailAccent,
+} from './detailAccent'
 
-export function HowItWorksFlow({ text }: { text: string }) {
+type HowItWorksFlowProps = {
+  text: string
+  accent?: DetailAccent
+}
+
+export function HowItWorksFlow({ text, accent = 'blue' }: HowItWorksFlowProps) {
   const reduceMotion = useReducedMotion()
   const trimmed = text.trim()
   if (!trimmed) return null
@@ -27,17 +38,18 @@ export function HowItWorksFlow({ text }: { text: string }) {
           <div
             className={clsx(
               'relative h-full overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-sm',
-              'transition-[box-shadow,border-color] duration-300 hover:border-electric-500/35 hover:shadow-md',
+              'transition-[box-shadow,border-color] duration-300 hover:shadow-md',
+              detailCardHoverBorderClass(accent),
             )}
           >
             <div
-              className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-electric-500/10 blur-2xl"
+              className={clsx(
+                'pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full blur-2xl',
+                detailCardGlowClass(accent),
+              )}
               aria-hidden
             />
-            <span
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-electric-600 to-brand-800 text-sm font-semibold text-white shadow-sm"
-              aria-hidden
-            >
+            <span className={detailStepBadgeClass(accent)} aria-hidden>
               {index + 1}
             </span>
             <p className="relative mt-4 text-sm leading-relaxed text-ink sm:text-base">

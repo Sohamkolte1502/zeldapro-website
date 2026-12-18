@@ -1,0 +1,41 @@
+/* /terms — matches zeldapro.com/terms-and-conditions.html document layout */
+
+.terms-doc-section {
+  background: #f5f9f8;
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+.tc-prose {
+  max-width: 56.25rem;
+  margin-inline: auto;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #4a5d64;
+}
+
+.tc-prose p {
+  margin: 0 0 1rem;
+}
+
+.tc-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.tc-prose h2 {
+  margin: 0.7rem 0 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.392rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #12232c;
+}
+
+.tc-prose a {
+  color: #2f4fe0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tc-prose a:hover {
+  color: #1e3bb8;
+}

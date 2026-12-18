@@ -42,7 +42,7 @@ export function HomeNewShift() {
               {homeNewShift.points.map((point) => (
                 <li
                   key={point}
-                  className="rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-4 text-sm leading-relaxed text-white/88"
+                  className="hn-shift-point rounded-2xl px-4 py-4 text-sm leading-relaxed text-white/88"
                 >
                   {point}
                 </li>

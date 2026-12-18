@@ -1,6 +1,8 @@
 import clsx from 'clsx'
 import { useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
+import { WindTurbines } from '../hero/WindTurbines'
+import { HERO_WIND_TURBINES, turbineHub } from '../hero/windTurbineUtils'
 
 type HeroIllustrationProps = {
   className?: string
@@ -11,54 +13,11 @@ type HeroIllustrationProps = {
 }
 
 const STACKED_VIEWBOX = '120 200 1200 700'
+/** Phone: full hill width, bottom-anchored. Desktop/tablet stacked viewBox stays above. */
+const PHONE_VIEWBOX = '0 180 1440 720'
 
 /** Core in right sky — below navbar safe zone */
 const CORE = { x: 1080, y: 318 }
-
-const TOWERS = [
-  { x: 1000, top: 632, h: 88, beacon: 'hn-hero-beacon--2', intro: 'hn-hero-intro-tower--a' },
-  { x: 748, top: 668, h: 58, beacon: 'hn-hero-beacon--1', intro: 'hn-hero-intro-tower--b' },
-  { x: 1240, top: 658, h: 68, beacon: 'hn-hero-beacon--3', intro: 'hn-hero-intro-tower--c' },
-] as const
-
-function FacetedTower({
-  x,
-  top,
-  h,
-  beacon,
-  intro,
-}: (typeof TOWERS)[number]) {
-  const base = top + h
-  const w = 22 + h * 0.12
-  return (
-    <g
-      className={clsx(
-        'hn-hero-intro-tower',
-        intro,
-        intro === 'hn-hero-intro-tower--b' && 'hn-hero-shape--hide-mobile',
-      )}
-    >
-      <g transform={`translate(${x} ${base})`} style={{ transformBox: 'fill-box' }}>
-        <polygon points={`${-w},0 0,${-h} ${w},0`} fill="#0E5A60" />
-        <polygon
-          points={`0,${-h} ${w},0 ${w * 0.55},${-h * 0.55}`}
-          fill="#14707A"
-          opacity="0.95"
-        />
-        <polygon
-          points={`0,${-h} ${-w * 0.55},${-h * 0.55} 0,${-h * 0.25}`}
-          fill="#0E5A60"
-          opacity="0.98"
-        />
-        <g className={clsx('hn-hero-beacon', beacon)} transform={`translate(0 ${-h - 6})`}>
-          <circle r="7" fill="#FFC23D" opacity="0.45" />
-          <circle r="4.5" fill="#FFC23D" />
-          <circle r="2" fill="#FFF6D6" />
-        </g>
-      </g>
-    </g>
-  )
-}
 
 export function HeroIllustration({
   className,
@@ -69,9 +28,24 @@ export function HeroIllustration({
   const reduceMotion = useReducedMotion()
   const animateHero = reduceMotion === false
   const stacked = layout === 'stacked'
+  const [phone, setPhone] = useState(
+    () =>
+      stacked &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 767px)').matches,
+  )
   const [inView, setInView] = useState(true)
   const [tabHidden, setTabHidden] = useState(false)
   const paused = !inView || tabHidden
+
+  useEffect(() => {
+    if (!stacked) return
+    const mq = window.matchMedia('(max-width: 767px)')
+    const apply = () => setPhone(mq.matches)
+    apply()
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [stacked])
 
   useEffect(() => {
     const node = root.current
@@ -113,8 +87,10 @@ export function HeroIllustration({
           'hn-hero-scene__art h-full w-full',
           stacked ? 'hn-hero-scene__art--stacked' : 'absolute inset-0',
         )}
-        viewBox={stacked ? STACKED_VIEWBOX : '0 0 1440 900'}
-        preserveAspectRatio={stacked ? 'xMidYMax meet' : 'xMidYMid slice'}
+        viewBox={
+          stacked && phone ? PHONE_VIEWBOX : stacked ? STACKED_VIEWBOX : '0 0 1440 900'
+        }
+        preserveAspectRatio={stacked && phone ? 'xMidYMax slice' : 'xMidYMid slice'}
       >
         <g className="hn-hero-scene__shapes hn-hero-intro-shapes" opacity="0.42">
           <rect x="168" y="200" width="20" height="20" rx="6" fill="#B7C6FF" />
@@ -157,9 +133,7 @@ export function HeroIllustration({
           />
         </g>
 
-        {TOWERS.map((t) => (
-          <FacetedTower key={t.x} {...t} />
-        ))}
+        <WindTurbines />
 
         <g className="hn-hero-scene__hill-mid hn-hero-intro-hill-mid">
           <polygon
@@ -196,20 +170,37 @@ export function HeroIllustration({
         </g>
 
         <g className="hn-hero-intro-flows">
-          {TOWERS.map((t) => (
-            <line
-              key={`flow-${t.x}`}
-              className={clsx(t.intro === 'hn-hero-intro-tower--b' && 'hn-hero-shape--hide-mobile')}
-              x1={CORE.x}
-              y1={CORE.y}
-              x2={t.x}
-              y2={t.top - 8}
-              stroke="#FFE8A3"
-              strokeOpacity="0.85"
-              strokeWidth="1.75"
-              strokeDasharray="10 8"
-            />
-          ))}
+          {HERO_WIND_TURBINES.map((tower) => {
+            const end = turbineHub(tower)
+            const shared = {
+              x1: CORE.x,
+              y1: CORE.y,
+              x2: end.x,
+              y2: end.y,
+              pathLength: 1 as const,
+            }
+            return (
+              <g
+                key={`flow-${tower.introClass}`}
+                className={clsx(tower.hideMobile && 'hn-hero-shape--hide-mobile')}
+              >
+                <line
+                  className={clsx('hn-hero-flow-line hn-hero-flow-glow', tower.flowClass)}
+                  {...shared}
+                  stroke="#FFE8A3"
+                  strokeOpacity="0.28"
+                  strokeWidth="4"
+                />
+                <line
+                  className={clsx('hn-hero-flow-line', tower.flowClass)}
+                  {...shared}
+                  stroke="#FFE8A3"
+                  strokeOpacity="0.85"
+                  strokeWidth="1.5"
+                />
+              </g>
+            )
+          })}
         </g>
 
         <g transform={`translate(${CORE.x} ${CORE.y})`}>
@@ -224,6 +215,7 @@ export function HeroIllustration({
               opacity="0.5"
             />
             <circle
+              className="hn-hero-core-orbit"
               r="62"
               fill="none"
               stroke="#FFE8A3"
@@ -231,8 +223,10 @@ export function HeroIllustration({
               strokeDasharray="9 11"
               opacity="0.85"
             />
-            <circle cx="0" cy="-58" r="5" fill="#C9D6FF" opacity="0.95" />
-            <circle cx="0" cy="-58" r="2.5" fill="#FFF6D6" />
+            <g className="hn-hero-satellite-orbit">
+              <circle cx="0" cy="-58" r="5" fill="#C9D6FF" opacity="0.95" />
+              <circle cx="0" cy="-58" r="2.5" fill="#FFF6D6" />
+            </g>
             <circle r="38" fill="#F0B429" />
             <polygon
               points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11"

@@ -1,0 +1,37 @@
+/* /software — catalog split hero (art panel matches Services / Industries / AI Solutions) */
+
+.catalog-split-hero__illust--software {
+  display: flex;
+  background: #c9b8e4;
+}
+
+.software-split-hero__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+@media (max-width: 1023px) {
+  .catalog-split-hero__illust--software {
+    height: min(52vh, 440px);
+  }
+
+  .software-split-hero__art {
+    object-position: center 42%;
+  }
+}
+
+@media (max-width: 767px) {
+  .catalog-split-hero__illust--software {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .software-split-hero__art {
+    object-fit: contain;
+    object-position: center center;
+  }
+}

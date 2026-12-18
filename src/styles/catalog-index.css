@@ -1,6 +1,8 @@
 .catalog-index--services,
 .catalog-index--solutions,
-.catalog-index--industries {
+.catalog-index--industries,
+.catalog-index--software,
+.catalog-index--innovation {
   min-height: auto;
   background: #ffffff;
   --cat-navy: #000000;

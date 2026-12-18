@@ -2,6 +2,9 @@
 
 .about-cyera-fold {
   background: #f9f8f4;
+  /* Allow gems to float past the card; clip only horizontal page scroll */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .about-cyera-hero {
@@ -168,12 +171,14 @@
   opacity: 0;
 }
 
-/* Floating gems landscape band (below About hero) */
+/* Floating gems landscape band (below About hero) — wide card + gems beyond edges */
 .about-gems-band {
-  --about-gem-panel-w: 59vw;
-  overflow-x: hidden;
+  --about-gem-panel-max-h: calc(100vh - var(--nav-h) - 48px);
   margin-top: 0;
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  /* Room for gems floating above/below the card */
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+  overflow: visible;
 }
 
 .about-gems-band__defs {
@@ -183,23 +188,42 @@
   overflow: hidden;
 }
 
+.about-gems-band__shell {
+  width: 100%;
+  max-width: var(--width-wide);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .about-gems-band__shell {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-gems-band__shell {
+    padding-inline: 2rem;
+  }
+}
+
 .about-gems-band__viewport {
   position: relative;
   width: 100%;
-}
-
-.about-gems-band__track {
-  display: flex;
-  gap: 2.2vw;
-  width: calc(59vw * 3 + 2.2vw * 2);
-  margin-left: calc(50vw - 29.5vw - 59vw - 2.2vw);
+  container-type: inline-size;
+  /* Gem sizes resolve against the card width */
+  --about-gem-panel-w: 100%;
+  overflow: visible;
 }
 
 .about-gems-band__panel {
   position: relative;
-  flex: 0 0 59vw;
-  width: 59vw;
-  height: clamp(320px, 33vw, 640px);
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  /* Full row width; cap height without shrinking width (aspect-ratio + max-height was centering a narrow card) */
+  height: min(56.25cqw, var(--about-gem-panel-max-h));
+  margin-inline: 0;
   overflow: hidden;
   border-radius: clamp(28px, 2.9vw, 56px);
   background: linear-gradient(
@@ -281,7 +305,8 @@
 
 .about-gems-band__gems {
   position: absolute;
-  inset: 0;
+  /* Larger than the card so crystals enter from outside and float around it */
+  inset: -14% -6%;
   z-index: 3;
   pointer-events: none;
   overflow: visible;
@@ -439,26 +464,30 @@
 }
 
 @media (max-width: 767px) {
-  .about-gems-band {
-    --about-gem-panel-w: 100vw;
-  }
-
-  .about-gems-band__track {
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .about-gems-band__panel--side {
-    display: none;
-  }
-
-  .about-gems-band__panel--center {
-    flex: 0 0 100%;
-    width: 100%;
-    height: 280px;
-  }
-
   .about-gems-band__gem--hide-mobile {
     display: none;
   }
+}
+
+/* Enterprise pillar titles — same gradient as home capability cards (inside <a>) */
+.about-page a.about-pillar-card {
+  color: var(--zp-prose-body);
+}
+
+.about-page a.about-pillar-card > .about-pillar-card__title {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  background-image: linear-gradient(
+    90deg,
+    #5b64e8 0%,
+    #8f62e8 22%,
+    #b8509a 48%,
+    #c23d58 72%,
+    #962839 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
 }

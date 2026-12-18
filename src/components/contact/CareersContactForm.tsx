@@ -7,6 +7,7 @@ import type { ContactTopic } from '../../data/contactTopics'
 import { contactHubPath, contactTopicPath } from '../../utils/contactPaths'
 import {
   contactFieldClass,
+  contactFieldInvalidClass,
   contactHubFieldClass,
   ContactFieldShell,
   ContactHubSelectWrap,
@@ -14,6 +15,11 @@ import {
 } from './contactFormShared'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function isValidPhone(value: string): boolean {
+  const digits = value.replace(/\D/g, '')
+  return digits.length >= 7 && digits.length <= 15
+}
 
 type CareersFieldKey =
   | 'name'
@@ -62,6 +68,9 @@ export function CareersContactForm({
     privacyAgreed: false,
   })
   const [touched, setTouched] = useState(false)
+  const [blurred, setBlurred] = useState<Partial<Record<CareersFieldKey, boolean>>>(
+    {},
+  )
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
@@ -91,6 +100,10 @@ export function CareersContactForm({
     if (!values.email.trim()) next.email = 'Enter your email address.'
     else if (!EMAIL_PATTERN.test(values.email.trim()))
       next.email = 'Enter a valid email address.'
+    if (!values.phone.trim()) next.phone = 'Enter your phone number.'
+    else if (!isValidPhone(values.phone.trim()))
+      next.phone = 'Enter a valid phone number (at least 7 digits).'
+    if (!values.location.trim()) next.location = 'Enter your city or region.'
     if (!values.roleArea) next.roleArea = 'Select the area you are interested in.'
     if (!values.message.trim()) next.message = 'Tell us about your experience and interests.'
     else if (values.message.trim().length < 20)
@@ -107,6 +120,15 @@ export function CareersContactForm({
   }, [values])
 
   const hasErrors = Object.keys(errors).length > 0
+
+  function showFieldError(key: CareersFieldKey): string | undefined {
+    if (!touched && !blurred[key]) return undefined
+    return errors[key]
+  }
+
+  function markBlurred(key: CareersFieldKey) {
+    setBlurred((prev) => ({ ...prev, [key]: true }))
+  }
 
   async function submitPayload() {
     setSubmitError(null)
@@ -134,13 +156,13 @@ export function CareersContactForm({
       topic: topic.slug,
       topicTitle: topic.title,
       name: values.name.trim(),
-      company: values.location.trim() || 'Not provided',
+      company: values.location.trim(),
       email: values.email.trim(),
-      phone: values.phone.trim() || undefined,
+      phone: values.phone.trim(),
       serviceOfInterest: roleLabel,
       serviceSlug: values.roleArea,
       linkedinUrl: values.linkedinUrl.trim() || undefined,
-      location: values.location.trim() || undefined,
+      location: values.location.trim(),
       roleArea: roleLabel,
       message: values.message.trim(),
       marketingOptIn: false,
@@ -215,7 +237,11 @@ export function CareersContactForm({
             Application form
           </h2>
           <p className="mt-2 text-xs text-ink-subtle sm:text-sm">
-            All fields marked with * are required.
+            All fields marked with{' '}
+            <span className="text-[#e11d2e]" aria-hidden>
+              *
+            </span>{' '}
+            are required.
           </p>
         </header>
       ) : null}
@@ -233,7 +259,7 @@ export function CareersContactForm({
           label="Full name"
           required
           layout={fieldLayout}
-          error={touched ? errors.name : undefined}
+          error={showFieldError('name')}
         >
           <input
             id={`${formId}-name`}
@@ -243,8 +269,12 @@ export function CareersContactForm({
             required
             value={values.name}
             onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-            className={fieldClass}
-            aria-invalid={touched && !!errors.name}
+            onBlur={() => markBlurred('name')}
+            className={clsx(
+              fieldClass,
+              showFieldError('name') && contactFieldInvalidClass,
+            )}
+            aria-invalid={!!showFieldError('name')}
           />
         </ContactFieldShell>
 
@@ -253,7 +283,7 @@ export function CareersContactForm({
           label="Email"
           required
           layout={fieldLayout}
-          error={touched ? errors.email : undefined}
+          error={showFieldError('email')}
         >
           <input
             id={`${formId}-email`}
@@ -263,42 +293,62 @@ export function CareersContactForm({
             required
             value={values.email}
             onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
-            className={fieldClass}
-            aria-invalid={touched && !!errors.email}
+            onBlur={() => markBlurred('email')}
+            className={clsx(
+              fieldClass,
+              showFieldError('email') && contactFieldInvalidClass,
+            )}
+            aria-invalid={!!showFieldError('email')}
           />
         </ContactFieldShell>
 
         <ContactFieldShell
           id={`${formId}-phone`}
           label="Phone"
+          required
           layout={fieldLayout}
+          error={showFieldError('phone')}
         >
           <input
             id={`${formId}-phone`}
             name="phone"
             type="tel"
             autoComplete="tel"
+            required
             value={values.phone}
             onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
-            className={fieldClass}
+            onBlur={() => markBlurred('phone')}
+            className={clsx(
+              fieldClass,
+              showFieldError('phone') && contactFieldInvalidClass,
+            )}
+            aria-invalid={!!showFieldError('phone')}
           />
         </ContactFieldShell>
 
         <ContactFieldShell
           id={`${formId}-location`}
           label="Location (city or region)"
+          required
           layout={fieldLayout}
+          error={showFieldError('location')}
         >
           <input
             id={`${formId}-location`}
             name="location"
             type="text"
             autoComplete="address-level2"
+            required
             value={values.location}
             onChange={(e) =>
               setValues((v) => ({ ...v, location: e.target.value }))
             }
-            className={fieldClass}
+            onBlur={() => markBlurred('location')}
+            className={clsx(
+              fieldClass,
+              showFieldError('location') && contactFieldInvalidClass,
+            )}
+            aria-invalid={!!showFieldError('location')}
           />
         </ContactFieldShell>
       </div>

@@ -18,15 +18,25 @@ import {
 } from '../../../utils/relatedContent'
 import { getDetailHeroCopy } from '../../../data/detailHeroCopy'
 import { contactIndustryPath } from '../../../utils/contactPaths'
+import { DetailOverviewDiagram } from '../detail/DetailOverviewDiagram'
 import { Container, Reveal } from '../../ui'
 import { HomeNewClosing } from '../../../sections/home-new/HomeNewClosing'
 import { DetailPageCurtain } from '../detail/DetailPageCurtain'
 import { RelatedCarousel } from '../detail/RelatedCarousel'
 import { RelevantServicesOfferingsPanel } from '../detail/RelevantServicesOfferingsPanel'
 import { SectionNav } from '../detail/SectionNav'
+import {
+  detailCardGlowClass,
+  detailCardHoverBorderClass,
+  detailEyebrowClass,
+  detailIconAccentClass,
+  detailSectionTitleClass,
+  detailIconBadgeClass,
+  type DetailAccent,
+} from '../detail/detailAccent'
+import { DETAIL_BRAND_ACCENT } from '../detail/detailBrandAccent'
 
 const BG_WHITE = '#ffffff'
-const BG_LAVENDER = '#F4F3F9'
 
 type IndustryDetailTemplateProps = {
   industry: Industry
@@ -74,31 +84,49 @@ function IndustryBandSection({
   )
 }
 
-function IndustryOverview({ industry }: { industry: Industry }) {
+function IndustryOverview({
+  industry,
+  accent,
+}: {
+  industry: Industry
+  accent: DetailAccent
+}) {
   const { headline, paragraphs } = industry.overview
 
   return (
     <IndustryBandSection id="industry-overview" backgroundColor={BG_WHITE}>
       <Container>
-        <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
-            {industry.title}
-          </p>
-          <h2 className="mt-4 max-w-4xl font-heading text-xl font-medium uppercase leading-snug tracking-wide text-brand-950 sm:text-2xl lg:text-[1.65rem]">
-            {headline}
-          </h2>
-          <div className="mt-8 max-w-3xl space-y-5 text-base leading-relaxed text-ink-muted sm:text-[1.05rem]">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-            ))}
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(280px,400px)] lg:items-center lg:gap-x-10 xl:gap-x-14">
+          <Reveal>
+            <p className={detailEyebrowClass(accent)}>{industry.title}</p>
+            <h2 className="mt-4 max-w-4xl font-heading text-xl font-medium uppercase leading-snug tracking-wide text-brand-950 sm:text-2xl lg:max-w-none lg:text-[1.65rem]">
+              {headline}
+            </h2>
+            <div className="mt-8 max-w-3xl space-y-5 text-base leading-relaxed text-ink-muted sm:text-[1.05rem] lg:max-w-none">
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
+            </div>
+          </Reveal>
+          <div className="mt-10 flex justify-center lg:mt-0 lg:justify-end">
+            <DetailOverviewDiagram
+              name={industry.diagram}
+              backgroundColor={BG_WHITE}
+            />
           </div>
-        </Reveal>
+        </div>
       </Container>
     </IndustryBandSection>
   )
 }
 
-function HowAiHelpsGrid({ items }: { items: string[] }) {
+function HowAiHelpsGrid({
+  items,
+  accent,
+}: {
+  items: string[]
+  accent: DetailAccent
+}) {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -109,21 +137,26 @@ function HowAiHelpsGrid({ items }: { items: string[] }) {
           <div
             className={clsx(
               'group relative h-full overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-sm',
-              'transition-[transform,box-shadow,border-color] duration-300',
-              'hover:border-electric-500/35 hover:shadow-lg',
+              'transition-[transform,box-shadow,border-color] duration-300 hover:shadow-lg',
+              detailCardHoverBorderClass(accent),
             )}
           >
             <div
-              className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-electric-500/10 blur-2xl transition-opacity group-hover:opacity-100"
+              className={clsx(
+                'pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl transition-opacity group-hover:opacity-100',
+                detailCardGlowClass(accent),
+              )}
               aria-hidden
             />
-            <span
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-electric-600 to-brand-800 text-white shadow-md"
-              aria-hidden
-            >
+            <span className={clsx('relative', detailIconBadgeClass(accent))} aria-hidden>
               <Icon size={22} strokeWidth={2} />
             </span>
-            <p className="relative mt-5 text-sm font-medium tabular-nums text-electric-600">
+            <p
+              className={clsx(
+                'relative mt-5 text-sm font-medium tabular-nums',
+                detailIconAccentClass(accent),
+              )}
+            >
               {String(index + 1).padStart(2, '0')}
             </p>
             <p className="relative mt-2 text-sm leading-relaxed text-ink sm:text-base">
@@ -171,6 +204,7 @@ export function IndustryDetailTemplate({ industry }: IndustryDetailTemplateProps
         slug: industry.slug,
         headline: heroCopy.headline,
         description: heroCopy.description,
+        heroBackgroundZoom: true,
         breadcrumb: {
           parentLabel: 'Industries',
           currentLabel: industry.title,
@@ -178,33 +212,31 @@ export function IndustryDetailTemplate({ industry }: IndustryDetailTemplateProps
         contactHref: contactIndustryPath(),
       }}
     >
-      <SectionNav items={[...sectionNavItems]} />
+      <SectionNav items={[...sectionNavItems]} accent={DETAIL_BRAND_ACCENT} />
 
-      <IndustryOverview industry={industry} />
+      <IndustryOverview industry={industry} accent={DETAIL_BRAND_ACCENT} />
 
       {relatedSolutions.length > 0 ? (
         <RelatedCarousel
+          variant="peek"
           sectionId="relevant-solutions"
-          surface="flat"
           heading="Relevant AI solutions"
           description="Solution patterns often shaped for this industry context."
-          viewAllHref="/ai-solutions"
-          viewAllLabel="View all AI solutions"
-          sectionBackground={BG_LAVENDER}
           items={relatedSolutions.map((s) => ({
             slug: s.slug,
             title: s.title,
             description: s.whatItIs,
             href: `/ai-solutions/${s.slug}`,
-            badge: 'AI Solution',
+            linkLabel: 'Explore solution',
           }))}
+          accent={DETAIL_BRAND_ACCENT}
         />
       ) : null}
 
       <IndustryBandSection id="how-ai-helps" backgroundColor={BG_WHITE}>
         <Container>
           <Reveal className="max-w-2xl">
-            <h2 className="font-heading text-2xl text-brand-950 sm:text-3xl">
+            <h2 className={detailSectionTitleClass(DETAIL_BRAND_ACCENT)}>
               How AI helps
             </h2>
             <p className="mt-3 text-sm text-ink-muted sm:text-base">
@@ -213,7 +245,7 @@ export function IndustryDetailTemplate({ industry }: IndustryDetailTemplateProps
             </p>
           </Reveal>
           <div className="mt-10">
-            <HowAiHelpsGrid items={industry.howAiHelps} />
+            <HowAiHelpsGrid items={industry.howAiHelps} accent={DETAIL_BRAND_ACCENT} />
           </div>
         </Container>
       </IndustryBandSection>
@@ -225,6 +257,7 @@ export function IndustryDetailTemplate({ industry }: IndustryDetailTemplateProps
           description="Select a service line to review how we deliver—and start a focused conversation about your programme."
           services={relatedServices}
           bandTone="light"
+          accent={DETAIL_BRAND_ACCENT}
         />
       ) : null}
 

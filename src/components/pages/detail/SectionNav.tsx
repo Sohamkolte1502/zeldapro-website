@@ -1,5 +1,6 @@
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
+import { detailFocusOutline, detailNavActiveClass, type DetailAccent } from './detailAccent'
 
 export type SectionNavItem = {
   id: string
@@ -8,9 +9,10 @@ export type SectionNavItem = {
 
 type SectionNavProps = {
   items: SectionNavItem[]
+  accent?: DetailAccent
 }
 
-export function SectionNav({ items }: SectionNavProps) {
+export function SectionNav({ items, accent = 'blue' }: SectionNavProps) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? '')
 
   useEffect(() => {
@@ -54,9 +56,10 @@ export function SectionNav({ items }: SectionNavProps) {
                   className={clsx(
                     'inline-flex min-h-12 items-center whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium transition-colors lg:min-h-0 lg:px-3 lg:py-1.5',
                     active
-                      ? 'bg-[#EEF3FC] text-[#2878F0]'
+                      ? detailNavActiveClass(accent)
                       : 'text-brand-950 hover:bg-[#F5F7FA]',
-                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878F0]',
+                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+                    detailFocusOutline(accent),
                   )}
                   aria-current={active ? 'location' : undefined}
                 >

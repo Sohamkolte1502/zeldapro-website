@@ -112,7 +112,7 @@ export function HomeNewJourney() {
                   data-hn-journey-card
                   className="hn-journey-card mt-3 flex w-full min-h-[13.5rem] flex-col rounded-[1.25rem] bg-[var(--hn-teal-deep)] px-4 py-6 text-center text-white transition duration-300 hover:-translate-y-1 hover:bg-[var(--hn-teal-mid)] lg:min-h-[15rem] lg:px-5"
                 >
-                  <h3 className="font-heading text-lg font-semibold tracking-tight lg:text-xl">
+                  <h3 className="font-heading text-lg font-semibold tracking-tight text-white lg:text-xl">
                     {step.title}
                   </h3>
                   <span className="mx-auto my-4 block h-px w-12 border-t border-dashed border-white/45" aria-hidden />
@@ -136,7 +136,7 @@ export function HomeNewJourney() {
                   <p className="text-xs font-semibold tracking-[0.16em] text-[var(--hn-teal-light)]">
                     0{stepIndex + 1}
                   </p>
-                  <h3 className="mt-2 font-heading text-xl font-semibold">{step.title}</h3>
+                  <h3 className="mt-2 font-heading text-xl font-semibold text-white">{step.title}</h3>
                   <span className="my-3 block h-px w-12 border-t border-dashed border-white/45" aria-hidden />
                   <p className="text-sm leading-relaxed text-white/88">{step.summary}</p>
                 </article>

@@ -11,9 +11,18 @@ import {
   useState,
 } from 'react'
 import { Link } from 'react-router-dom'
-import { iconForIndustrySlug } from '../../catalog/catalogIcons'
 import { Container } from '../../ui'
-import { getIndustryHeroImage } from './industryHeroImages'
+import {
+  resolveCarouselIcon,
+  resolveCarouselImage,
+} from './relatedCarouselMedia'
+import {
+  detailFocusOutline,
+  detailLinkUnderlineClass,
+  detailPagerClass,
+  detailSectionTitleClass,
+  type DetailAccent,
+} from './detailAccent'
 import type { RelatedCarouselItem } from './relatedCarouselTypes'
 
 const GAP_PX = 24
@@ -24,10 +33,13 @@ type RelatedCarouselPeekProps = {
   heading: string
   items: RelatedCarouselItem[]
   sectionId?: string
+  description?: string
+  sectionBackground?: string
+  accent?: DetailAccent
 }
 
-function IndustrySlideMedia({ item }: { item: RelatedCarouselItem }) {
-  const imageUrl = item.image ?? getIndustryHeroImage(item.slug)
+function PeekSlideMedia({ item }: { item: RelatedCarouselItem }) {
+  const imageUrl = resolveCarouselImage(item)
 
   if (imageUrl) {
     return (
@@ -38,7 +50,7 @@ function IndustrySlideMedia({ item }: { item: RelatedCarouselItem }) {
         height={1000}
         loading="lazy"
         decoding="async"
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover object-center"
       />
     )
   }
@@ -68,7 +80,7 @@ function IndustrySlideMedia({ item }: { item: RelatedCarouselItem }) {
         </defs>
         <rect width="100%" height="100%" fill={`url(#peek-grid-${item.slug})`} />
       </svg>
-      {createElement(iconForIndustrySlug(item.slug), {
+      {createElement(resolveCarouselIcon(item), {
         size: 40,
         className: 'relative z-10 text-electric-400',
         'aria-hidden': true,
@@ -83,12 +95,14 @@ function PeekSlideCard({
   total,
   active,
   linkLabel,
+  accent,
 }: {
   item: RelatedCarouselItem
   index: number
   total: number
   active: boolean
   linkLabel: string
+  accent: DetailAccent
 }) {
   const label = linkLabel || 'Explore'
 
@@ -102,7 +116,7 @@ function PeekSlideCard({
     >
       <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl p-2 sm:p-2.5 lg:aspect-auto lg:h-[15.5rem] lg:w-[40%] lg:shrink-0 lg:rounded-l-[16px] lg:p-3">
         <div className="h-full w-full overflow-hidden rounded-2xl lg:rounded-[16px]">
-          <IndustrySlideMedia item={item} />
+          <PeekSlideMedia item={item} />
         </div>
       </div>
       <div className="flex flex-1 flex-col justify-center px-5 py-7 sm:px-6 sm:py-8 lg:px-7 lg:py-10">
@@ -117,8 +131,8 @@ function PeekSlideCard({
           tabIndex={active ? 0 : -1}
           aria-hidden={!active}
           className={clsx(
-            'mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-950 underline decoration-[#2878F0] underline-offset-4',
-            active && 'hover:text-[#2878F0]',
+            'mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-950',
+            detailLinkUnderlineClass(accent),
             !active && 'pointer-events-none',
           )}
         >
@@ -134,6 +148,9 @@ export function RelatedCarouselPeek({
   heading,
   items,
   sectionId = 'related-carousel-peek',
+  description,
+  sectionBackground = '#EAF0FA',
+  accent = 'blue',
 }: RelatedCarouselPeekProps) {
   const reduceMotion = useReducedMotion()
   const regionId = useId()
@@ -207,7 +224,7 @@ export function RelatedCarouselPeek({
     <section
       id={sectionId}
       className="scroll-mt-nav border-t border-[#E1E8F2] py-14 sm:py-16"
-      style={{ backgroundColor: '#EAF0FA' }}
+      style={{ backgroundColor: sectionBackground }}
       aria-labelledby={`${regionId}-heading`}
     >
       <Container>
@@ -217,19 +234,29 @@ export function RelatedCarouselPeek({
           aria-label={heading}
           tabIndex={0}
           onKeyDown={onKeyDown}
-          className="outline-none focus-visible:rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2878F0]"
+          className={clsx(
+            'outline-none focus-visible:rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
+            detailFocusOutline(accent),
+          )}
         >
-          <div className="flex items-center justify-between gap-4">
-            <h2
-              id={`${regionId}-heading`}
-              className="font-heading text-2xl text-brand-950 sm:text-3xl"
-            >
-              {heading}
-            </h2>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+            <div className="min-w-0 max-w-2xl">
+              <h2
+                id={`${regionId}-heading`}
+                className={detailSectionTitleClass(accent)}
+              >
+                {heading}
+              </h2>
+              {description ? (
+                <p className="mt-3 text-sm text-ink-muted sm:text-base">
+                  {description}
+                </p>
+              ) : null}
+            </div>
             {multiple ? (
-              <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <div className="flex shrink-0 items-center gap-2 self-start sm:gap-3 lg:pt-1">
                 <p
-                  className="min-w-[3.25rem] text-sm font-medium tabular-nums text-brand-950"
+                  className={detailPagerClass(accent)}
                   aria-live="polite"
                 >
                   {index + 1} / {items.length}
@@ -241,10 +268,13 @@ export function RelatedCarouselPeek({
                   aria-label="Previous slide"
                   className={clsx(
                     'inline-flex h-9 w-9 items-center justify-center rounded-md border-2 border-brand-950 bg-white text-brand-950 transition-opacity',
-                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878F0]',
+                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+                    detailFocusOutline(accent),
                     atStart
                       ? 'cursor-not-allowed opacity-35'
-                      : 'hover:bg-[#EEF3FC]',
+                      : accent === 'brand'
+                        ? 'hover:bg-[rgb(194_61_88/0.08)]'
+                        : 'hover:bg-[#EEF3FC]',
                   )}
                 >
                   <ChevronLeft size={18} aria-hidden />
@@ -256,10 +286,13 @@ export function RelatedCarouselPeek({
                   aria-label="Next slide"
                   className={clsx(
                     'inline-flex h-9 w-9 items-center justify-center rounded-md border-2 border-brand-950 bg-white text-brand-950 transition-opacity',
-                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878F0]',
+                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+                    detailFocusOutline(accent),
                     atEnd
                       ? 'cursor-not-allowed opacity-35'
-                      : 'hover:bg-[#EEF3FC]',
+                      : accent === 'brand'
+                        ? 'hover:bg-[rgb(194_61_88/0.08)]'
+                        : 'hover:bg-[#EEF3FC]',
                   )}
                 >
                   <ChevronRight size={18} aria-hidden />
@@ -324,6 +357,7 @@ export function RelatedCarouselPeek({
                     total={items.length}
                     active={active}
                     linkLabel={linkLabel}
+                    accent={accent}
                   />
                 </motion.div>
               )

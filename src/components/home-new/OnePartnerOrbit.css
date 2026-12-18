@@ -1,0 +1,321 @@
+.home-new .opo-root {
+  --opo-navy: #0a1240;
+  --opo-red: #e5303f;
+  --opo-red-deep: #b3122a;
+  --opo-red-soft: #ff6b6b;
+  --opo-border: #ece9f5;
+  --opo-spin-duration: 70s;
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: 32px;
+  border: 1px solid var(--opo-border);
+  background: #fff;
+  color: var(--opo-navy);
+  box-shadow: 0 20px 60px -24px rgb(10 18 64 / 0.18);
+}
+
+.home-new .opo-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.home-new .opo-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.home-new .opo-ring--dotted {
+  inset: 2%;
+  border: 1px dotted #d9d5e6;
+}
+
+.home-new .opo-ring--orbit {
+  inset: 14%;
+  border: 1px solid #e3dfee;
+}
+
+.home-new .opo-ring--dashed {
+  inset: 25%;
+  border: 1px dashed rgb(229 48 63 / 0.35);
+}
+
+.home-new .opo-hub-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: clamp(5.25rem, 28cqw, 7.5rem);
+  height: clamp(5.25rem, 28cqw, 7.5rem);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.home-new .opo-hub-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(229 48 63 / 0.4);
+  animation: opo-hub-ripple 3.2s ease-out infinite;
+}
+
+.home-new .opo-hub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ff6b6b 0%, #e5303f 48%, #b3122a 100%);
+  box-shadow:
+    0 0 28px rgb(229 48 63 / 0.45),
+    0 0 56px rgb(229 48 63 / 0.2);
+  animation: opo-hub-breathe 4.5s ease-in-out infinite;
+}
+
+.home-new .opo-hub__text {
+  font-family: var(--font-heading, system-ui, sans-serif);
+  font-size: clamp(0.55rem, 4.2cqw, 0.72rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: #fff;
+}
+
+.home-new .opo-spin {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  animation: opo-orbit-spin var(--opo-spin-duration) linear infinite;
+}
+
+.home-new .opo-arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--opo-arm-angle));
+  pointer-events: none;
+}
+
+.home-new .opo-spoke-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36cqw;
+  height: 2px;
+  transform: translateY(-1px);
+  transform-origin: left center;
+}
+
+.home-new .opo-spoke {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    rgb(229 48 63 / 0.15) 0%,
+    rgb(229 48 63 / 0.55) 100%
+  );
+  transition: background 0.35s ease;
+}
+
+.home-new .opo-arm--hot .opo-spoke {
+  background: linear-gradient(90deg, #b3122a 0%, #e5303f 100%);
+}
+
+.home-new .opo-pulse {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--opo-red);
+  box-shadow: 0 0 10px rgb(229 48 63 / 0.75);
+  transform: translate(-50%, -50%);
+  animation: opo-pulse-travel 3.3s linear infinite;
+  animation-delay: var(--opo-pulse-delay, 0s);
+}
+
+.home-new .opo-counter {
+  position: absolute;
+  left: 36cqw;
+  top: 0;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--opo-arm-angle)));
+  pointer-events: none;
+}
+
+.home-new .opo-counter-spin {
+  animation: opo-orbit-spin var(--opo-spin-duration) linear infinite reverse;
+  pointer-events: auto;
+}
+
+.home-new .opo-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: clamp(4.25rem, 22cqw, 6.75rem);
+  max-width: 7.25rem;
+  padding: 0.55rem 0.65rem 0.6rem;
+  border: 1px solid var(--opo-border);
+  border-radius: 0.9rem;
+  background: #fff;
+  color: var(--opo-navy);
+  cursor: pointer;
+  box-shadow: 0 8px 24px -12px rgb(10 18 64 / 0.12);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.home-new .opo-node:focus {
+  outline: none;
+}
+
+.home-new .opo-node:focus-visible {
+  outline: 2px solid var(--opo-red);
+  outline-offset: 3px;
+}
+
+.home-new .opo-node--hot {
+  border-color: rgb(229 48 63 / 0.85);
+  box-shadow: 0 12px 28px -10px rgb(229 48 63 / 0.35);
+  transform: scale(1.1);
+}
+
+.home-new .opo-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--opo-red);
+  box-shadow: 0 0 10px rgb(229 48 63 / 0.65);
+}
+
+.home-new .opo-node-label {
+  font-size: clamp(0.62rem, 3.8cqw, 0.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.home-new .opo-detail {
+  margin-top: clamp(1rem, 3vw, 1.35rem);
+  padding: 1rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid var(--opo-border);
+  background: #fff;
+}
+
+.home-new .opo-detail__title {
+  margin: 0;
+  font-family: var(--font-heading, system-ui, sans-serif);
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  font-weight: 600;
+  color: var(--opo-red);
+}
+
+.home-new .opo-detail__body {
+  margin: 0.45rem 0 0;
+  font-size: clamp(0.82rem, 2.4vw, 0.92rem);
+  line-height: 1.5;
+  color: #4a4d63;
+}
+
+.home-new .opo-detail__link {
+  display: inline-flex;
+  margin-top: 0.65rem;
+  font-size: clamp(0.82rem, 2.3vw, 0.9rem);
+  font-weight: 600;
+  color: var(--opo-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--opo-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.home-new .opo-detail__link:hover {
+  text-decoration-color: var(--opo-red-deep);
+}
+
+.home-new .opo-root--paused .opo-spin,
+.home-new .opo-root--paused .opo-counter-spin {
+  animation-play-state: paused;
+}
+
+.home-new .opo-root--paused .opo-pulse {
+  animation-play-state: paused;
+}
+
+@keyframes opo-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes opo-pulse-travel {
+  0% {
+    left: 0;
+    opacity: 0.35;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 100%;
+    opacity: 0.35;
+  }
+}
+
+@keyframes opo-hub-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes opo-hub-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-new .opo-spin,
+  .home-new .opo-counter-spin,
+  .home-new .opo-pulse,
+  .home-new .opo-hub,
+  .home-new .opo-hub-ripple {
+    animation: none !important;
+  }
+}

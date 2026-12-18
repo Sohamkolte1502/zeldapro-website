@@ -48,12 +48,12 @@ type GemConfig = {
 const GEMS: GemConfig[] = [
   {
     kind: 'g-crystal-coral',
-    left: 10,
-    top: 14,
-    dx1: 52,
-    dy1: -38,
-    dx2: -28,
-    dy2: 42,
+    left: -2,
+    top: 18,
+    dx1: 120,
+    dy1: -55,
+    dx2: 40,
+    dy2: 70,
     dur: 9,
     delay: -2.4,
     spin: 360,
@@ -64,12 +64,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-crystal-coral',
-    left: 44,
-    top: 8,
-    dx1: -56,
-    dy1: 72,
-    dx2: 40,
-    dy2: -48,
+    left: 48,
+    top: -4,
+    dx1: -90,
+    dy1: 95,
+    dx2: 70,
+    dy2: -40,
     dur: 8,
     delay: -4.2,
     spin: -360,
@@ -80,12 +80,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-crystal-blue',
-    left: 72,
-    top: 20,
-    dx1: 60,
-    dy1: 44,
-    dx2: -44,
-    dy2: -52,
+    left: 102,
+    top: 22,
+    dx1: -110,
+    dy1: 50,
+    dx2: -40,
+    dy2: -70,
     dur: 10,
     delay: -1.8,
     spin: 360,
@@ -97,12 +97,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-crystal-coral',
-    left: 26,
-    top: 38,
-    dx1: -48,
-    dy1: 55,
-    dx2: 36,
-    dy2: -30,
+    left: 22,
+    top: 42,
+    dx1: -80,
+    dy1: 70,
+    dx2: 95,
+    dy2: -45,
     dur: 11,
     delay: -5.1,
     spin: -360,
@@ -114,12 +114,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-cube',
-    left: 16,
-    top: 52,
-    dx1: 70,
-    dy1: -45,
-    dx2: -35,
-    dy2: 55,
+    left: -4,
+    top: 58,
+    dx1: 130,
+    dy1: -60,
+    dx2: 45,
+    dy2: 50,
     dur: 10,
     delay: -3.2,
     spin: 360,
@@ -129,12 +129,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-cube',
-    left: 58,
-    top: 26,
-    dx1: -62,
-    dy1: 38,
-    dx2: 48,
-    dy2: -70,
+    left: 62,
+    top: 28,
+    dx1: -100,
+    dy1: 55,
+    dx2: 85,
+    dy2: -85,
     dur: 9,
     delay: -0.8,
     spin: -360,
@@ -146,11 +146,11 @@ const GEMS: GemConfig[] = [
   {
     kind: 'g-dodeca',
     left: 36,
-    top: 18,
-    dx1: 45,
-    dy1: 80,
-    dx2: -58,
-    dy2: -36,
+    top: 12,
+    dx1: 70,
+    dy1: 100,
+    dx2: -95,
+    dy2: -50,
     dur: 11,
     delay: -2,
     spin: -360,
@@ -160,12 +160,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-dodeca',
-    left: 84,
-    top: 46,
-    dx1: 55,
-    dy1: 62,
-    dx2: -68,
-    dy2: -40,
+    left: 108,
+    top: 48,
+    dx1: -120,
+    dy1: 55,
+    dx2: -50,
+    dy2: -65,
     dur: 13,
     delay: -7,
     spin: 360,
@@ -176,12 +176,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-pyramid',
-    left: 50,
-    top: 32,
-    dx1: -50,
-    dy1: 90,
-    dx2: 65,
-    dy2: -55,
+    left: 52,
+    top: 36,
+    dx1: -85,
+    dy1: 110,
+    dx2: 100,
+    dy2: -70,
     dur: 10.5,
     delay: -4.8,
     spin: 360,
@@ -191,12 +191,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-pill',
-    left: 32,
-    top: 28,
-    dx1: 88,
-    dy1: 42,
-    dx2: -62,
-    dy2: -48,
+    left: 28,
+    top: 24,
+    dx1: 140,
+    dy1: 55,
+    dx2: -90,
+    dy2: -60,
     dur: 9.5,
     delay: -3.6,
     spin: 180,
@@ -207,12 +207,12 @@ const GEMS: GemConfig[] = [
   },
   {
     kind: 'g-pill',
-    left: 66,
-    top: 12,
-    dx1: -55,
-    dy1: 70,
-    dx2: 72,
-    dy2: -35,
+    left: 78,
+    top: -2,
+    dx1: -95,
+    dy1: 90,
+    dx2: 110,
+    dy2: -40,
     dur: 11.5,
     delay: -2.7,
     spin: -180,
@@ -529,14 +529,6 @@ function PanelArt() {
   )
 }
 
-function LandscapePanel({ className }: { className?: string }) {
-  return (
-    <div className={className}>
-      <PanelArt />
-    </div>
-  )
-}
-
 export function AboutFloatingGemsBand() {
   const defsPrefix = useId().replace(/:/g, '')
   const [reduceMotion, setReduceMotion] = useState(false)
@@ -568,9 +560,8 @@ export function AboutFloatingGemsBand() {
     >
       <GemDefs prefix={defsPrefix} />
 
-      <div className="about-gems-band__viewport">
-        <div className="about-gems-band__track">
-          <LandscapePanel className="about-gems-band__panel about-gems-band__panel--side" />
+      <div className="about-gems-band__shell">
+        <div className="about-gems-band__viewport">
           <div
             className="about-gems-band__panel about-gems-band__panel--center"
             tabIndex={0}
@@ -589,53 +580,53 @@ export function AboutFloatingGemsBand() {
               )}
             </button>
           </div>
-          <LandscapePanel className="about-gems-band__panel about-gems-band__panel--side" />
-        </div>
 
-        <div className="about-gems-band__gems" aria-hidden="true">
-          {GEMS.map((gem, index) => {
-            const sizeShare = GEM_SIZE_SHARE[gem.kind]
-            return (
-              <div
-                key={`${gem.kind}-${index}`}
-                className={`about-gems-band__gem${gem.hideOnMobile ? ' about-gems-band__gem--hide-mobile' : ''}`}
-                style={
-                  {
-                    left: `${gem.left}%`,
-                    top: `${gem.top}%`,
-                    '--gem-size': `calc(var(--about-gem-panel-w) * ${sizeShare})`,
-                    '--dx1': `${gem.dx1}px`,
-                    '--dy1': `${gem.dy1}px`,
-                    '--dx2': `${gem.dx2}px`,
-                    '--dy2': `${gem.dy2}px`,
-                    '--dur': `${gem.dur}s`,
-                    '--delay': `${gem.delay}s`,
-                    '--spin': `${gem.spin}deg`,
-                    '--spin-dur': `${gem.spinDur}s`,
-                    '--flip-dur': `${gem.flipDur}s`,
-                    '--flip-delay': `${gem.flipDelay}s`,
-                    '--float-speed': `${Math.max(0.72, 1.15 - sizeShare * 4)}`,
-                  } as CSSProperties
-                }
-              >
-                <div className="about-gems-band__gem-tumble">
-                  <div className="about-gems-band__gem-flip">
-                    <svg
-                      viewBox={GEM_VIEW_BOX[gem.kind]}
-                      className="about-gems-band__gem-svg"
-                      style={
-                        gem.tilt !== undefined
-                          ? { transform: `rotate(${gem.tilt}deg)` }
-                          : undefined
-                      }
-                    >
-                      <use href={gemHref(defsPrefix, gem.kind)} />
-                    </svg>
+          {/* Outside the clipped panel so gems float beyond the card edges */}
+          <div className="about-gems-band__gems" aria-hidden="true">
+            {GEMS.map((gem, index) => {
+              const sizeShare = GEM_SIZE_SHARE[gem.kind]
+              return (
+                <div
+                  key={`${gem.kind}-${index}`}
+                  className={`about-gems-band__gem${gem.hideOnMobile ? ' about-gems-band__gem--hide-mobile' : ''}`}
+                  style={
+                    {
+                      left: `${gem.left}%`,
+                      top: `${gem.top}%`,
+                      '--gem-size': `calc(var(--about-gem-panel-w) * ${sizeShare})`,
+                      '--dx1': `${gem.dx1}px`,
+                      '--dy1': `${gem.dy1}px`,
+                      '--dx2': `${gem.dx2}px`,
+                      '--dy2': `${gem.dy2}px`,
+                      '--dur': `${gem.dur}s`,
+                      '--delay': `${gem.delay}s`,
+                      '--spin': `${gem.spin}deg`,
+                      '--spin-dur': `${gem.spinDur}s`,
+                      '--flip-dur': `${gem.flipDur}s`,
+                      '--flip-delay': `${gem.flipDelay}s`,
+                      '--float-speed': `${Math.max(0.72, 1.15 - sizeShare * 4)}`,
+                    } as CSSProperties
+                  }
+                >
+                  <div className="about-gems-band__gem-tumble">
+                    <div className="about-gems-band__gem-flip">
+                      <svg
+                        viewBox={GEM_VIEW_BOX[gem.kind]}
+                        className="about-gems-band__gem-svg"
+                        style={
+                          gem.tilt !== undefined
+                            ? { transform: `rotate(${gem.tilt}deg)` }
+                            : undefined
+                        }
+                      >
+                        <use href={gemHref(defsPrefix, gem.kind)} />
+                      </svg>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

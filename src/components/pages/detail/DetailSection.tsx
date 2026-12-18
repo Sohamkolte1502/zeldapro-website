@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 import { Container } from '../../ui'
+import { detailSectionTitleClass, type DetailAccent } from './detailAccent'
 
 type DetailSectionProps = {
   id: string
   title: string
   description?: string
   tone?: 'light' | 'muted'
+  accent?: DetailAccent
   children: ReactNode
 }
 
@@ -14,6 +16,7 @@ export function DetailSection({
   title,
   description,
   tone = 'light',
+  accent = 'blue',
   children,
 }: DetailSectionProps) {
   return (
@@ -23,7 +26,7 @@ export function DetailSection({
       style={{ backgroundColor: tone === 'muted' ? '#F5F7FA' : '#ffffff' }}
     >
       <Container>
-        <h2 className="font-heading text-2xl text-brand-950 sm:text-3xl">{title}</h2>
+        <h2 className={detailSectionTitleClass(accent)}>{title}</h2>
         {description ? (
           <p className="mt-3 max-w-3xl text-sm text-ink-muted sm:text-base">
             {description}

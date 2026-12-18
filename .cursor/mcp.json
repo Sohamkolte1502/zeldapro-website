@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "motionsites": {
-      "url": "https://motionsites.ai/api/mcp"
+    "svgator": {
+      "url": "https://mcp.svgator.com/mcp"
     }
   }
 }
