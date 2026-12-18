@@ -1,15 +1,13 @@
 import { useId } from 'react'
+import { HeroIntroScope, HeroMaskLine } from '../../animations/HeroIntroParts'
 import { Container } from '../ui'
 
 type EnterprisePageHeroProps = {
   eyebrow?: string
   title: string
   description?: string
-  /** Optional full-bleed hero photograph (e.g. privacy policy). */
   backgroundImage?: string
-  /** Full viewport height below fixed nav (homepage-style hero). */
   fullViewport?: boolean
-  /** CSS object-position for background photograph. */
   imagePosition?: string
 }
 
@@ -24,7 +22,9 @@ export function EnterprisePageHero({
   const patternId = useId().replace(/:/g, '')
 
   return (
-    <section
+    <HeroIntroScope
+      variant="enterprise"
+      as="section"
       className={
         fullViewport
           ? 'hero-section-overlay dark-surface relative flex min-h-[calc(100svh-var(--nav-h))] flex-col overflow-hidden bg-brand-950 text-on-dark'
@@ -34,6 +34,7 @@ export function EnterprisePageHero({
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
         {backgroundImage ? (
           <img
+            data-hero="illust"
             src={backgroundImage}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
@@ -43,7 +44,7 @@ export function EnterprisePageHero({
             decoding="async"
           />
         ) : (
-          <div className="opacity-35">
+          <div data-hero="illust" className="h-full opacity-35">
             <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern
@@ -74,7 +75,7 @@ export function EnterprisePageHero({
       >
         {eyebrow ? (
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-electric-400">
-            {eyebrow}
+            <HeroMaskLine role="label">{eyebrow}</HeroMaskLine>
           </p>
         ) : null}
         <h1
@@ -84,14 +85,17 @@ export function EnterprisePageHero({
               : 'hero-primary-text mt-3 max-w-3xl font-heading text-4xl sm:text-5xl'
           }
         >
-          {title}
+          <HeroMaskLine as="span">{title}</HeroMaskLine>
         </h1>
         {description ? (
-          <p className="hero-primary-text mt-5 max-w-2xl text-base leading-relaxed sm:text-lg">
+          <p
+            data-hero="lead"
+            className="hero-primary-text mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
+          >
             {description}
           </p>
         ) : null}
       </Container>
-    </section>
+    </HeroIntroScope>
   )
 }

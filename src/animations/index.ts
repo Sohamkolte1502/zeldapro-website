@@ -1,4 +1,7 @@
+export { HeroIntroScope, HeroMaskLine } from './HeroIntroParts'
 export { Reveal, type RevealProps } from './Reveal'
+export { createHeroIntroTimeline, type HeroIntroVariant } from './heroIntroTimeline'
+export { useHeroIntro } from './useHeroIntro'
 export { RouteScrollSync } from './RouteScrollSync'
 export { SmoothScroll } from './SmoothScroll'
 export { ensureGsapPlugins, gsap, ScrollTrigger } from './gsap'

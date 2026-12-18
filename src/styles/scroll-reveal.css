@@ -1,0 +1,21 @@
+.zp-scroll-mask {
+  display: block;
+  overflow: hidden;
+  line-height: inherit;
+}
+
+.zp-scroll-mask__inner {
+  display: block;
+}
+
+.scroll-reveal-heading {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-group [data-scroll-item],
+  .scroll-reveal-heading .zp-scroll-mask__inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

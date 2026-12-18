@@ -2,6 +2,7 @@ import clsx from 'clsx'
 import { ArrowRight } from 'lucide-react'
 import { motion, type MotionValue } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { HeroIntroScope, HeroMaskLine } from '../../../animations/HeroIntroParts'
 import { ArrowButton } from '../../home-new/ArrowButton'
 import { contactFormPath } from '../../../utils/contactPaths'
 import { getIndustryHeroImage } from './industryHeroImages'
@@ -51,6 +52,7 @@ function HeroMedia({
       return (
         <div
           key={slug}
+          data-hero="illust"
           className="detail-hero-bg-layer detail-hero-bg-layer--zoom"
           aria-hidden
         >
@@ -69,7 +71,7 @@ function HeroMedia({
     }
 
     return (
-      <div className="detail-hero-bg-layer" aria-hidden>
+      <div data-hero="illust" className="detail-hero-bg-layer" aria-hidden>
         <img
           src={src}
           alt=""
@@ -142,20 +144,27 @@ function HeroContent({
     <div className="detail-hero-copy w-full text-left">
       <nav aria-label="Breadcrumb">
         <p className="detail-hero-breadcrumb">
-          {categoryLabel} / {nameLabel}
+          <HeroMaskLine role="label">
+            {categoryLabel} / {nameLabel}
+          </HeroMaskLine>
         </p>
       </nav>
       <div className="detail-hero-divider" aria-hidden />
-      <h1 className="detail-hero-headline">{headline}</h1>
-      <p className="detail-hero-description">{description}</p>
+      <h1 className="detail-hero-headline">
+        <HeroMaskLine as="span">{headline}</HeroMaskLine>
+      </h1>
+      <p data-hero="lead" className="detail-hero-description">
+        {description}
+      </p>
       {contactCta === 'brand' ? (
-        <div className="detail-hero-cta">
+        <div data-hero="cta" className="detail-hero-cta">
           <ArrowButton href={contactHref} tone="brand" className="min-h-14 text-base sm:text-lg">
             Let&apos;s talk
           </ArrowButton>
         </div>
       ) : (
         <Link
+          data-hero="cta"
           to={contactHref}
           className="detail-hero-cta group inline-flex items-center gap-4 text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric-400"
         >
@@ -214,7 +223,10 @@ export function DetailHero({
         heightClass,
       )}
     >
-      <div className="detail-hero-overlay hero-section-overlay detail-hero-shell relative flex min-h-0 flex-1 flex-col">
+      <HeroIntroScope
+        variant="detail"
+        className="detail-hero-overlay hero-section-overlay detail-hero-shell relative flex min-h-0 flex-1 flex-col"
+      >
         <HeroMedia
           slug={slug}
           resolveHeroImage={resolveHeroImage}
@@ -233,7 +245,7 @@ export function DetailHero({
             />
           </div>
         </div>
-      </div>
+      </HeroIntroScope>
     </header>
   )
 }

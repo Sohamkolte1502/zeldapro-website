@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { HeroIntroScope, HeroMaskLine } from '../animations/HeroIntroParts'
 import { Seo } from '../components/layout/Seo'
 import overviewHero from '../assets/carevie/overview.png'
 import { carevie } from '../data/carevie'
@@ -31,28 +32,43 @@ export default function CareviePage() {
         description={carevie.summary}
       />
       <section className="dark-surface border-b border-line-dark bg-brand-950 py-14 text-on-dark sm:py-16">
-        <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-electric-400">
-              {carevie.eyebrow}
-            </p>
-            <h1 className="mt-3 text-4xl text-on-dark sm:text-5xl">{carevie.name}</h1>
-            <p className="mt-2 text-lg text-electric-400">{carevie.tagline}</p>
-            <p className="mt-5 text-on-dark-muted">{carevie.headline}</p>
-            <p className="mt-4 text-sm text-on-dark-subtle">{carevie.summary}</p>
-            <Link
-              to={contactFormPath({ topic: 'ai-solutions' })}
-              className="mt-8 inline-flex rounded-md bg-on-dark px-5 py-2.5 text-sm font-semibold text-brand-950"
-            >
-              Discuss Carevie with our team
-            </Link>
-          </div>
-          <img
-            src={overviewHero}
-            alt="Carevie product marketing preview"
-            className="rounded-xl border border-line-dark shadow-lg"
-            loading="eager"
-          />
+        <Container>
+          <HeroIntroScope
+            variant="carevie"
+            className="grid gap-10 lg:grid-cols-2 lg:items-center"
+          >
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-electric-400">
+                <HeroMaskLine role="label">{carevie.eyebrow}</HeroMaskLine>
+              </p>
+              <h1 className="mt-3 text-4xl text-on-dark sm:text-5xl">
+                <HeroMaskLine as="span">{carevie.name}</HeroMaskLine>
+              </h1>
+              <p className="mt-2 text-lg text-electric-400">
+                <HeroMaskLine as="span">{carevie.tagline}</HeroMaskLine>
+              </p>
+              <p data-hero="lead" className="mt-5 text-on-dark-muted">
+                {carevie.headline}
+              </p>
+              <p data-hero="extra" className="mt-4 text-sm text-on-dark-subtle">
+                {carevie.summary}
+              </p>
+              <Link
+                data-hero="cta"
+                to={contactFormPath({ topic: 'ai-solutions' })}
+                className="mt-8 inline-flex rounded-md bg-on-dark px-5 py-2.5 text-sm font-semibold text-brand-950"
+              >
+                Discuss Carevie with our team
+              </Link>
+            </div>
+            <img
+              data-hero="illust"
+              src={overviewHero}
+              alt="Carevie product marketing preview"
+              className="rounded-xl border border-line-dark shadow-lg"
+              loading="eager"
+            />
+          </HeroIntroScope>
         </Container>
       </section>
 

@@ -1,0 +1,48 @@
+/* Home full-bleed scene must never be faded out by intro illust tweens */
+.home-new .hn-hero-scene[data-hero='illust'],
+.home-new .hn-scene-mobile[data-hero='illust'] {
+  opacity: 1;
+}
+
+/* Progressive enhancement: no initial hide — GSAP animates from on mount. */
+.zp-hero-mask {
+  display: block;
+  overflow: hidden;
+  line-height: inherit;
+}
+
+.zp-hero-mask--inline {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+}
+
+.zp-hero-mask__inner {
+  display: block;
+}
+
+.catalog-split-hero__title .zp-hero-mask {
+  margin-block: 0.06em;
+}
+
+.catalog-split-hero__title .zp-hero-mask--inline {
+  margin-block: 0;
+}
+
+.about-cyera-hero__title-line .zp-hero-mask {
+  margin-block: 0.05em;
+}
+
+/* Home: GSAP owns copy motion when active */
+.home-new .hn-hero.hero-intro--active:not(.hn-hero--static) .hn-hero-copy {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro-scope.hero-intro--active [data-hero] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { HeroIntroScope, HeroMaskLine } from '../animations/HeroIntroParts'
 import neelamPortrait from '../assets/team/neelamupdated.jpeg'
 import anandiPortrait from '../assets/team/anandi.png'
 import { Seo } from '../components/layout/Seo'
@@ -38,18 +39,28 @@ export default function ManagementTeamPage() {
           <div className="mt-hero__decor mt-hero__decor--circle" aria-hidden />
           <div className="mt-hero__decor mt-hero__decor--dots" aria-hidden />
           <MtContainer className="mt-hero__inner">
-            <div className="mt-hero__layout">
+            <HeroIntroScope variant="management" className="mt-hero__layout">
               <div className="mt-hero__copy">
-                <p className="mt-eyebrow">{meta.heroEyebrow}</p>
+                <p className="mt-eyebrow">
+                  <HeroMaskLine role="label">{meta.heroEyebrow}</HeroMaskLine>
+                </p>
                 <h1 id="mt-hero-heading" className="mt-hero__title">
-                  <span className="mt-hero__title-line">Leaders who</span>{' '}
-                  <span className="mt-hero__title-line">build with</span>{' '}
+                  <span className="mt-hero__title-line">
+                    <HeroMaskLine as="span">Leaders who</HeroMaskLine>
+                  </span>{' '}
+                  <span className="mt-hero__title-line">
+                    <HeroMaskLine as="span">build with</HeroMaskLine>
+                  </span>{' '}
                   <span className="mt-hero__title-line mt-hero__title-line--mint">
-                    purpose.
+                    <HeroMaskLine as="span">purpose.</HeroMaskLine>
                   </span>
                 </h1>
               </div>
-              <div className="mt-hero__portraits mt-reveal" aria-hidden={false}>
+              <div
+                data-hero="illust"
+                className="mt-hero__portraits mt-reveal"
+                aria-hidden={false}
+              >
                 <figure className="mt-hero-photo mt-hero-photo--a">
                   <div className="mt-frame mt-frame--neelam">
                     <img
@@ -91,7 +102,7 @@ export default function ManagementTeamPage() {
                   </figcaption>
                 </figure>
               </div>
-            </div>
+            </HeroIntroScope>
           </MtContainer>
         </section>
 

@@ -1,3 +1,8 @@
+## 2026-12-18 — Hero intros (animations branch, Stage 2)
+
+- Shared GSAP hero system: `heroIntroTimeline`, `useHeroIntro`, `HeroIntroScope`, `HeroMaskLine`, `hero-intro.css`.
+- Masked line reveals + illustration scale on load across catalog heroes, home hero (mobile + desktop), detail heroes, about, enterprise/legal, contact copy, careers, carevie, management team.
+
 ## 2026-12-18 — Motion foundation (animations branch, Stage 1)
 
 - Added `src/animations/`: shared `motionConfig`, GSAP plugin bootstrap, Lenis + ScrollTrigger sync (desktop lg+, off for reduced motion / mobile), `RouteScrollSync` on navigate, unified `Reveal` (`preset: section | home`).

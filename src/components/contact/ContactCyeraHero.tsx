@@ -1,4 +1,5 @@
 import contactLandscape from '../../assets/contact/contact-lowpoly-landscape.jpg'
+import { HeroIntroScope, HeroMaskLine } from '../../animations/HeroIntroParts'
 import { ContactHubFormSection } from './ContactHubFormSection'
 
 const LEAD = 'Tell us what you want to make possible.'
@@ -15,12 +16,14 @@ export function ContactCyeraHero() {
       <div className="contact-cyera-hero__grain" aria-hidden="true" />
 
       <div className="contact-cyera-hero__inner">
-        <div className="contact-cyera-hero__copy">
+        <HeroIntroScope variant="contact" className="contact-cyera-hero__copy">
           <h1 id="contact-hero-title" className="contact-cyera-hero__title">
-            Contact us
+            <HeroMaskLine as="span">Contact us</HeroMaskLine>
           </h1>
-          <p className="contact-cyera-hero__lead">{LEAD}</p>
-        </div>
+          <p data-hero="lead" className="contact-cyera-hero__lead">
+            {LEAD}
+          </p>
+        </HeroIntroScope>
         <div className="contact-cyera-hero__card">
           <ContactHubFormSection layout="hero" />
         </div>

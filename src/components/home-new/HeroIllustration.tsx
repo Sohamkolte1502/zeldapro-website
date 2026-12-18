@@ -10,6 +10,8 @@ type HeroIllustrationProps = {
   layout?: 'backdrop' | 'stacked'
   /** Mobile stacked: skip heavy entrance; keep subtle loops only. */
   mobileLite?: boolean
+  /** GSAP hero intro targets this node (do not wrap in an extra div). */
+  heroIntroIllust?: boolean
 }
 
 const STACKED_VIEWBOX = '120 200 1200 700'
@@ -23,6 +25,7 @@ export function HeroIllustration({
   className,
   layout = 'backdrop',
   mobileLite = false,
+  heroIntroIllust = false,
 }: HeroIllustrationProps) {
   const root = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
@@ -69,6 +72,7 @@ export function HeroIllustration({
   return (
     <div
       ref={root}
+      {...(heroIntroIllust ? { 'data-hero': 'illust' as const } : {})}
       className={clsx(
         'hn-hero-scene pointer-events-none overflow-hidden bg-[#0d2163]',
         stacked

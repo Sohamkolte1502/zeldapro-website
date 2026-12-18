@@ -9,9 +9,17 @@ const TURBINES = [
   { x: 372, hub: 308, base: 378, span: 18, spin: 'c' },
 ] as const
 
-export function HeroSceneMobile() {
+type HeroSceneMobileProps = {
+  heroIntroIllust?: boolean
+}
+
+export function HeroSceneMobile({ heroIntroIllust = false }: HeroSceneMobileProps) {
   return (
-    <div className="hn-scene-mobile" aria-hidden>
+    <div
+      className="hn-scene-mobile"
+      {...(heroIntroIllust ? { 'data-hero': 'illust' as const } : {})}
+      aria-hidden
+    >
       <svg
         className="hn-scene-mobile__svg"
         viewBox="0 0 400 420"

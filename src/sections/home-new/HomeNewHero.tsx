@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { HeroIntroScope, HeroMaskLine } from '../../animations/HeroIntroParts'
 import { ArrowButton } from '../../components/home-new/ArrowButton'
 import { HeroIllustration } from '../../components/home-new/HeroIllustration'
 import { HeroSceneMobile } from '../../components/home-new/HeroSceneMobile'
@@ -13,8 +14,9 @@ export function HomeNewHero() {
 
   return (
     <>
-      {/* Below 768px: in-flow phone scene. 768–1023 keeps the previous stacked hero. */}
-      <section
+      <HeroIntroScope
+        variant="home"
+        as="section"
         className={clsx(
           'hn-hero hn-hero--mobile relative overflow-x-clip lg:hidden',
           !animateHero && 'hn-hero--static',
@@ -22,92 +24,75 @@ export function HomeNewHero() {
         aria-label="Hero"
       >
         <div className="hn-hero-phone md:hidden">
-          <HeroSceneMobile />
+          <HeroSceneMobile heroIntroIllust />
           <div className="hn-hero-phone__frame">
             <div className="hn-hero-phone__copy">
-              <HeroCopyContent animateHero={animateHero} variant="phone" />
+              <HeroCopyContent variant="phone" />
             </div>
           </div>
         </div>
         <div className="hidden md:block">
           <div className="hn-hero-mobile__copy relative z-10">
             <Container size="wide" className="px-5 pb-8 pt-6">
-              <HeroCopyContent animateHero={animateHero} />
+              <HeroCopyContent />
             </Container>
           </div>
-          <HeroIllustration layout="stacked" mobileLite />
+          <HeroIllustration layout="stacked" mobileLite heroIntroIllust />
         </div>
-      </section>
+      </HeroIntroScope>
 
-      {/* Desktop: unchanged full-bleed backdrop + overlay. */}
-      <section
+      <HeroIntroScope
+        variant="home"
+        as="section"
         className={clsx(
           'hn-hero hn-hero--desktop relative isolate hidden min-h-svh overflow-hidden bg-[#0a081f] text-white lg:block',
           !animateHero && 'hn-hero--static',
         )}
         aria-label="Hero"
       >
-        <HeroIllustration layout="backdrop" />
+        <HeroIllustration layout="backdrop" heroIntroIllust />
         <HeroDesktopOverlay />
         <div className="relative z-10">
           <Container
             size="wide"
             className="flex min-h-svh flex-col justify-center pb-0 pt-28"
           >
-            <HeroCopyContent animateHero={animateHero} />
+            <HeroCopyContent />
           </Container>
         </div>
-      </section>
+      </HeroIntroScope>
     </>
   )
 }
 
 type HeroCopyVariant = 'default' | 'phone'
 
-function HeroCopyContent({
-  animateHero,
-  variant = 'default',
-}: {
-  animateHero: boolean
-  variant?: HeroCopyVariant
-}) {
+function HeroCopyContent({ variant = 'default' }: { variant?: HeroCopyVariant }) {
   const showActions = variant === 'default' || variant === 'phone'
 
   return (
     <>
       <h1 className="hn-display max-w-[16ch] text-[clamp(2.7rem,6.4vw,5.1rem)]">
-        <span
-          className={clsx(
-            'block font-semibold',
-            animateHero && 'hn-hero-copy hn-hero-copy--lead',
-          )}
-        >
+        <HeroMaskLine className="block font-semibold" as="span">
           {homeNewHero.lead}
-        </span>
-        <span
-          className={clsx(
-            'mt-1 block font-light text-white/88',
-            animateHero && 'hn-hero-copy hn-hero-copy--rest',
-          )}
-        >
+        </HeroMaskLine>
+        <HeroMaskLine className="mt-1 block font-light text-white/88" as="span">
           {homeNewHero.rest}
-        </span>
+        </HeroMaskLine>
       </h1>
       <p
-        className={clsx(
-          'mt-6 max-w-xl text-base leading-relaxed text-white/78 sm:text-lg',
-          animateHero && 'hn-hero-copy hn-hero-copy--sub',
-        )}
+        data-hero="lead"
+        className="mt-6 max-w-xl text-base leading-relaxed text-white/78 sm:text-lg"
       >
         {homeNewHero.subline}
       </p>
       {showActions ? (
         <div
+          data-hero="cta"
           className={clsx(
             variant === 'phone'
               ? 'hn-hero-phone__actions'
               : 'mt-8 flex w-full max-w-md flex-col items-stretch gap-3 lg:max-w-none lg:flex-row lg:items-center lg:gap-5',
-            animateHero && 'hn-hero-copy hn-hero-copy--actions',
           )}
         >
           <ArrowButton href={homeNewHero.primary.href}>
@@ -133,4 +118,3 @@ function HeroDesktopOverlay() {
     />
   )
 }
-
