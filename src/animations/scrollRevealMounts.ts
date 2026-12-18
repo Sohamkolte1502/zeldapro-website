@@ -3,7 +3,6 @@ import { gsap, ScrollTrigger } from './gsap'
 
 export type ScrollRevealBatchOptions = {
   mobile: boolean
-  /** Selector for stagger children */
   itemSelector?: string
   start?: string
 }
@@ -19,12 +18,12 @@ export function mountScrollRevealBatch(
   } = options
 
   const items = gsap.utils.toArray<HTMLElement>(itemSelector, root)
-  if (items.length === 0) return () => {}
+  if (items.length === 0) return
 
   const y = mobile ? 26 : 44
   const dur = mobile ? duration.base : duration.slow
 
-  const triggers = ScrollTrigger.batch(items, {
+  ScrollTrigger.batch(items, {
     start,
     once: true,
     onEnter: (batch) => {
@@ -43,10 +42,6 @@ export function mountScrollRevealBatch(
       )
     },
   })
-
-  return () => {
-    triggers.forEach((t) => t.kill())
-  }
 }
 
 export type ScrollRevealHeadingOptions = {
@@ -54,18 +49,17 @@ export type ScrollRevealHeadingOptions = {
   start?: string
 }
 
-/** Masked line rise on scroll (inner `.zp-scroll-mask__inner`). */
 export function mountScrollHeadingReveal(
   heading: HTMLElement,
   options: ScrollRevealHeadingOptions,
 ) {
   const inner = heading.querySelector<HTMLElement>('.zp-scroll-mask__inner')
-  if (!inner) return () => {}
+  if (!inner) return
 
   const { mobile, start = 'top 86%' } = options
   const travel = mobile ? '108%' : '118%'
 
-  const trigger = ScrollTrigger.create({
+  ScrollTrigger.create({
     trigger: heading,
     start,
     once: true,
@@ -83,8 +77,4 @@ export function mountScrollHeadingReveal(
       )
     },
   })
-
-  return () => {
-    trigger.kill()
-  }
 }

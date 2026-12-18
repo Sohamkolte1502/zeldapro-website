@@ -1,4 +1,9 @@
 import type { ReactNode } from 'react'
+import {
+  ScrollRevealGroup,
+  ScrollRevealHeading,
+  ScrollRevealItem,
+} from '../../../animations/ScrollReveal'
 import { Container } from '../../ui'
 import { detailSectionTitleClass, type DetailAccent } from './detailAccent'
 
@@ -26,11 +31,18 @@ export function DetailSection({
       style={{ backgroundColor: tone === 'muted' ? '#F5F7FA' : '#ffffff' }}
     >
       <Container>
-        <h2 className={detailSectionTitleClass(accent)}>{title}</h2>
+        <ScrollRevealHeading className={detailSectionTitleClass(accent)}>
+          {title}
+        </ScrollRevealHeading>
         {description ? (
-          <p className="mt-3 max-w-3xl text-sm text-ink-muted sm:text-base">
-            {description}
-          </p>
+          <ScrollRevealGroup>
+            <ScrollRevealItem
+              as="p"
+              className="mt-3 max-w-3xl text-sm text-ink-muted sm:text-base"
+            >
+              {description}
+            </ScrollRevealItem>
+          </ScrollRevealGroup>
         ) : null}
         <div className="mt-8">{children}</div>
       </Container>

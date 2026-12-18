@@ -1,5 +1,6 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ScrollRevealHeading } from '../../../animations/ScrollReveal'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   createElement,
@@ -239,12 +240,12 @@ export function RelatedCarouselDefault({
           >
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
               <div className="max-w-2xl">
-                <h2
+                <ScrollRevealHeading
                   id={`${regionId}-heading`}
                   className="font-heading text-2xl text-brand-950 sm:text-3xl"
                 >
                   {heading}
-                </h2>
+                </ScrollRevealHeading>
                 <p className="mt-3 text-sm text-ink-muted sm:text-base">
                   {description}
                 </p>

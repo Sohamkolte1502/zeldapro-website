@@ -52,6 +52,11 @@ export const viewport = {
   homeMobile: { once: true as const, margin: '-8% 0px', amount: undefined },
 }
 
+export const scrollReveal = {
+  batchStart: 'top 88%',
+  headingStart: 'top 86%',
+} as const
+
 export const lenisConfig = {
   /** Smooth scroll only at lg+; mobile uses native scrolling */
   desktopQuery: '(min-width: 1024px)',

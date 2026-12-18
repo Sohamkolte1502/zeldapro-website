@@ -1,4 +1,9 @@
 export { HeroIntroScope, HeroMaskLine } from './HeroIntroParts'
+export {
+  ScrollRevealGroup,
+  ScrollRevealHeading,
+  ScrollRevealItem,
+} from './ScrollReveal'
 export { Reveal, type RevealProps } from './Reveal'
 export { createHeroIntroTimeline, type HeroIntroVariant } from './heroIntroTimeline'
 export { useHeroIntro } from './useHeroIntro'

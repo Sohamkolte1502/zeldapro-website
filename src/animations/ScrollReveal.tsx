@@ -51,18 +51,24 @@ type ScrollRevealHeadingProps = {
   children: ReactNode
   className?: string
   as?: ElementType
+  id?: string
 }
 
 export function ScrollRevealHeading({
   children,
   className,
   as: Tag = 'h2',
+  id,
 }: ScrollRevealHeadingProps) {
   const ref = useRef<HTMLElement>(null)
   useScrollRevealHeading(ref)
 
   return (
-    <Tag ref={ref as never} className={clsx('scroll-reveal-heading', className)}>
+    <Tag
+      id={id}
+      ref={ref as never}
+      className={clsx('scroll-reveal-heading', className)}
+    >
       <span className="zp-scroll-mask">
         <span className="zp-scroll-mask__inner">{children}</span>
       </span>

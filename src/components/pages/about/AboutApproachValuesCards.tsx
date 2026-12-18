@@ -1,4 +1,8 @@
 import type { ReactNode } from 'react'
+import {
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from '../../../animations/ScrollReveal'
 import { Container } from '../../ui'
 import { aboutApproachCardLead, aboutValuesCardLead } from '../../../data/aboutPage'
 import { ApproachRisingStepsIcon, CoreValuesIconsRow } from './AboutApproachValuesIcons'
@@ -26,14 +30,22 @@ export function AboutApproachValuesCards() {
         <h2 id="about-dual-cards-heading" className="sr-only">
           Our approach and core values
         </h2>
-        <div className="about-dual-cards__grid">
-          <DualCard
-            title="Our Approach"
-            lead={aboutApproachCardLead}
-            diagram={<ApproachRisingStepsIcon />}
-          />
-          <DualCard title="Core Values" lead={aboutValuesCardLead} diagram={<CoreValuesIconsRow />} />
-        </div>
+        <ScrollRevealGroup className="about-dual-cards__grid">
+          <ScrollRevealItem>
+            <DualCard
+              title="Our Approach"
+              lead={aboutApproachCardLead}
+              diagram={<ApproachRisingStepsIcon />}
+            />
+          </ScrollRevealItem>
+          <ScrollRevealItem>
+            <DualCard
+              title="Core Values"
+              lead={aboutValuesCardLead}
+              diagram={<CoreValuesIconsRow />}
+            />
+          </ScrollRevealItem>
+        </ScrollRevealGroup>
       </Container>
     </section>
   )

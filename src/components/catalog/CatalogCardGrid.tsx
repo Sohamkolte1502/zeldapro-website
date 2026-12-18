@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { ScrollRevealGroup } from '../../animations/ScrollReveal'
 import { CatalogWireIcon } from './CatalogWireIcon'
 
 export type CatalogCardItem = {
@@ -23,9 +24,14 @@ export function CatalogCardGrid({
   getItemTo,
 }: CatalogCardGridProps) {
   return (
-    <ul className="grid gap-5 sm:gap-6 lg:grid-cols-2">
+    <ScrollRevealGroup as="ul" className="grid gap-5 sm:gap-6 lg:grid-cols-2">
       {items.map((item, index) => (
-        <li key={item.slug} id={item.slug} className="scroll-mt-nav">
+        <li
+          key={item.slug}
+          id={item.slug}
+          data-scroll-item
+          className="scroll-mt-nav"
+        >
           <Link
             to={getItemTo ? getItemTo(item) : `${basePath}/${item.slug}`}
             className="catalog-card catalog-card__link group flex h-full gap-5 rounded-[1.35rem] p-6 sm:gap-6 sm:p-8"
@@ -46,6 +52,6 @@ export function CatalogCardGrid({
           </Link>
         </li>
       ))}
-    </ul>
+    </ScrollRevealGroup>
   )
 }

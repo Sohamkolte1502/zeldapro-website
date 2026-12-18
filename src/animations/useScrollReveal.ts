@@ -7,7 +7,7 @@ import {
   mountScrollHeadingReveal,
   mountScrollRevealBatch,
   type ScrollRevealBatchOptions,
-} from './scrollReveal'
+} from './scrollRevealMounts'
 
 export function useScrollRevealBatch(
   rootRef: RefObject<HTMLElement | null>,

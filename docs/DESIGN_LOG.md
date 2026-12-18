@@ -1,3 +1,8 @@
+## 2026-12-18 — Scroll section reveals (animations branch, Stage 3)
+
+- GSAP ScrollTrigger batch: `ScrollRevealGroup` / `ScrollRevealItem`, masked `ScrollRevealHeading` (`scroll-reveal.css`).
+- Wired on catalog card grids, detail sections, related carousels, about pillars/who-we-are, software section title, global footer, `HomeNewClosing`.
+
 ## 2026-12-18 — Hero intros (animations branch, Stage 2)
 
 - Shared GSAP hero system: `heroIntroTimeline`, `useHeroIntro`, `HeroIntroScope`, `HeroMaskLine`, `hero-intro.css`.

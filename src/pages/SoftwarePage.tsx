@@ -1,3 +1,4 @@
+import { ScrollRevealHeading } from '../animations/ScrollReveal'
 import { Seo } from '../components/layout/Seo'
 import { CatalogCardGrid } from '../components/catalog/CatalogCardGrid'
 import { SoftwareCyeraHero } from '../components/catalog/SoftwareCyeraHero'
@@ -21,9 +22,9 @@ export default function SoftwarePage() {
       <div className="zp-inner-page catalog-index catalog-index--software overflow-x-hidden pb-16 sm:pb-20">
         <SoftwareCyeraHero />
         <Container className="zp-inner-section-tint relative z-10 px-4 pt-10 sm:pt-12">
-          <h2 className="mb-8 font-heading text-2xl font-semibold tracking-tight text-black sm:mb-10 sm:text-3xl">
+          <ScrollRevealHeading className="mb-8 font-heading text-2xl font-semibold tracking-tight text-black sm:mb-10 sm:text-3xl">
             {softwarePage.sectionTitle}
-          </h2>
+          </ScrollRevealHeading>
           <CatalogCardGrid
             items={items}
             basePath="/software"

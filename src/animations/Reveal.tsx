@@ -2,7 +2,12 @@ import clsx from 'clsx'
 import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { useMatchMobile } from '../hooks/useMatchMobile'
-import { easeOutPremium, revealMotion, type RevealPreset } from './motionConfig'
+import {
+  easeOutPremium,
+  offsetY,
+  revealMotion,
+  type RevealPreset,
+} from './motionConfig'
 
 export type RevealProps = {
   children: ReactNode
@@ -21,6 +26,12 @@ export function Reveal({
   const reduceMotion = useReducedMotion()
   const mobile = useMatchMobile()
   const motionCfg = revealMotion(preset, mobile)
+  const y =
+    preset === 'home'
+      ? motionCfg.y
+      : mobile
+        ? offsetY.mobile
+        : 24
 
   if (reduceMotion) {
     return <div className={className}>{children}</div>
@@ -31,7 +42,7 @@ export function Reveal({
   return (
     <motion.div
       className={clsx(className)}
-      initial={{ opacity: 0, y: motionCfg.y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{
         once,

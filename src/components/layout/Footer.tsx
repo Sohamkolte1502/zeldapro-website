@@ -1,5 +1,9 @@
 import clsx from 'clsx'
 import { Link, useLocation } from 'react-router-dom'
+import {
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from '../../animations/ScrollReveal'
 import carevieLogo from '../../assets/logo/carevie-logo-dark.png'
 import {
   footerBottomTagline,
@@ -49,36 +53,45 @@ export function Footer() {
   return (
     <footer className="site-footer print:hidden">
       <Container>
-        <div className="site-footer__grid">
-          <div>
+        <ScrollRevealGroup className="site-footer__grid">
+          <ScrollRevealItem>
             <HomeLogoLink className="inline-block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#078BCB]">
               <Logo />
             </HomeLogoLink>
             <p className="site-footer__intro">{footerIntro}</p>
-          </div>
+          </ScrollRevealItem>
 
-          <div className="site-footer__link-columns">
+          <ScrollRevealItem className="site-footer__link-columns">
             <FooterLinkColumn title="Explore" links={footerExploreLinks} activePath={pathname} />
             <FooterLinkColumn title="Discover" links={footerDiscoverLinks} activePath={pathname} />
             <div className="site-footer__connect site-footer__connect--wide">
               <FooterLinkColumn title="Connect" links={footerConnectLinks} activePath={pathname} />
             </div>
-          </div>
-        </div>
+          </ScrollRevealItem>
+        </ScrollRevealGroup>
 
-        <div className="site-footer__bottom">
-          <span>© {DISPLAY_YEAR} Zeldapro. All rights reserved.</span>
-          <a
-            className="site-footer__carevie"
-            href={footerCarevie.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={footerCarevie.label}
-          >
-            <img src={carevieLogo} alt="Carevie" width={88} height={22} loading="lazy" decoding="async" />
-          </a>
-          <span>{footerBottomTagline}</span>
-        </div>
+        <ScrollRevealGroup className="site-footer__bottom">
+          <ScrollRevealItem as="span">© {DISPLAY_YEAR} Zeldapro. All rights reserved.</ScrollRevealItem>
+          <ScrollRevealItem>
+            <a
+              className="site-footer__carevie"
+              href={footerCarevie.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={footerCarevie.label}
+            >
+              <img
+                src={carevieLogo}
+                alt="Carevie"
+                width={88}
+                height={22}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </ScrollRevealItem>
+          <ScrollRevealItem as="span">{footerBottomTagline}</ScrollRevealItem>
+        </ScrollRevealGroup>
       </Container>
     </footer>
   )

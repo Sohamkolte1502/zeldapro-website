@@ -1,5 +1,10 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import {
+  ScrollRevealGroup,
+  ScrollRevealHeading,
+  ScrollRevealItem,
+} from '../animations/ScrollReveal'
 import { Seo } from '../components/layout/Seo'
 import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
 import { AboutCyeraHero } from '../components/pages/about/AboutCyeraHero'
@@ -33,15 +38,15 @@ export default function AboutPage() {
 
       <section className="bg-surface-50 py-12 sm:py-16">
         <Container>
-          <h2 className="font-heading text-2xl text-brand-950 sm:text-3xl">
+          <ScrollRevealHeading className="font-heading text-2xl text-brand-950 sm:text-3xl">
             What we bring to enterprises
-          </h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          </ScrollRevealHeading>
+          <ScrollRevealGroup className="mt-8 grid gap-5 sm:grid-cols-2">
             {aboutCapabilityPillars.map((pillar) => (
+              <ScrollRevealItem key={pillar.href}>
               <Link
-                key={pillar.href}
                 to={pillar.href}
-                className="about-pillar-card group flex flex-col rounded-2xl border border-line bg-surface-0 p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="about-pillar-card group flex h-full flex-col rounded-2xl border border-line bg-surface-0 p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <h3 className="about-pillar-card__title font-heading text-lg font-medium tracking-tight">
                   {pillar.title}
@@ -54,8 +59,9 @@ export default function AboutPage() {
                   <ArrowRight size={16} aria-hidden />
                 </span>
               </Link>
+              </ScrollRevealItem>
             ))}
-          </div>
+          </ScrollRevealGroup>
         </Container>
       </section>
 
@@ -69,8 +75,8 @@ function AboutWhoWeAreSection() {
   return (
     <section className="about-section-tint border-b border-line py-12 sm:py-16">
       <Container>
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
-          <div className="order-2 lg:order-1">
+        <ScrollRevealGroup className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+          <ScrollRevealItem className="order-2 lg:order-1">
             <div className="overflow-hidden rounded-2xl border border-line bg-surface-100 shadow-md">
               <img
                 src="/images/who-we-are-lighthouse.svg"
@@ -81,14 +87,14 @@ function AboutWhoWeAreSection() {
                 decoding="async"
               />
             </div>
-          </div>
-          <div className="order-1 flex flex-col justify-center lg:order-2">
+          </ScrollRevealItem>
+          <ScrollRevealItem className="order-1 flex flex-col justify-center lg:order-2">
             <p className="about-eyebrow text-xs font-semibold uppercase tracking-[0.14em]">
               {aboutWhoWeAre.eyebrow}
             </p>
-            <h2 className="mt-3 font-heading text-3xl text-brand-950 sm:text-4xl">
+            <ScrollRevealHeading className="mt-3 font-heading text-3xl text-brand-950 sm:text-4xl">
               {company.tagline}
-            </h2>
+            </ScrollRevealHeading>
             <p className="mt-2 text-sm font-medium text-ink-muted">
               Technology with purpose. Intelligence with impact.
             </p>
@@ -97,8 +103,8 @@ function AboutWhoWeAreSection() {
                 <p key={paragraph.slice(0, 40)}>{paragraph}</p>
               ))}
             </div>
-          </div>
-        </div>
+          </ScrollRevealItem>
+        </ScrollRevealGroup>
       </Container>
     </section>
   )
