@@ -9,7 +9,6 @@ import InnovationPage from './pages/InnovationPage'
 import ManagementTeamPage from './pages/ManagementTeamPage'
 import SoftwarePage from './pages/SoftwarePage'
 import DesignPage from './pages/DesignPage'
-import HomePage from './pages/HomePage'
 import IndustriesIndexPage from './pages/IndustriesIndexPage'
 import IndustryDetailPage from './pages/IndustryDetailPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -21,38 +20,12 @@ import SolutionsIndexPage from './pages/SolutionsIndexPage'
 import TermsPage from './pages/TermsPage'
 
 const HomeNewPage = lazy(() => import('./pages/HomeNewPage'))
-const HomeV3Page = lazy(() => import('./pages/HomeV3Page'))
-const HomeV4Page = lazy(() => import('./pages/HomeV4Page'))
-const HomeV5Page = lazy(() => import('./pages/HomeV5Page'))
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/design" element={<DesignPage />} />
-        <Route
-          path="/home-v3"
-          element={
-            <Suspense fallback={null}>
-              <HomeV3Page />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/home-v4"
-          element={
-            <Suspense fallback={null}>
-              <HomeV4Page />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/home-v5"
-          element={
-            <Suspense fallback={null}>
-              <HomeV5Page />
-            </Suspense>
-          }
-        />
         <Route element={<MainLayout />}>
           <Route
             path="/"
@@ -62,8 +35,16 @@ function App() {
               </Suspense>
             }
           />
-          <Route path="/home-old" element={<HomePage />} />
-          <Route path="/home-new" element={<Navigate to="/" replace />} />
+          <Route
+            path="/home-new"
+            element={
+              <Suspense fallback={null}>
+                <HomeNewPage />
+              </Suspense>
+            }
+          />
+          <Route path="/home-old" element={<Navigate to="/" replace />} />
+          <Route path="/home-hero-turbine" element={<Navigate to="/" replace />} />
           <Route path="/home_new" element={<Navigate to="/" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesIndexPage />} />

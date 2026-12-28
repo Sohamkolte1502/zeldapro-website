@@ -59,7 +59,21 @@ a.zp-magnetic {
 .zp-tilt {
   transform-style: preserve-3d;
   will-change: transform;
-  transition: box-shadow 0.35s ease;
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
+}
+
+/* GSAP owns transform on .zp-tilt — avoid fighting catalog-card transform transition */
+.catalog-card.zp-tilt {
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+html.zp-interactions-bound .catalog-card.zp-tilt:hover {
+  transform: none;
 }
 
 .catalog-card.zp-tilt:hover {

@@ -1,3 +1,32 @@
+## 2026-12-23 — Services index flow diagram
+
+- **`ServicesFlowSection`** above catalog cards (`/services`, ≥768px): navy `#111b36`, 8 linked service boxes, canvas neural core, SVG pulses in (blue) / out (red), reduced-motion still; `services-flow.css`, `servicesFlow.ts`.
+- Flow nodes use **Lucide service icons** (`catalogIcons`) with `aria-label` / tooltip; core keeps “Generative & agentic AI” text.
+
+## 2026-12-23 — Home hero Idea 1: chaos → intelligence (active)
+
+- SVG **`HeroChaosIntelligence`**: inbound chaos particles (right) → **canvas neural sphere** + 8 **service icon** nodes (Lucide, linked) with blue in / red out pulses (`heroServicesFlow.ts`, reuses `servicesFlowSphere`); core label Generative & agentic AI; mobile lite = 2+2 icons; reduced motion = still hub.
+- Canvas `HeroAnimation` experiment reverted; previous SVG chaos flow restored on `/`.
+
+## 2026-12-23 — Home hero neural brain (superseded)
+
+- Side-profile dot brain; replaced by chaos→intelligence flow above.
+
+## 2026-12-23 — Home hero Option 5: deep layer stack (superseded)
+
+- Five isometric glass layers; replaced by neural brain above.
+
+## 2026-12-23 — Home hero closed-loop scenic illustration
+
+- Default `/` hero: full-bleed SVG scenic (`viewBox="0 0 1440 720"`) — navy sky, three slate ridges, Operations / Customer Experience / Core Systems spires, orbital intelligence core, upward capture paths, downward action cones, ground network.
+- Copy stays left: headline, subcopy, Talk to our experts / Explore our services. White navbar unchanged.
+- Motion is CSS-only (orbital counter-rotation, data pulses, action beams, ground sync, pointer `--mx`/`--my` parallax). `prefers-reduced-motion` freezes the scene.
+
+## 2026-12-21 — Home landing hero (particle sphere)
+
+- Default `/` hero: **45/55 two-column** fold — copy left (no overlap), visual **panel** right with dense canvas sphere (5.2k particles, glow, dual rings) and 2×3 **service chip grid** inside panel footer.
+- `prefers-reduced-motion`: static sphere. Alternate heroes unchanged (`signal`, `video`, `turbine` backdrops).
+
 ## 2026-12-18 — Preloader and route transitions (animations branch, Stage 5)
 
 - Session preloader (`SitePreloader`): brand + spectrum progress, slide-up exit; Skip / Esc; once per tab via sessionStorage.
@@ -423,3 +452,14 @@
 
 - Service, AI solution, and industry detail pages: `DetailHero` background layer animates `scale(1.18)` → `1` over 8s (`heroZoomOut` in `globals.css`; tokens `--detail-hero-zoom-from`, `--detail-hero-zoom-duration`).
 - Background isolated in `.detail-hero-bg-layer`; overlay (`::before`) and copy unchanged; `prefers-reduced-motion` disables animation; `key={slug}` remounts background on route change.
+## 2026-12-21 — Home `/` editorial hero + voxel helix
+
+- Replaced cinematic particle/cards hero with editorial layout: light flat `#f7f9fc`, 9–10% side margins, hairline rules, mono micro-labels, split headline/support band.
+- Canvas centrepiece: double-helix voxel tower (strand + rung cubes, plinth, core, orbiting cubes), 1.7s assembly, slow rotation, upward rung pulse; static when `prefers-reduced-motion` or off-screen pause.
+- Flanking captions (`01 / WHAT WE BUILD`, `02 / HOW WE WORK`); styles scoped via `HomeLandingHero.module.css` only.
+
+## 2026-12-23 — Personal v1 Spline hero experiment
+
+- Added `@serafimcloud` / 21st **Spline Scene** pattern: lazy `SplineScene` (`src/components/ui/splite.tsx`), Aceternity `Spotlight` (`Spotlight.tsx`), `--animate-spotlight` keyframes in `globals.css`.
+- Preview route **`/personal-v1`**: split hero on brand `#081d29`, copy from `homeNewHero`, deferred Spline load (IO + reduced motion skip). Scene URL override via `VITE_SPLINE_SCENE_URL` (default: 21st demo `kZDDjO5HuC9GJUM2`); swap for “Personal · v1” export from Spline.
+

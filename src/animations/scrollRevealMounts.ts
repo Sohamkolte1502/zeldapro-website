@@ -1,5 +1,6 @@
 import { duration, gsapEase, stagger } from './motionConfig'
 import { gsap, ScrollTrigger } from './gsap'
+import { getScrollTriggerScroller } from './scrollControl'
 
 export type ScrollRevealBatchOptions = {
   mobile: boolean
@@ -23,9 +24,12 @@ export function mountScrollRevealBatch(
   const y = mobile ? 26 : 44
   const dur = mobile ? duration.base : duration.slow
 
+  const scroller = getScrollTriggerScroller()
+
   ScrollTrigger.batch(items, {
     start,
     once: true,
+    scroller,
     onEnter: (batch) => {
       gsap.fromTo(
         batch,
@@ -63,6 +67,7 @@ export function mountScrollHeadingReveal(
     trigger: heading,
     start,
     once: true,
+    scroller: getScrollTriggerScroller(),
     onEnter: () => {
       gsap.fromTo(
         inner,

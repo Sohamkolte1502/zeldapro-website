@@ -27,6 +27,16 @@ export function PageTransition({ children }: PageTransitionProps) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: exitY }}
         transition={{ duration, ease: easeOutPremium }}
+        onAnimationComplete={(definition) => {
+          if (
+            typeof definition === 'object' &&
+            definition !== null &&
+            'opacity' in definition &&
+            definition.opacity === 1
+          ) {
+            window.dispatchEvent(new CustomEvent('zp:page-enter'))
+          }
+        }}
       >
         {children}
       </motion.div>

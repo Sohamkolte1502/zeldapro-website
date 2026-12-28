@@ -62,11 +62,13 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     }
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
+    ScrollTrigger.defaults({ scroller: root })
     ScrollTrigger.refresh()
 
     return () => {
       lenis.off('scroll', onScroll)
       gsap.ticker.remove(tick)
+      ScrollTrigger.defaults({ scroller: window })
       ScrollTrigger.scrollerProxy(root, {})
       lenis.destroy()
       setLenis(null)

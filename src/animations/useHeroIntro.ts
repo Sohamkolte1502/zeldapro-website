@@ -11,6 +11,7 @@ import {
 export function useHeroIntro(
   rootRef: RefObject<HTMLElement | null>,
   variant: HeroIntroVariant,
+  pace: 'default' | 'slow' = 'default',
 ) {
   const reduced = useReducedMotion()
   const mobile = useMatchMobile()
@@ -24,7 +25,7 @@ export function useHeroIntro(
       root.classList.add('hero-intro--active')
 
       const ctx = gsap.context(() => {
-        createHeroIntroTimeline(root, { mobile, variant })
+        createHeroIntroTimeline(root, { mobile, variant, pace: pace })
       }, root)
 
       return () => {
@@ -32,6 +33,6 @@ export function useHeroIntro(
         root.classList.remove('hero-intro--active')
       }
     },
-    { scope: rootRef, dependencies: [reduced, mobile, variant] },
+    { scope: rootRef, dependencies: [reduced, mobile, variant, pace] },
   )
 }

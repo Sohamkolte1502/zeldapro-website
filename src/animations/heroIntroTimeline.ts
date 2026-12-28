@@ -14,12 +14,16 @@ export type HeroIntroVariant =
 type HeroIntroOptions = {
   mobile: boolean
   variant: HeroIntroVariant
+  pace?: 'default' | 'slow'
 }
 
 export function createHeroIntroTimeline(root: HTMLElement, options: HeroIntroOptions) {
-  const { mobile, variant } = options
+  const { mobile, variant, pace = 'default' } = options
+  const slowHome = variant === 'home' && pace === 'slow'
   const lineTravel = mobile ? '108%' : '120%'
   const lift = mobile ? 22 : 36
+  const dur = (n: number) => (slowHome ? n * 1.65 : n)
+  const stag = (n: number) => (slowHome ? n * 1.5 : n)
 
   const illust = root.querySelector('[data-hero="illust"]')
   const label = root.querySelector('[data-hero="label"]')
@@ -36,18 +40,21 @@ export function createHeroIntroTimeline(root: HTMLElement, options: HeroIntroOpt
 
   if (illust) {
     if (variant === 'home') {
-      // Home scene must stay visible — backdrop uses absolute inset-0 on this node.
-      tl.fromTo(
-        illust,
-        { scale: 1.045 },
-        {
-          scale: 1,
-          duration: illustDuration,
-          transformOrigin: 'center center',
-          clearProps: 'transform',
-        },
-        0,
-      )
+      // Bitmap hero video blurs if GSAP scales it; SVG turbine scene can ken-burns.
+      const lockScale = illust.hasAttribute('data-hero-noscale')
+      if (!lockScale) {
+        tl.fromTo(
+          illust,
+          { scale: 1.045 },
+          {
+            scale: 1,
+            duration: illustDuration,
+            transformOrigin: 'center center',
+            clearProps: 'transform',
+          },
+          0,
+        )
+      }
     } else {
       tl.fromTo(
         illust,
@@ -64,13 +71,13 @@ export function createHeroIntroTimeline(root: HTMLElement, options: HeroIntroOpt
     }
   }
 
-  const copyStart = illust ? 0.18 : 0
+  const copyStart = illust ? (slowHome ? 0.28 : 0.18) : 0
 
   if (label) {
     tl.fromTo(
       label,
       { y: lineTravel, opacity: 0.001 },
-      { y: '0%', opacity: 1, duration: duration.hero * 0.9 },
+      { y: '0%', opacity: 1, duration: dur(duration.hero * 0.9) },
       copyStart,
     )
   }
@@ -82,13 +89,13 @@ export function createHeroIntroTimeline(root: HTMLElement, options: HeroIntroOpt
       {
         y: '0%',
         opacity: 1,
-        duration: duration.hero,
+        duration: dur(duration.hero),
         stagger:
           variant === 'home' || variant === 'management'
-            ? stagger.heroLine
+            ? stag(stagger.heroLine)
             : stagger.loose,
       },
-      copyStart + 0.08,
+      copyStart + (slowHome ? 0.14 : 0.08),
     )
   }
 
@@ -96,8 +103,8 @@ export function createHeroIntroTimeline(root: HTMLElement, options: HeroIntroOpt
     tl.fromTo(
       lead,
       { y: lift, opacity: 0 },
-      { y: 0, opacity: 1, duration: duration.slow },
-      '-=0.5',
+      { y: 0, opacity: 1, duration: dur(duration.slow) },
+      slowHome ? '-=0.35' : '-=0.5',
     )
   }
 
@@ -122,10 +129,10 @@ export function createHeroIntroTimeline(root: HTMLElement, options: HeroIntroOpt
       {
         y: 0,
         opacity: 1,
-        duration: duration.base,
-        stagger: 0.1,
+        duration: dur(duration.base),
+        stagger: slowHome ? 0.16 : 0.1,
       },
-      '-=0.32',
+      slowHome ? '-=0.2' : '-=0.32',
     )
   }
 

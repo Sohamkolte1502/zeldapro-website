@@ -9,7 +9,7 @@ export const motionFeatures = {
   magneticButtons: true,
   cardTilt: true,
   pageTransitions: true,
-  preloader: true,
+  preloader: false,
 } as const
 
 /** Framer Motion cubic-bezier ≈ GSAP power3.out */

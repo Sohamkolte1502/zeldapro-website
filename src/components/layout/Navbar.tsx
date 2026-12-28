@@ -55,9 +55,8 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const mobileMenuId = useId()
   const menuPanelRef = useRef<HTMLDivElement>(null)
-  const cinematic = location.pathname === '/'
-  const chrome: NavChrome = cinematic ? 'cinematic' : 'default'
-  const drawerLight = isLightNav || cinematic
+  const chrome: NavChrome = 'default'
+  const drawerLight = isLightNav
 
   useEffect(() => {
     setMobileOpen(false)
@@ -76,11 +75,9 @@ export function Navbar() {
     <header
       className={clsx(
         'site-header-safe fixed inset-x-0 top-0 z-50 w-full border-b transition-colors duration-200 print:hidden',
-        cinematic
-          ? 'border-[#E5ECEF] bg-white text-[#172B3A] shadow-[0_4px_20px_rgba(8,29,41,0.08)]'
-          : isLightNav
-            ? 'border-[#DCE5EA] bg-[#F0F4F6] shadow-[0_4px_18px_rgba(7,19,31,0.08)]'
-            : 'border-white/[0.08] bg-[#000000] text-[#FFFFFF]',
+        isLightNav
+          ? 'border-[#DCE5EA] bg-white text-[#172B3A] shadow-[0_4px_18px_rgba(7,19,31,0.08)]'
+          : 'border-white/[0.08] bg-[#000000] text-[#FFFFFF]',
       )}
     >
       <Container className="bg-transparent">
@@ -91,7 +88,7 @@ export function Navbar() {
           <HomeLogoLink
             className={clsx(
               'min-w-0 shrink rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:shrink-0',
-              cinematic || isLightNav
+              isLightNav
                 ? 'focus-visible:outline-[#078BCB]'
                 : 'focus-visible:outline-electric-400',
             )}
@@ -115,7 +112,7 @@ export function Navbar() {
               to={contactFormPath()}
               className={clsx(
                 'inline-flex items-center justify-center rounded-full px-4 py-2 text-[15px] font-semibold tracking-tight transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:text-base',
-                'hidden bg-[#081d29] text-white shadow-[inset_0_0_0_1px_rgb(232_72_85/0.35)] hover:bg-[#0f3346] hover:shadow-[inset_0_0_0_1px_rgb(232_72_85/0.55)] focus-visible:outline-[#081d29] lg:inline-flex',
+                'hidden bg-[#a8172f] text-white hover:bg-[#8b1427] focus-visible:outline-[#a8172f] lg:inline-flex',
               )}
             >
               Contact Us
@@ -125,11 +122,9 @@ export function Navbar() {
               type="button"
               className={clsx(
                 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 lg:hidden',
-                cinematic
-                  ? 'text-[#172B3A] hover:bg-[#EEF3F5]'
-                  : isLightNav
-                    ? 'text-[#172B3A] transition-colors duration-200 hover:bg-[#DCE5EA]/60'
-                    : 'text-white hover:bg-white/10',
+                isLightNav
+                  ? 'text-[#172B3A] transition-colors duration-200 hover:bg-[#DCE5EA]/60'
+                  : 'text-white hover:bg-white/10',
               )}
               aria-expanded={mobileOpen}
               aria-controls={mobileMenuId}
@@ -201,7 +196,7 @@ export function Navbar() {
             to={contactFormPath()}
             className={clsx(
               'mt-auto flex min-h-12 w-full items-center justify-center rounded-md px-5 py-3 text-base font-semibold transition-colors duration-200',
-              'bg-[#081d29] text-white hover:bg-[#0f3346]',
+              'bg-[#a8172f] text-white hover:bg-[#8b1427]',
             )}
             onClick={() => setMobileOpen(false)}
           >

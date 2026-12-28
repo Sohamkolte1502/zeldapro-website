@@ -47,6 +47,7 @@ export function bindTiltElement(el: HTMLElement) {
     const px = (event.clientX - rect.left) / rect.width - 0.5
     const py = (event.clientY - rect.top) / rect.height - 0.5
     gsap.to(el, {
+      y: -3,
       rotateY: px * maxDeg * 2,
       rotateX: -py * maxDeg * 2,
       duration: smooth,
@@ -58,6 +59,7 @@ export function bindTiltElement(el: HTMLElement) {
 
   const onLeave = () => {
     gsap.to(el, {
+      y: 0,
       rotateX: 0,
       rotateY: 0,
       duration: 0.65,

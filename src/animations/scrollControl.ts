@@ -1,6 +1,16 @@
 import type Lenis from 'lenis'
+import { lenisConfig } from './motionConfig'
 
 let lenis: Lenis | null = null
+
+/** ScrollTrigger must match Lenis scrollerProxy (lg+ uses documentElement). */
+export function getScrollTriggerScroller(): Element | Window {
+  if (typeof window === 'undefined') return window
+  const usesLenisScroller =
+    lenis !== null ||
+    window.matchMedia(lenisConfig.desktopQuery).matches
+  return usesLenisScroller ? document.documentElement : window
+}
 
 export function setLenis(instance: Lenis | null) {
   lenis = instance
