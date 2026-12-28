@@ -37,7 +37,7 @@
 /* —— Logo red accents (/home-new experiment) —— */
 
 .home-new .hn-eyebrow {
-  color: color-mix(in srgb, var(--hn-teal-mid) 42%, var(--hn-red) 58%);
+  color: var(--hn-red);
 }
 
 .home-new .hn-section-tint {
@@ -98,7 +98,7 @@
 
 /* Capability cards — same family as icon spectrum, less crimson */
 .home-new .hn-capability-heading {
-  background: linear-gradient(90deg, #4f5cf0 0%, #6b5cf0 40%, #8f62e8 72%, #b8509a 100%);
+  background: linear-gradient(90deg, #0b1630 0%, #a8172f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -118,30 +118,15 @@
 }
 
 .home-new .hn-capability-link:hover [data-hn-cap-icon] {
-  color: color-mix(in srgb, var(--hn-blue) 40%, var(--hn-red) 60%);
+  color: var(--hn-red);
 }
 
 .home-new .hn-agents-panel .hn-eyebrow {
   color: color-mix(in srgb, var(--hn-teal-light) 30%, var(--hn-red-soft) 70%);
 }
 
-.home-new .hn-gradient-shift {
-  background: linear-gradient(
-    135deg,
-    var(--hn-navy) 0%,
-    var(--hn-blue) 46%,
-    var(--hn-violet) 72%,
-    color-mix(in srgb, var(--hn-violet) 55%, var(--hn-red-bright) 45%) 100%
-  );
-}
-
 .home-new .hn-gradient-advantage-visual {
-  background: linear-gradient(
-    180deg,
-    var(--hn-navy) 0%,
-    var(--hn-blue) 42%,
-    color-mix(in srgb, var(--hn-violet) 70%, var(--hn-red) 30%) 100%
-  );
+  background: linear-gradient(180deg, #0b1630 0%, #142038 48%, #3a0f18 100%);
 }
 
 .home-new .hn-advantage-progress {
@@ -163,32 +148,19 @@
 }
 
 .home-new [data-hn-journey-rail] {
-  background: linear-gradient(
-    90deg,
-    var(--hn-violet) 0%,
-    var(--hn-red-bright) 50%,
-    var(--hn-violet) 100%
-  ) !important;
+  background: linear-gradient(90deg, #0b1630 0%, #a8172f 50%, #0b1630 100%) !important;
 }
 
 .home-new [data-hn-journey-node] {
-  background: linear-gradient(
-    145deg,
-    var(--hn-violet),
-    var(--hn-red-bright)
-  ) !important;
+  background: linear-gradient(145deg, #0b1630, #a8172f) !important;
 }
 
 .home-new [data-hn-journey-drop] {
-  border-color: color-mix(in srgb, var(--hn-teal-mid) 55%, var(--hn-red-soft) 45%) !important;
+  border-color: #a8172f !important;
 }
 
 .home-new .hn-journey-card:hover {
-  background: linear-gradient(
-    165deg,
-    var(--hn-teal-mid) 0%,
-    color-mix(in srgb, var(--hn-teal-mid) 78%, var(--hn-red) 22%) 100%
-  ) !important;
+  background: linear-gradient(165deg, #0b1630 0%, #5c1018 100%) !important;
 }
 
 .home-new .hn-section-capabilities > svg[data-hn-atmosphere='frame'] {
@@ -200,7 +172,7 @@
 }
 
 .home-new .hn-hills-edge polygon:nth-child(2) {
-  fill: color-mix(in srgb, #3f877e 88%, var(--hn-red-bright) 12%);
+  fill: color-mix(in srgb, #0b1630 82%, var(--hn-red) 18%);
 }
 
 .home-new .hn-text-body {
@@ -222,8 +194,8 @@
 }
 
 .home-new .hn-gradient-closing,
-.hn-closing-band.hn-gradient-closing {
-  background: var(--zp-closing-gradient);
+
+.home-new .hn-outcomes-grid .hn-outcome-col:hover {
   color: #fff;
 }
 

@@ -41,8 +41,8 @@ export function HomeNewProblem() {
             x2="380"
             y2="228"
           >
-            <stop offset="0" stopColor="#E4DBFF" />
-            <stop offset="1" stopColor="#FFD6DF" />
+            <stop offset="0" stopColor="#E8ECF4" />
+            <stop offset="1" stopColor="#F5D9DE" />
           </linearGradient>
         </defs>
       </svg>
