@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { company } from '../../data'
 import { contactFormPath } from '../../utils/contactPaths'
+import { CtaClosingBackdrop } from '../cta/CtaClosingBackdrop'
 import { Container } from '../ui'
 
 type PageCtaProps = {
@@ -14,8 +15,9 @@ export function PageCta({
   contactTo = contactFormPath(),
 }: PageCtaProps) {
   return (
-    <section className="zp-gradient-closing dark-surface border-t border-white/10">
-      <Container className="flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center sm:py-14">
+    <section className="hn-closing-band hn-gradient-closing dark-surface relative overflow-hidden border-t border-white/10">
+      <CtaClosingBackdrop />
+      <Container className="relative z-[1] flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center sm:py-14">
         <div>
           <h2 className="font-heading text-2xl text-on-dark sm:text-3xl">{heading}</h2>
           <p className="mt-2 max-w-lg text-sm text-on-dark-muted sm:text-base">

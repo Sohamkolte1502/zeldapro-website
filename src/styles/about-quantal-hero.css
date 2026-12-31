@@ -1,0 +1,166 @@
+/* Full-viewport About hero — home-style navy canvas + quantal particles */
+.about-page .about-quantal-fold {
+  margin: 0 0 clamp(3.5rem, 6vw, 5.5rem);
+  padding: 0;
+  background: #05070e;
+}
+
+.about-quantal-hero-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: calc(100svh - var(--nav-h));
+  background: #05070e;
+  color: #fff;
+}
+
+.about-quantal-hero-shell > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.about-quantal-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(100svh - var(--nav-h));
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-top: clamp(3.5rem, 8vh, 6rem);
+  padding-bottom: clamp(3.5rem, 8vh, 6rem);
+  /* Particle colors on dark (match home morph palette) */
+  --color-primary: #93c5fd;
+  --color-foreground: #fda4af;
+  --color-background: transparent;
+}
+
+.about-quantal-hero .sr-only.text-primary {
+  color: #93c5fd;
+}
+
+.about-quantal-hero .sr-only.text-foreground {
+  color: #fda4af;
+}
+
+.about-quantal-hero .bg-primary\/10 {
+  background: rgb(59 130 246 / 0.12);
+}
+
+.about-quantal-hero .quantal-hero__scrim {
+  background: rgb(5 7 14 / 0.42);
+}
+
+.about-quantal-hero .quantal-hero__copy {
+  max-width: min(1280px, 100%);
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.about-quantal-hero .quantal-hero__title {
+  margin: 0;
+  max-width: 1280px;
+  margin-inline: auto;
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 3.9vw, 76px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 4px 32px rgb(0 0 0 / 0.45);
+}
+
+.about-quantal-hero .about-cyera-hero__title-light {
+  color: rgb(255 255 255 / 0.9);
+  font-weight: 300;
+}
+
+.about-quantal-hero .quantal-hero__subtitle {
+  margin: clamp(24px, 2.2vw, 44px) 0 0;
+  max-width: 1100px;
+  font-size: clamp(17px, 1.4vw, 28px);
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.84);
+  text-wrap: balance;
+  text-shadow: 0 2px 20px rgb(0 0 0 / 0.4);
+}
+
+.about-quantal-hero .quantal-hero__actions {
+  margin-top: clamp(28px, 2.6vw, 52px);
+}
+
+/* Glass CTA — same language as home hero floating cards / strip */
+.about-quantal-hero .hero-glass-cta {
+  height: clamp(48px, 3.1vw, 58px);
+  padding: 0 0.4rem 0 1.2rem;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.32),
+    rgb(255 255 255 / 0.14)
+  );
+  border: 1px solid rgb(255 255 255 / 0.38);
+  box-shadow: 0 14px 34px rgb(8 10 60 / 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: transparent;
+  color: #fff;
+  font-size: clamp(15px, 1.05vw, 18px);
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.about-quantal-hero .hero-glass-cta:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.38),
+    rgb(255 255 255 / 0.2)
+  );
+  border-color: rgb(255 255 255 / 0.55);
+}
+
+.about-quantal-hero .hero-glass-cta:focus-visible {
+  outline: 3px solid #7ff3e0;
+  outline-offset: 3px;
+}
+
+.about-quantal-hero .hero-glass-cta .about-cyera-hero__cta-icon {
+  background: rgb(255 255 255 / 0.22);
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-quantal-hero .hero-glass-cta {
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .about-quantal-hero .hero-glass-cta:hover {
+    transform: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .about-quantal-hero .quantal-hero__subtitle {
+    text-wrap: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-quantal-hero .quantal-hero__subtitle {
+    text-wrap: balance;
+  }
+
+  .about-quantal-hero-shell,
+  .about-quantal-hero {
+    min-height: calc(100svh - var(--nav-h));
+  }
+}

@@ -6,31 +6,28 @@ import {
   ScrollRevealItem,
 } from '../animations/ScrollReveal'
 import { Seo } from '../components/layout/Seo'
+import WordShapes from '../components/WordShapes'
 import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
-import { AboutCyeraHero } from '../components/pages/about/AboutCyeraHero'
-import { AboutFloatingGemsBand } from '../components/pages/about/AboutFloatingGemsBand'
+import { AboutQuantalHero } from '../components/pages/about/AboutQuantalHero'
 import { AboutApproachValuesCards } from '../components/pages/about/AboutApproachValuesCards'
 import { AboutScaleMarkers } from '../components/pages/about/AboutScaleMarkers'
 import '../styles/about-page.css'
+import '../styles/about-quantal-hero.css'
 import { Container } from '../components/ui'
-import { company } from '../data'
-import {
-  aboutCapabilityPillars,
-  aboutPageMeta,
-  aboutWhoWeAre,
-} from '../data/aboutPage'
+import { aboutCapabilityPillars, aboutPageMeta } from '../data/aboutPage'
 
 export default function AboutPage() {
   return (
     <>
       <Seo title="About Us" description={aboutPageMeta.seoDescription} />
       <div className="about-page">
-      <div className="about-cyera-fold">
-        <AboutCyeraHero />
-        <AboutFloatingGemsBand />
+      <div className="about-quantal-fold">
+        <AboutQuantalHero />
       </div>
 
-      <AboutWhoWeAreSection />
+      <section className="about-word-shapes" aria-label="Who we are">
+        <WordShapes />
+      </section>
 
       <AboutScaleMarkers />
 
@@ -68,44 +65,5 @@ export default function AboutPage() {
       <HomeNewClosing />
       </div>
     </>
-  )
-}
-
-function AboutWhoWeAreSection() {
-  return (
-    <section className="about-section-tint border-b border-line py-12 sm:py-16">
-      <Container>
-        <ScrollRevealGroup className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
-          <ScrollRevealItem className="order-2 lg:order-1">
-            <div className="overflow-hidden rounded-2xl border border-line bg-surface-100 shadow-md">
-              <img
-                src="/images/who-we-are-lighthouse.svg"
-                alt="A lighthouse shining its beam on a small sailboat"
-                className="aspect-[3/2] w-full object-cover lg:h-full lg:min-h-[min(520px,70vh)] lg:max-h-[560px] lg:aspect-auto"
-                width={900}
-                height={600}
-                decoding="async"
-              />
-            </div>
-          </ScrollRevealItem>
-          <ScrollRevealItem className="order-1 flex flex-col justify-center lg:order-2">
-            <p className="about-eyebrow text-xs font-semibold uppercase tracking-[0.14em]">
-              {aboutWhoWeAre.eyebrow}
-            </p>
-            <ScrollRevealHeading className="mt-3 font-heading text-3xl text-brand-950 sm:text-4xl">
-              {company.tagline}
-            </ScrollRevealHeading>
-            <p className="mt-2 text-sm font-medium text-ink-muted">
-              Technology with purpose. Intelligence with impact.
-            </p>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-muted">
-              {aboutWhoWeAre.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-              ))}
-            </div>
-          </ScrollRevealItem>
-        </ScrollRevealGroup>
-      </Container>
-    </section>
   )
 }

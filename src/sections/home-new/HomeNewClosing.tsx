@@ -4,15 +4,15 @@ import {
   ScrollRevealHeading,
   ScrollRevealItem,
 } from '../../animations/ScrollReveal'
+import { CtaClosingBackdrop } from '../../components/cta/CtaClosingBackdrop'
 import { ArrowButton } from '../../components/home-new/ArrowButton'
-import { HnHillsEdge } from '../../components/home-new/HnHillsEdge'
 import { Container } from '../../components/ui'
 import { homeNewClosing } from '../../data/homeNew'
 
 export function HomeNewClosing() {
   return (
     <section className="hn-closing-band hn-gradient-closing relative overflow-hidden py-[clamp(5rem,12vw,8.5rem)] text-white">
-      <HnHillsEdge />
+      <CtaClosingBackdrop />
       <Container size="wide" className="relative z-[1]">
         <ScrollRevealHeading
           as="h2"
@@ -21,7 +21,7 @@ export function HomeNewClosing() {
           {homeNewClosing.heading}
         </ScrollRevealHeading>
         <ScrollRevealGroup>
-          <ScrollRevealItem as="p" className="mt-5 max-w-xl text-lg text-white/82">
+          <ScrollRevealItem as="p" className="hn-closing-body mt-5 max-w-xl text-lg">
             {homeNewClosing.body}
           </ScrollRevealItem>
           <ScrollRevealItem

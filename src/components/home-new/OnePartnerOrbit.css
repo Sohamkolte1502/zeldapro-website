@@ -1,9 +1,9 @@
 .home-new .opo-root {
-  --opo-navy: #0a1240;
-  --opo-red: #e5303f;
-  --opo-red-deep: #b3122a;
-  --opo-red-soft: #ff6b6b;
-  --opo-border: #ece9f5;
+  --opo-navy: #172554;
+  --opo-red: #b51f3b;
+  --opo-red-deep: #8f1830;
+  --opo-red-soft: #d64a62;
+  --opo-border: #e2e8f0;
   --opo-spin-duration: 70s;
   width: 100%;
   max-width: 52rem;
@@ -16,6 +16,17 @@
   box-shadow: 0 20px 60px -24px rgb(10 18 64 / 0.18);
 }
 
+.home-new .opo-root--wheel {
+  width: 100%;
+  max-width: min(100%, 22rem);
+  margin-inline: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .home-new .opo-stage {
   position: relative;
   width: 100%;
@@ -23,6 +34,11 @@
   margin-inline: auto;
   aspect-ratio: 1;
   container-type: inline-size;
+}
+
+.home-new .opo-root--wheel .opo-stage--wheel {
+  width: 100%;
+  max-width: 100%;
 }
 
 .home-new .opo-ring {
@@ -34,12 +50,12 @@
 
 .home-new .opo-ring--dotted {
   inset: 2%;
-  border: 1px dotted #d9d5e6;
+  border: 1px dotted #cbd5e1;
 }
 
 .home-new .opo-ring--orbit {
   inset: 14%;
-  border: 1px solid #e3dfee;
+  border: 1px solid #e2e8f0;
 }
 
 .home-new .opo-ring--dashed {
@@ -60,7 +76,7 @@
   pointer-events: none;
 }
 
-.home-new .opo-hub-ripple {
+.home-new .opo-root--wheel .opo-hub-ripple {
   position: absolute;
   inset: 0;
   border-radius: 50%;
@@ -68,7 +84,7 @@
   animation: opo-hub-ripple 3.2s ease-out infinite;
 }
 
-.home-new .opo-hub {
+.home-new .opo-root--wheel .opo-hub {
   position: relative;
   display: grid;
   place-items: center;
@@ -82,7 +98,7 @@
   animation: opo-hub-breathe 4.5s ease-in-out infinite;
 }
 
-.home-new .opo-hub__text {
+.home-new .opo-root--wheel .opo-hub__text {
   font-family: var(--font-heading, system-ui, sans-serif);
   font-size: clamp(0.55rem, 4.2cqw, 0.72rem);
   font-weight: 700;
@@ -219,6 +235,22 @@
   border-radius: 1rem;
   border: 1px solid var(--opo-border);
   background: #fff;
+}
+
+.home-new .opo-root--wheel .opo-detail {
+  margin-top: clamp(0.75rem, 2vw, 1rem);
+  padding: 0.85rem 0;
+  border: none;
+  border-top: 1px solid rgb(11 31 92 / 0.08);
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .home-new .opo-root--wheel .opo-detail {
+    text-align: left;
+  }
 }
 
 .home-new .opo-detail__title {

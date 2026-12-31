@@ -1,7 +1,6 @@
 import { CareersContactForm } from '../../components/contact/CareersContactForm'
 import { CareersApplyVisual } from './CareersApplyVisual'
 import { CareersBuildWithUsSection } from './CareersBuildWithUsSection'
-import { ContactBreadcrumb } from '../../components/contact/ContactBreadcrumb'
 import { CareersCyeraHero } from '../../components/contact/CareersCyeraHero'
 import { Container, Reveal } from '../../components/ui'
 import type { ContactTopic } from '../../data/contactTopics'
@@ -22,10 +21,7 @@ function scrollToApply() {
 export function CareersTopicLayout({ topic }: CareersTopicLayoutProps) {
   return (
     <div className="zp-inner-page bg-surface-0 text-ink">
-      <CareersCyeraHero
-        onStartApplication={scrollToApply}
-        breadcrumb={<ContactBreadcrumb linkHub current={topic.title} tone="light" />}
-      />
+      <CareersCyeraHero onStartApplication={scrollToApply} />
 
       <CareersBuildWithUsSection onGetInTouch={scrollToApply} />
 

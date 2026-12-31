@@ -67,7 +67,7 @@
   }
 
   .home-new .hn-capability-link:active {
-    border-color: var(--hn-red-bright);
+    border-color: #a8172f;
   }
 
   .home-new .hn-shift-point:active {
@@ -169,23 +169,6 @@
     justify-content: center;
   }
 
-  .careers-split-hero .catalog-split-hero__illust {
-    height: auto;
-    aspect-ratio: 1 / 1;
-    min-height: 0;
-    max-height: 92vw;
-  }
-
-  .careers-door-art__scene {
-    object-fit: contain;
-    object-position: center center;
-  }
-
-  .catalog-split-hero__illust--industries img,
-  .catalog-split-hero__illust--solutions .floating-islands-scene__svg {
-    object-fit: contain;
-    object-position: center center;
-  }
 
   .contact-hub-form__grid--2 {
     grid-template-columns: 1fr;

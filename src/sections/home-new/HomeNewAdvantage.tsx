@@ -61,7 +61,10 @@ export function HomeNewAdvantage() {
   const progressScale = reduce ? 1 : progress
 
   return (
-    <section ref={root} className="hn-section-canvas relative overflow-hidden py-[clamp(4.5rem,9vw,7.5rem)]">
+    <section
+      ref={root}
+      className="hn-partner-model-section hn-section-canvas relative overflow-hidden bg-white py-[clamp(4.5rem,9vw,7.5rem)]"
+    >
       <Container size="wide" className="relative">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
           <div className="lg:pt-2">
@@ -110,7 +113,7 @@ export function HomeNewAdvantage() {
                       <span
                         className={clsx(
                           'block font-heading text-lg font-medium tracking-tight sm:text-xl',
-                          selected ? 'text-[var(--hn-navy)]' : 'text-[var(--hn-body-muted)]',
+                          selected ? 'text-[#0b1a44]' : 'text-[#44506b]',
                         )}
                       >
                         {tab.title}

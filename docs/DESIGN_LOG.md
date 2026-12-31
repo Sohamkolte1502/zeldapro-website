@@ -1,3 +1,23 @@
+## 2026-12-30 — Homepage final art-direction pass
+
+- What we do: wider text column, balanced heading measure, tighter grid; orb scale tweak. Partner model: navy/red CTA + tab icons; journey stage timer with white/navy active cards; outcomes navy–red strokes; subdued hills on shift/CTA.
+
+## 2026-12-30 — Homepage brand refinement (HeroFlock + home-new)
+
+- Unified palette (`#101A38`, `#B51F3B`, `#F8FAFC`, slate headings/body) via `globals.css` + targeted `home-new.css` / `HeroFlock.module.css` overrides; shift/closing navy gradients, hills edge without teal stripe.
+- Hero float panels glass-blur; problem illustration accents; journey white cards + red indicators with navy hover/active; outcomes navy type; capability rose surfaces unchanged in layout.
+
+## 2026-12-30 — About quantal particle hero (v2 reference)
+
+- Replaced simplified morph canvas with full Quantal reference: spring physics, hover repulsion, shapes **torus / screen / diamond / ribbon**, geometry dock + auto-cycle; theme tokens in `globals.css` + particle swatches on `.about-quantal-hero`.
+- Copy unchanged in `aboutQuantalHero.ts`; internal CTAs use React Router `Link`.
+
+## 2026-12-29 — About hero: centered copy over gems panel
+
+- `about-cyera-fold` three-layer grid: panel bg → gems overlay → hero copy; nav breathing room; navy type + light text-shadow on lavender (no scrim).
+- `AboutFloatingGemsBand foldLayout`: gems split for z-order; drop-shadow on crystals; pause bottom-right; gradient/landscape unchanged.
+- Fold panel height ≈ viewport minus nav; hero type scaled down (title ≤48px, lead ≤17px) so scene reads larger than copy.
+
 ## 2026-12-23 — Services index flow diagram
 
 - **`ServicesFlowSection`** above catalog cards (`/services`, ≥768px): navy `#111b36`, 8 linked service boxes, canvas neural core, SVG pulses in (blue) / out (red), reduced-motion still; `services-flow.css`, `servicesFlow.ts`.
@@ -462,4 +482,19 @@
 
 - Added `@serafimcloud` / 21st **Spline Scene** pattern: lazy `SplineScene` (`src/components/ui/splite.tsx`), Aceternity `Spotlight` (`Spotlight.tsx`), `--animate-spotlight` keyframes in `globals.css`.
 - Preview route **`/personal-v1`**: split hero on brand `#081d29`, copy from `homeNewHero`, deferred Spline load (IO + reduced motion skip). Scene URL override via `VITE_SPLINE_SCENE_URL` (default: 21st demo `kZDDjO5HuC9GJUM2`); swap for “Personal · v1” export from Spline.
+
+## 2026-12-30 — Careers hero reverted to door art
+
+- `/contact/careers` left panel restored: `careers-door-landscape.png`, clipped door swing (`careers-door-open`), lavender panel `#b8b4e8`; `CareersMorph` particle experiments removed.
+
+## 2026-12-30 — Innovation catalog morph hero
+
+- `/innovation` left panel matches other catalog morph heroes: `#05070e`, `HeroBackground`, `PageMorph set="innovation"`.
+- Particle set: light bulb, rocket, lab flask, atom, compass, telescope.
+- Mobile (&lt;768px): text first, morph panel 380px; morph-hero mobile rules use higher specificity so they override `mobile.css`.
+
+## 2026-12-30 — Home capabilities pastel cards
+
+- “What we do” grid: per-card pastel `--hn-cap-bg` (rose, lavender, sky, mint, slate, peach); borders via `color-mix` against `#172554`.
+- Titles: navy `#172554` + Zeldapro red accent span; body copy `#172554`; arrow chip `#EAF0FF`; hover deepens pastel + `translateY(-4px)` (no red border).
 

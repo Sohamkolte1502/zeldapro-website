@@ -2,8 +2,10 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { HeroIntroScope } from '../../animations/HeroIntroParts'
 import { contactSolutionsPath } from '../../utils/contactPaths'
-import { FloatingIslandsScene } from '../scenes/FloatingIslandsScene'
+import HeroBackground from '../HeroBackground'
+import PageMorph from '../PageMorph'
 import '../../styles/catalog-split-hero.css'
+import '../../styles/catalog-morph-hero.css'
 import {
   CatalogHeroBoldChunk,
   CatalogHeroLabel,
@@ -23,7 +25,10 @@ export function SolutionsCyeraHero({ description }: SolutionsCyeraHeroProps) {
           data-hero="illust"
           className="catalog-split-hero__illust catalog-split-hero__illust--solutions"
         >
-          <FloatingIslandsScene />
+          <HeroBackground />
+          <div className="catalog-split-hero__morph-wrap">
+            <PageMorph set="ai" />
+          </div>
         </div>
         <div className="catalog-split-hero__content">
           <CatalogHeroLabel>AI Solutions</CatalogHeroLabel>

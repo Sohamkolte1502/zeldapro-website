@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { HeroIntroScope } from '../../animations/HeroIntroParts'
+import HeroBackground from '../HeroBackground'
+import ServicesMorph from '../ServicesMorph'
 import { contactServicesPath } from '../../utils/contactPaths'
 import '../../styles/catalog-split-hero.css'
 import '../../styles/services-page.css'
@@ -23,15 +25,10 @@ export function ServicesCyeraHero({ description }: ServicesCyeraHeroProps) {
           data-hero="illust"
           className="catalog-split-hero__illust catalog-split-hero__illust--services"
         >
-          <img
-            src="/images/services-hero.svg"
-            alt="Nine connected stones floating over calm water"
-            className="h-full w-full object-cover"
-            width={600}
-            height={760}
-            decoding="async"
-            fetchPriority="high"
-          />
+          <HeroBackground />
+          <div className="services-split-hero__morph">
+            <ServicesMorph />
+          </div>
         </div>
         <div className="catalog-split-hero__content">
           <CatalogHeroLabel>Services</CatalogHeroLabel>

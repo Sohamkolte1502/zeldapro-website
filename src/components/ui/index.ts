@@ -5,3 +5,9 @@ export { Container, type ContainerSize } from './Container'
 export { Reveal } from './Reveal'
 export { SectionHeading, type SectionHeadingAlign, type SectionHeadingTone } from './SectionHeading'
 export { AnimatedList, AnimatedListItem } from './AnimatedList'
+export {
+  EmotionWheel,
+  DEFAULT_EMOTION_SEGMENTS,
+  type EmotionSegment,
+  type EmotionWheelProps,
+} from './EmotionWheel'

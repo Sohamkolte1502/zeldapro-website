@@ -54,7 +54,7 @@ export function HomeNewOutcomes() {
       ref={root}
       tone="muted"
       hideDecor
-      className="pb-[clamp(4.5rem,9vw,7.5rem)]"
+      className="hn-outcomes-section bg-white pb-[clamp(4.5rem,9vw,7.5rem)]"
     >
       <Container size="wide">
         <Reveal>
@@ -67,18 +67,24 @@ export function HomeNewOutcomes() {
             </h2>
           </div>
         </Reveal>
-        <ul className="hn-outcomes-grid mt-14 grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-0">
+        <ul className="hn-outcomes-grid mt-16 grid grid-cols-1 gap-12 lg:grid-cols-4 lg:gap-0">
           {homeNewOutcomes.cards.map((card, index) => (
             <li
               key={card.title}
               data-hn-outcome-col
-              className="hn-outcome-col px-4 text-center sm:px-6 lg:border-l lg:border-[var(--hn-border)] lg:first:border-l-0"
+              className="hn-outcome-col px-4 text-center sm:px-6 lg:border-l lg:border-[#E2E8F0] lg:first:border-l-0"
             >
-              <OutcomeIllustration index={index} />
-              <h3 className="hn-spectrum-heading mt-6 font-heading text-lg font-semibold tracking-tight sm:text-xl">
+              <div
+                className={`hn-outcome-icon-wrap mx-auto grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full ${
+                  index % 2 === 0 ? 'bg-[#e8f0ff]' : 'bg-[#fdecef]'
+                }`}
+              >
+                <OutcomeIllustration index={index} />
+              </div>
+              <h3 className="mt-7 font-heading text-lg font-semibold tracking-tight sm:text-xl">
                 {card.title}
               </h3>
-              <p className="hn-text-body mx-auto mt-3 max-w-[22ch] text-sm leading-relaxed sm:text-base">
+              <p className="hn-text-body mx-auto mt-3 max-w-[22ch] leading-relaxed">
                 {card.body}
               </p>
             </li>

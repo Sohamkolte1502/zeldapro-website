@@ -1,0 +1,79 @@
+.hero { box-sizing: border-box; position: relative; overflow: hidden; min-height: calc(100vh - 64px); color: #fff; background: #101a38; }
+.heroContent {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4vw 112px;
+  min-height: calc(100vh - 64px);
+}
+.copy { position: relative; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.28); font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #b51f3b; box-shadow: 0 0 10px rgb(181 31 59 / 0.65); }
+.title { margin: 0 0 22px; font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1.06; letter-spacing: -0.025em; font-weight: 800; }
+.lead { margin: 0 0 30px; max-width: 34rem; font-size: 1.15rem; line-height: 1.6; color: #dfe3ff; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.primary, .secondary { display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: transform 0.2s, background 0.2s, border-color 0.2s; }
+.primary { background: #fff; color: #0a1146; }
+.secondary { color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.5); }
+.primary:hover, .secondary:hover { transform: translateY(-2px); }
+.secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+.primary:focus-visible, .secondary:focus-visible, .strip a:focus-visible { outline: 3px solid #b51f3b; outline-offset: 3px; }
+
+.vis {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 520px;
+  margin-left: auto;
+  pointer-events: none;
+}
+.morphWrap { position: relative; width: 100%; height: 100%; max-width: 100%; }
+.card {
+  position: absolute;
+  right: 0;
+  width: clamp(148px, 14vw, 200px);
+  max-width: 200px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgb(16 26 56 / 0.88), rgb(36 58 112 / 0.62));
+  border: 1px solid rgb(255 255 255 / 0.2);
+  box-shadow: 0 10px 24px rgb(8 10 40 / 0.26);
+  animation: cardFloat 7s ease-in-out infinite;
+}
+.cardA { top: 6%; animation-delay: 0s; }
+.cardB { bottom: 8%; animation-delay: -2.3s; }
+@keyframes cardFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+.card b { display: block; margin: 0 0 4px; font-size: 14px; line-height: 1.25; }
+.card span { display: block; font-size: 12px; line-height: 1.4; color: #cdd3ff; }
+
+.strip { position: absolute; left: 4vw; right: 4vw; bottom: 26px; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)); border: 1px solid rgba(255, 255, 255, 0.32); backdrop-filter: blur(10px); }
+.strip a { display: flex; align-items: center; gap: 14px; padding: 18px 22px; color: #fff; text-decoration: none; transition: background 0.2s; }
+.strip a + a { border-left: 1px solid rgba(255, 255, 255, 0.22); }
+.strip a:hover { background: rgba(255, 255, 255, 0.1); }
+.ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); }
+.stripText b { display: block; font-size: 15.5px; }
+.stripText span { font-size: 12.8px; color: #d3d8ff; }
+.strip em { margin-left: auto; font-style: normal; font-size: 18px; opacity: 0.8; }
+
+@media (max-width: 900px) {
+  .heroContent { grid-template-columns: 1fr; padding: 32px 5vw 250px; gap: 24px; min-height: 0; }
+  .vis { height: min(520px, 72vw); margin: 0; }
+  .card { width: min(42vw, 168px); right: 2%; }
+  .cardA { top: 4%; }
+  .cardB { bottom: 10%; }
+  .strip { grid-template-columns: 1fr; }
+  .strip a + a { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary, .secondary, .strip a { transition: none; }
+  .card { animation: none; }
+}

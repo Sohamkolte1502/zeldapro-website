@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { HeroIntroScope } from '../../animations/HeroIntroParts'
 import { softwarePage } from '../../data/software'
 import { contactServicesPath } from '../../utils/contactPaths'
+import HeroBackground from '../HeroBackground'
+import SoftwareMorph from '../SoftwareMorph'
 import '../../styles/catalog-split-hero.css'
 import '../../styles/software-page.css'
 import {
@@ -22,15 +24,10 @@ export function SoftwareCyeraHero() {
           data-hero="illust"
           className="catalog-split-hero__illust catalog-split-hero__illust--software"
         >
-          <img
-            src="/images/software-hero.svg"
-            alt="Connected floating platforms with building blocks falling into place"
-            className="h-full w-full object-cover"
-            width={600}
-            height={760}
-            decoding="async"
-            fetchPriority="high"
-          />
+          <HeroBackground />
+          <div className="software-split-hero__morph">
+            <SoftwareMorph />
+          </div>
         </div>
         <div className="catalog-split-hero__content">
           <CatalogHeroLabel>{eyebrow}</CatalogHeroLabel>

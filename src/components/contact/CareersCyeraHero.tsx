@@ -1,6 +1,5 @@
 import { ArrowDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { ReactNode } from 'react'
 import { HeroIntroScope } from '../../animations/HeroIntroParts'
 import { careersPageCopy } from '../../data/careersPage'
 import '../../styles/catalog-split-hero.css'
@@ -11,14 +10,14 @@ import {
   CatalogHeroLightChunk,
   CatalogHeroTitle,
 } from '../catalog/catalogHeroCopy'
-import { CareersDoorIllustration } from './CareersDoorIllustration'
+import CareerMorph from '../CareerMorph'
+import HeroBackground from '../HeroBackground'
 
 type CareersCyeraHeroProps = {
   onStartApplication: () => void
-  breadcrumb?: ReactNode
 }
 
-export function CareersCyeraHero({ onStartApplication, breadcrumb }: CareersCyeraHeroProps) {
+export function CareersCyeraHero({ onStartApplication }: CareersCyeraHeroProps) {
   const { eyebrow, headline, subhead } = careersPageCopy
   const headlineParts = headline.split('. ')
   const headlineLead = headlineParts[0] ? `${headlineParts[0]}.` : headline
@@ -26,13 +25,16 @@ export function CareersCyeraHero({ onStartApplication, breadcrumb }: CareersCyer
 
   return (
     <section className="catalog-split-hero careers-split-hero" aria-labelledby="careers-hero-heading">
-      {breadcrumb ? <div className="careers-split-hero__breadcrumb">{breadcrumb}</div> : null}
       <HeroIntroScope variant="catalog" className="catalog-split-hero__panels">
         <div
           data-hero="illust"
           className="catalog-split-hero__illust careers-split-hero__illust"
+          aria-hidden
         >
-          <CareersDoorIllustration />
+          <HeroBackground />
+          <div className="careers-split-hero__morph-wrap">
+            <CareerMorph />
+          </div>
         </div>
         <div className="catalog-split-hero__content careers-split-hero__content">
           <CatalogHeroLabel>{eyebrow}</CatalogHeroLabel>

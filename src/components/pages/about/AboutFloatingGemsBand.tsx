@@ -529,7 +529,62 @@ function PanelArt() {
   )
 }
 
-export function AboutFloatingGemsBand() {
+type AboutFloatingGemsBandProps = {
+  /** Panel + gems split into two fold layers (gems above panel, below hero copy). */
+  foldLayout?: boolean
+}
+
+function FloatingGems({ defsPrefix }: { defsPrefix: string }) {
+  return (
+    <div className="about-gems-band__gems" aria-hidden="true">
+      {GEMS.map((gem, index) => {
+        const sizeShare = GEM_SIZE_SHARE[gem.kind]
+        return (
+          <div
+            key={`${gem.kind}-${index}`}
+            className={`about-gems-band__gem${gem.hideOnMobile ? ' about-gems-band__gem--hide-mobile' : ''}`}
+            style={
+              {
+                left: `${gem.left}%`,
+                top: `${gem.top}%`,
+                '--gem-size': `calc(var(--about-gem-panel-w) * ${sizeShare})`,
+                '--dx1': `${gem.dx1}px`,
+                '--dy1': `${gem.dy1}px`,
+                '--dx2': `${gem.dx2}px`,
+                '--dy2': `${gem.dy2}px`,
+                '--dur': `${gem.dur}s`,
+                '--delay': `${gem.delay}s`,
+                '--spin': `${gem.spin}deg`,
+                '--spin-dur': `${gem.spinDur}s`,
+                '--flip-dur': `${gem.flipDur}s`,
+                '--flip-delay': `${gem.flipDelay}s`,
+                '--float-speed': `${Math.max(0.72, 1.15 - sizeShare * 4)}`,
+              } as CSSProperties
+            }
+          >
+            <div className="about-gems-band__gem-tumble">
+              <div className="about-gems-band__gem-flip">
+                <svg
+                  viewBox={GEM_VIEW_BOX[gem.kind]}
+                  className="about-gems-band__gem-svg"
+                  style={
+                    gem.tilt !== undefined
+                      ? { transform: `rotate(${gem.tilt}deg)` }
+                      : undefined
+                  }
+                >
+                  <use href={gemHref(defsPrefix, gem.kind)} />
+                </svg>
+              </div>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+export function AboutFloatingGemsBand({ foldLayout = false }: AboutFloatingGemsBandProps) {
   const defsPrefix = useId().replace(/:/g, '')
   const [reduceMotion, setReduceMotion] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -553,6 +608,54 @@ export function AboutFloatingGemsBand() {
 
   const pausedClass = paused || reduceMotion ? 'about-gems-band--paused' : ''
 
+  const pauseButton = (
+    <button
+      type="button"
+      className="about-gems-band__pause"
+      onClick={togglePause}
+      aria-label={paused ? 'Play animation' : 'Pause animation'}
+    >
+      {paused ? (
+        <Play size={28} fill="currentColor" strokeWidth={0} aria-hidden />
+      ) : (
+        <Pause size={28} aria-hidden />
+      )}
+    </button>
+  )
+
+  const panel = (
+    <div className="about-gems-band__panel about-gems-band__panel--center" tabIndex={0}>
+      <PanelArt />
+      {pauseButton}
+    </div>
+  )
+
+  if (foldLayout) {
+    return (
+      <>
+        <section
+          className={`about-gems-band about-gems-band--fold-bg ${pausedClass}`}
+          aria-label="Decorative animated landscape"
+        >
+          <GemDefs prefix={defsPrefix} />
+          <div className="about-gems-band__shell">
+            <div className="about-gems-band__viewport">{panel}</div>
+          </div>
+        </section>
+        <div
+          className={`about-gems-band__gems-overlay ${pausedClass}`}
+          aria-hidden="true"
+        >
+          <div className="about-gems-band__shell">
+            <div className="about-gems-band__viewport">
+              <FloatingGems defsPrefix={defsPrefix} />
+            </div>
+          </div>
+        </div>
+      </>
+    )
+  }
+
   return (
     <section
       className={`about-gems-band ${pausedClass}`}
@@ -562,71 +665,8 @@ export function AboutFloatingGemsBand() {
 
       <div className="about-gems-band__shell">
         <div className="about-gems-band__viewport">
-          <div
-            className="about-gems-band__panel about-gems-band__panel--center"
-            tabIndex={0}
-          >
-            <PanelArt />
-            <button
-              type="button"
-              className="about-gems-band__pause"
-              onClick={togglePause}
-              aria-label={paused ? 'Play animation' : 'Pause animation'}
-            >
-              {paused ? (
-                <Play size={28} fill="currentColor" strokeWidth={0} aria-hidden />
-              ) : (
-                <Pause size={28} aria-hidden />
-              )}
-            </button>
-          </div>
-
-          {/* Outside the clipped panel so gems float beyond the card edges */}
-          <div className="about-gems-band__gems" aria-hidden="true">
-            {GEMS.map((gem, index) => {
-              const sizeShare = GEM_SIZE_SHARE[gem.kind]
-              return (
-                <div
-                  key={`${gem.kind}-${index}`}
-                  className={`about-gems-band__gem${gem.hideOnMobile ? ' about-gems-band__gem--hide-mobile' : ''}`}
-                  style={
-                    {
-                      left: `${gem.left}%`,
-                      top: `${gem.top}%`,
-                      '--gem-size': `calc(var(--about-gem-panel-w) * ${sizeShare})`,
-                      '--dx1': `${gem.dx1}px`,
-                      '--dy1': `${gem.dy1}px`,
-                      '--dx2': `${gem.dx2}px`,
-                      '--dy2': `${gem.dy2}px`,
-                      '--dur': `${gem.dur}s`,
-                      '--delay': `${gem.delay}s`,
-                      '--spin': `${gem.spin}deg`,
-                      '--spin-dur': `${gem.spinDur}s`,
-                      '--flip-dur': `${gem.flipDur}s`,
-                      '--flip-delay': `${gem.flipDelay}s`,
-                      '--float-speed': `${Math.max(0.72, 1.15 - sizeShare * 4)}`,
-                    } as CSSProperties
-                  }
-                >
-                  <div className="about-gems-band__gem-tumble">
-                    <div className="about-gems-band__gem-flip">
-                      <svg
-                        viewBox={GEM_VIEW_BOX[gem.kind]}
-                        className="about-gems-band__gem-svg"
-                        style={
-                          gem.tilt !== undefined
-                            ? { transform: `rotate(${gem.tilt}deg)` }
-                            : undefined
-                        }
-                      >
-                        <use href={gemHref(defsPrefix, gem.kind)} />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          {panel}
+          <FloatingGems defsPrefix={defsPrefix} />
         </div>
       </div>
     </section>

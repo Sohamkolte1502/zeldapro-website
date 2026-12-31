@@ -11,7 +11,7 @@ export function HomeNewShift() {
         <Reveal>
           <div className="hn-gradient-shift relative overflow-hidden rounded-[2rem] px-6 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
             <HnGrainOverlay />
-            <HnHillsEdge />
+            <HnHillsEdge className="hn-hills-edge--subtle" />
             <svg
               className="hn-shift-orbit hn-orbit pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] opacity-90"
               viewBox="0 0 400 400"
@@ -28,21 +28,21 @@ export function HomeNewShift() {
                 className="hn-dash"
               />
             </svg>
-            <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-[var(--hn-teal-light)]">
+            <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-[#a8b8e8]">
               {homeNewShift.eyebrow}
             </p>
             <h2 className="hn-display relative mt-4 max-w-[16ch] text-[clamp(2.1rem,4.4vw,3.4rem)]">
               {homeNewShift.headingBefore}{' '}
               <span className="hn-shift-accent">{homeNewShift.headingAccent}</span>
             </h2>
-            <p className="relative mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+            <p className="hn-shift-body relative mt-5 max-w-2xl text-base leading-relaxed sm:text-lg">
               {homeNewShift.body}
             </p>
             <ul className="relative mt-10 grid gap-3 sm:grid-cols-2">
               {homeNewShift.points.map((point) => (
                 <li
                   key={point}
-                  className="hn-shift-point rounded-2xl px-4 py-4 text-sm leading-relaxed text-white/88"
+                  className="hn-shift-point rounded-2xl px-4 py-4 text-sm leading-relaxed"
                 >
                   {point}
                 </li>

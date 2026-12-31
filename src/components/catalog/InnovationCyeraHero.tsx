@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { HeroIntroScope } from '../../animations/HeroIntroParts'
 import { innovationPage } from '../../data/innovation'
 import { contactHubPath } from '../../utils/contactPaths'
+import HeroBackground from '../HeroBackground'
+import PageMorph from '../PageMorph'
 import '../../styles/catalog-split-hero.css'
-import '../../styles/innovation-page.css'
+import '../../styles/catalog-morph-hero.css'
 import {
   CatalogHeroBoldChunk,
   CatalogHeroLabel,
@@ -23,15 +25,10 @@ export function InnovationCyeraHero() {
           className="catalog-split-hero__illust catalog-split-hero__illust--innovation"
           aria-hidden
         >
-          <img
-            src="/images/innovation-hero.svg"
-            alt=""
-            className="h-full w-full object-cover"
-            width={600}
-            height={760}
-            decoding="async"
-            fetchPriority="high"
-          />
+          <HeroBackground />
+          <div className="catalog-split-hero__morph-wrap">
+            <PageMorph set="innovation" />
+          </div>
         </div>
         <div className="catalog-split-hero__content">
           <CatalogHeroLabel>{headline}</CatalogHeroLabel>

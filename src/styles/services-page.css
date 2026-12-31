@@ -1,37 +1,36 @@
-/* /services — catalog split hero with cairn landscape art */
+/* /services — split hero: dark left morph panel, light content (catalog-split-hero) */
 
 .catalog-split-hero__illust--services {
+  position: relative;
+  overflow: hidden;
+  background: #05070e;
   display: flex;
-  background: #2b70ff;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
 }
 
-.services-split-hero__art {
-  display: block;
+.services-split-hero__morph {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
   min-height: 100%;
-  object-fit: cover;
-  object-position: center center;
-}
-
-@media (max-width: 1023px) {
-  .catalog-split-hero__illust--services {
-    height: min(52vh, 440px);
-  }
-
-  .services-split-hero__art {
-    object-position: center 45%;
-  }
 }
 
 @media (max-width: 767px) {
-  .catalog-split-hero__illust--services {
-    height: auto;
-    aspect-ratio: 4 / 3;
+  .catalog-split-hero:has(.catalog-split-hero__illust--services) .catalog-split-hero__content {
+    order: 1;
   }
 
-  .services-split-hero__art {
-    object-fit: contain;
-    object-position: center center;
+  .catalog-split-hero__illust--services {
+    order: 2;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 380px;
+    aspect-ratio: auto;
   }
 }

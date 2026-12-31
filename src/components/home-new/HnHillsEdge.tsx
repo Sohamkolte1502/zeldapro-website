@@ -19,13 +19,13 @@ export function HnHillsEdge({ className }: HnHillsEdgeProps) {
       />
       <polygon
         points="0,88 220,68 480,78 720,62 1020,74 1320,64 1440,72 1440,120 0,120"
-        fill="#3F877E"
-        opacity="0.42"
+        fill="#1a2d52"
+        opacity="0.35"
       />
       <polygon
         points="0,102 160,90 400,96 680,84 980,94 1280,86 1440,92 1440,120 0,120"
-        fill="#13666B"
-        opacity="0.92"
+        fill="#101a38"
+        opacity="0.55"
       />
     </svg>
   )

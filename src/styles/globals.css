@@ -7,7 +7,6 @@
 @import './scroll-reveal.css';
 @import './interactions.css';
 @import './preloader-transitions.css';
-@import './software-page.css';
 
 @theme {
   --font-heading:
@@ -62,6 +61,17 @@
 
   --spacing-section-y: clamp(4rem, 8vw, 6rem);
   --spacing-block: clamp(1.25rem, 2.5vw, 2rem);
+
+  /* Quantal / shadcn-style tokens (hero + future UI) */
+  --color-background: #ffffff;
+  --color-foreground: #0b1f5c;
+  --color-primary: #081433;
+  --color-primary-foreground: #ffffff;
+  --color-border: #dce5f2;
+  --color-card: #ffffff;
+  --color-muted: #f4f7fb;
+  --color-muted-foreground: #3d4d66;
+  --color-ring: #2442c0;
 }
 
 /* Lenis (desktop smooth scroll — initialized in SmoothScroll.tsx) */
@@ -176,20 +186,20 @@ html.lenis body {
   --zp-prose-heading: #16181d;
   --zp-prose-body: #5a6270;
   --zp-prose-muted: #787f8c;
-  --zp-navy: #0b1f5c;
-  --zp-deep-navy: #081433;
+  --zp-navy: #101a38;
+  --zp-deep-navy: #0a1228;
   --zp-blue: #2f4fe0;
-  --zp-violet: #7a6bff;
-  --zp-canvas: #f4f7fb;
-  --zp-border: #dce5f2;
-  --zp-tint: #e8eeff;
-  --zp-ink: var(--zp-navy);
-  --zp-body: #3d4d66;
-  --zp-body-muted: #5a6a82;
+  --zp-violet: #4a5fd4;
+  --zp-canvas: #f8fafc;
+  --zp-border: #e2e8f0;
+  --zp-tint: #eef3ff;
+  --zp-ink: #172554;
+  --zp-body: #475569;
+  --zp-body-muted: #64748b;
   --zp-card: #ffffff;
-  --zp-red: #e84855;
-  --zp-red-bright: #ff6b73;
-  --zp-red-soft: #ffa3a8;
+  --zp-red: #b51f3b;
+  --zp-red-bright: #c92d48;
+  --zp-red-soft: #e8a0ad;
   --zp-teal: #19b6a6;
   --zp-teal-mid: #14948f;
   --zp-teal-light: #4fd9c8;

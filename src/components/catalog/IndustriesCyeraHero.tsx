@@ -2,7 +2,10 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { HeroIntroScope } from '../../animations/HeroIntroParts'
 import { contactIndustryPath } from '../../utils/contactPaths'
+import HeroBackground from '../HeroBackground'
+import PageMorph from '../PageMorph'
 import '../../styles/catalog-split-hero.css'
+import '../../styles/catalog-morph-hero.css'
 import {
   CatalogHeroBoldChunk,
   CatalogHeroLabel,
@@ -22,15 +25,10 @@ export function IndustriesCyeraHero({ description }: IndustriesCyeraHeroProps) {
           data-hero="illust"
           className="catalog-split-hero__illust catalog-split-hero__illust--industries"
         >
-          <img
-            src="/images/industries-hero.svg"
-            alt="Hot-air balloons with different patterns rising over hills"
-            className="block h-full min-h-full w-full object-cover object-center"
-            width={600}
-            height={760}
-            decoding="async"
-            fetchPriority="high"
-          />
+          <HeroBackground />
+          <div className="catalog-split-hero__morph-wrap">
+            <PageMorph set="industries" />
+          </div>
         </div>
         <div className="catalog-split-hero__content">
           <CatalogHeroLabel>Industries</CatalogHeroLabel>

@@ -7,7 +7,6 @@ import { HomeNewClosing } from '../sections/home-new/HomeNewClosing'
 import { contactHubPath } from '../utils/contactPaths'
 import '../styles/catalog-index.css'
 import '../styles/inner-theme.css'
-import '../styles/innovation-page.css'
 
 export default function InnovationPage() {
   const items = innovationFocusAreas.map((area) => ({
