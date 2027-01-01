@@ -33,7 +33,7 @@ export function CareersCyeraHero({ onStartApplication }: CareersCyeraHeroProps) 
         >
           <HeroBackground />
           <div className="careers-split-hero__morph-wrap">
-            <CareerMorph />
+            <CareerMorph hold={1.65} morph={1.15} />
           </div>
         </div>
         <div className="catalog-split-hero__content careers-split-hero__content">

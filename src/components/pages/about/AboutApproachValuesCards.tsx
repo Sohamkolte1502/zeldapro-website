@@ -31,14 +31,14 @@ export function AboutApproachValuesCards() {
           Our approach and core values
         </h2>
         <ScrollRevealGroup className="about-dual-cards__grid">
-          <ScrollRevealItem>
+          <ScrollRevealItem className="about-dual-cards__cell">
             <DualCard
               title="Our Approach"
               lead={aboutApproachCardLead}
               diagram={<ApproachRisingStepsIcon />}
             />
           </ScrollRevealItem>
-          <ScrollRevealItem>
+          <ScrollRevealItem className="about-dual-cards__cell">
             <DualCard
               title="Core Values"
               lead={aboutValuesCardLead}

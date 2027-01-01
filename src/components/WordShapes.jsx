@@ -213,6 +213,28 @@ export default function WordShapes() {
   }, []);
 
   useEffect(() => {
+    const mark = document.querySelector(".ws-mark");
+    if (!mark) return undefined;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const update = () => {
+      if (reduced) {
+        mark.style.setProperty("--draw", "1");
+        return;
+      }
+      const vh = window.innerHeight;
+      const p = (vh * 0.95 - mark.getBoundingClientRect().top) / (vh * 0.65);
+      mark.style.setProperty("--draw", Math.min(1, Math.max(0.1, p)));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true, capture: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update, { capture: true });
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return undefined;
 
@@ -415,30 +437,11 @@ export default function WordShapes() {
       <h2>
         Technology with
         <br />
-        <span className="ws-heading-mark">
+        <span className="ws-mark">
           purpose
-          <svg
-            className="ws-heading-underline"
-            viewBox="0 0 280 32"
-            preserveAspectRatio="none"
-            aria-hidden
-          >
-            <path
-              d="M6 22 C 52 26, 98 14, 142 20 C 186 26, 228 16, 274 22"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="10"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M12 24 C 58 28, 104 17, 148 23 C 192 29, 234 19, 268 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeOpacity="0.45"
-            />
+          <svg viewBox="0 0 224 40" aria-hidden="true">
+            <path pathLength="1" d="M4 30 C 62 17, 140 7, 220 3" />
+            <path pathLength="1" d="M11 36 C 32 30, 56 23, 82 17" />
           </svg>
         </span>
       </h2>

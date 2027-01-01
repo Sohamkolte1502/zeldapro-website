@@ -66,7 +66,8 @@ function points(parts) {
   return out.slice(0, COUNT).sort((a, b) => b[1] - a[1]);
 }
 
-export default function CareerMorph() {
+/** @param {{ hold?: number; morph?: number }} props — seconds per shape hold and morph duration */
+export default function CareerMorph({ hold = HOLD, morph = MORPH } = {}) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -81,9 +82,9 @@ export default function CareerMorph() {
     const draw = (now) => {
       time += Math.min((now - last) / 1000 || 0, 0.05);
       last = now;
-      const step = HOLD + MORPH;
+      const step = hold + morph;
       const k = still ? 3 : Math.floor(time / step) % shapes.length;
-      const morph = still ? 0 : Math.max(0, ((time % step) - HOLD) / MORPH);
+      const morphT = still ? 0 : Math.max(0, ((time % step) - hold) / morph);
       const A = shapes[k], B = shapes[(k + 1) % shapes.length];
       const size = Math.min(w / 3.6, h / 2.7);
       const turn = Math.sin(time * 0.5) * 0.35, cos = Math.cos(turn), sin = Math.sin(turn);
@@ -91,7 +92,7 @@ export default function CareerMorph() {
 
       for (let i = 0; i < COUNT; i++) {
         const [sx, sy, lag] = seed[i], a = A[i], b = B[i];
-        const m = Math.min(1, Math.max(0, (morph - (i / COUNT) * 0.3 - lag * 0.12) / 0.58));
+        const m = Math.min(1, Math.max(0, (morphT - (i / COUNT) * 0.3 - lag * 0.12) / 0.58));
         const e = m * m * (3 - 2 * m), burst = Math.sin(e * Math.PI);
         const x = a[0] + (b[0] - a[0]) * e + burst * sx * 0.16 + Math.sin(time * 1.4 + a[1] * 3) * 0.012 * (GROUND - a[1]);
         const y = a[1] + (b[1] - a[1]) * e + burst * sy * 0.12;
@@ -121,7 +122,7 @@ export default function CareerMorph() {
     const watch = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) restart(); });
     watch.observe(canvas);
     return () => { cancelAnimationFrame(frame); resize.disconnect(); watch.disconnect(); };
-  }, []);
+  }, [hold, morph]);
 
   return <canvas ref={ref} aria-hidden="true" style={{ display: "block", width: "100%", height: "100%", minHeight: 420 }} />;
 }

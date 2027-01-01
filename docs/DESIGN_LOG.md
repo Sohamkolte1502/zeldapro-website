@@ -498,3 +498,11 @@
 - “What we do” grid: per-card pastel `--hn-cap-bg` (rose, lavender, sky, mint, slate, peach); borders via `color-mix` against `#172554`.
 - Titles: navy `#172554` + Zeldapro red accent span; body copy `#172554`; arrow chip `#EAF0FF`; hover deepens pastel + `translateY(-4px)` (no red border).
 
+## 2026-12-31 — About WordShapes sculpture scale
+
+- `/about` tube canvas raised from 520px / 46vw to `min(740px, 52vw)` so the sculpture reads closer to the Anubi reference; stage max-width 1400px. Mobile canvas `min(640px, 92vw)`.
+
+## 2026-01-01 — Careers apply panel hero background
+
+- `/contact/careers` apply card: `HeroBackground` (same animated canvas as home `HeroFlock`) behind `RibbonLoop`; fallback `#101a38` on panel shell.
+

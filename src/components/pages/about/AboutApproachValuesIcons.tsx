@@ -206,7 +206,7 @@ function ValueIconResponsible() {
   )
 }
 
-const VALUE_CAPTIONS = ['BUSINESS-LED', 'ENGINEERING', 'RESPONSIBLE'] as const
+const VALUE_CAPTIONS = ['Business-led', 'Engineering', 'Responsible'] as const
 
 export function CoreValuesIconsRow() {
   const icons = [

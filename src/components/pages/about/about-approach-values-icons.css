@@ -75,9 +75,9 @@
 }
 
 .about-approach-steps-svg .about-av-label {
-  fill: #9aa8b3;
+  fill: #55607a;
   font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.12em;
 }
 
@@ -174,11 +174,12 @@
 .about-values-icon-caption {
   margin: 0;
   font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  letter-spacing: 0.08em;
   line-height: 1.25;
   text-align: center;
-  color: #9aa8b3;
+  color: #55607a;
+  white-space: nowrap;
 }
 
 @keyframes about-av-dash-slide {

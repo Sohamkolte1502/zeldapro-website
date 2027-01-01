@@ -1,5 +1,7 @@
 import { CareersContactForm } from '../../components/contact/CareersContactForm'
-import { CareersApplyVisual } from './CareersApplyVisual'
+import HeroBackground from '../../components/HeroBackground'
+import RibbonLoop from '../../components/RibbonLoop'
+import panel from '../../components/TeamInterlock.module.css'
 import { CareersBuildWithUsSection } from './CareersBuildWithUsSection'
 import { CareersCyeraHero } from '../../components/contact/CareersCyeraHero'
 import { Container, Reveal } from '../../components/ui'
@@ -42,7 +44,23 @@ export function CareersTopicLayout({ topic }: CareersTopicLayoutProps) {
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
                   {topic.intro}
                 </p>
-                <CareersApplyVisual />
+                <div className="mt-8">
+                  <div
+                    className={panel.card}
+                    role="img"
+                    aria-label="Ribbon symbolizing your story joining the Zeldapro team"
+                  >
+                    <HeroBackground />
+                    <div className={panel.stage}>
+                      <div className="h-full w-full max-h-full max-w-full">
+                        <RibbonLoop />
+                      </div>
+                    </div>
+                    <span className={`${panel.label} ${panel.left}`}>YOUR STORY</span>
+                    <span className={`${panel.label} ${panel.right}`}>THE ZELDAPRO TEAM</span>
+                    <span className={`${panel.label} ${panel.mid}`}>ONE STORY. ONE TEAM.</span>
+                  </div>
+                </div>
               </div>
             </Reveal>
 

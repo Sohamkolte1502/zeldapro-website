@@ -9,20 +9,6 @@ export const careersHeroImageSpec = {
   assetBasename: 'careers-door-landscape',
 } as const
 
-/**
- * Apply section image (left column, below “What’s your story”).
- * Drop your file at `src/assets/images/careers-apply.jpg` (or .png / .webp).
- */
-export const careersApplyImageSpec = {
-  width: 960,
-  height: 720,
-  aspectRatio: '4:3',
-  /** ~lg left column width inside 12-col grid */
-  displayMaxCssPx: 480,
-  recommendedFormats: ['jpg', 'webp', 'png'] as const,
-  assetBasename: 'careers-apply',
-} as const
-
 /** Careers landing copy — see BRIEF (roles/culture placeholder). */
 export const careersPageCopy = {
   eyebrow: 'Careers at Zeldapro',
