@@ -28,7 +28,7 @@ function normalizeFormat(ext: string): string {
 }
 
 /**
- * Parses `slug.ext` or common misnamed `slug.jpg.ext` (e.g. `healthcare-life-sciences.jpg.png`).
+ * Parses `slug.ext` or common misnamed `slug.jpg.ext` (e.g. `healthcare-life-sciences.jpg`).
  */
 function parseIndustryAssetFilename(
   file: string,
