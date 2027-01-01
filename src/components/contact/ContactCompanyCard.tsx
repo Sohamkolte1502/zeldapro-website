@@ -6,7 +6,7 @@ export function ContactCompanyCard() {
 
   return (
     <aside
-      className="contact-company-card"
+      className="contact-company-card contact-cyera-hero__panel"
       aria-labelledby="contact-company-card-title"
     >
       <h2 id="contact-company-card-title" className="contact-company-card__title">

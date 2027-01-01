@@ -8,6 +8,17 @@
 }
 
 .contact-cyera-hero {
+  --contact-panel-radius: clamp(16px, 1.35vw, 24px);
+  --contact-panel-bg: #ffffff;
+  --contact-panel-shadow:
+    0 32px 72px rgb(8 20 51 / 0.2),
+    0 10px 28px rgb(8 20 51 / 0.08);
+  --contact-panel-pad-block: clamp(1.65rem, 2.8vw, 2.65rem);
+  --contact-panel-pad-inline: clamp(1.5rem, 2.6vw, 2.35rem);
+  --contact-field-label: #5a6b85;
+  --contact-field-value: #0b1f5c;
+  --contact-field-line: #c8d2e0;
+
   position: relative;
   isolation: isolate;
   margin: clamp(18px, 2vw, 26px) clamp(14px, 1.6vw, 28px) clamp(1.5rem, 3vw, 2.5rem);
@@ -15,6 +26,13 @@
   overflow: hidden;
   border-radius: clamp(22px, 2.4vw, 44px);
   color: #ffffff;
+}
+
+.contact-cyera-hero__panel {
+  border-radius: var(--contact-panel-radius);
+  background: var(--contact-panel-bg);
+  padding: var(--contact-panel-pad-block) var(--contact-panel-pad-inline);
+  box-shadow: var(--contact-panel-shadow);
 }
 
 .contact-cyera-hero__media {
@@ -116,69 +134,80 @@
   }
 }
 
-.contact-company-card {
+.contact-cyera-hero .contact-company-card {
   margin-top: clamp(1.35rem, 2.5vw, 1.75rem);
+  width: 100%;
   max-width: 22rem;
-  padding: clamp(1.15rem, 2vw, 1.35rem) clamp(1.2rem, 2.2vw, 1.45rem);
-  border-radius: 14px;
-  background: rgb(12 42 36 / 0.92);
-  border: 1px solid rgb(255 255 255 / 0.12);
-  box-shadow: 0 18px 40px rgb(4 12 10 / 0.35);
-  backdrop-filter: blur(6px);
+  color: var(--contact-field-value);
 }
 
-.contact-company-card__title {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-heading);
-  font-size: 0.8125rem;
+.contact-cyera-hero .contact-company-card__title {
+  margin: 0 0 1.15rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgb(255 255 255 / 0.92);
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--contact-field-value);
 }
 
-.contact-company-card__list {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.contact-company-card__row {
+.contact-cyera-hero .contact-company-card__list {
   margin: 0;
 }
 
-.contact-company-card__row dt {
-  margin: 0 0 0.2rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgb(255 255 255 / 0.62);
+.contact-cyera-hero .contact-company-card__row {
+  margin: 0;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--contact-field-line);
 }
 
-.contact-company-card__row dd {
+.contact-cyera-hero .contact-company-card__row:first-of-type {
+  padding-top: 0;
+}
+
+.contact-cyera-hero .contact-company-card__row:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.contact-cyera-hero .contact-company-card__row dt {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--contact-field-label);
+}
+
+.contact-cyera-hero .contact-company-card__row dd {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.45;
-  font-weight: 500;
-  color: #ffffff;
+  font-weight: 400;
+  color: var(--contact-field-value);
 }
 
-.contact-company-card__row dd a {
+.contact-cyera-hero .contact-company-card__row dd a {
   color: inherit;
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
-.contact-company-card__row dd a:hover {
-  color: rgb(167 243 208 / 0.95);
+.contact-cyera-hero .contact-company-card__row dd a:hover {
+  color: #2f4fe0;
 }
 
-.contact-company-card__row dd a:focus-visible {
-  outline: 2px solid rgb(255 255 255 / 0.65);
+.contact-cyera-hero .contact-company-card__row dd a:focus-visible {
+  outline: 2px solid #2f4fe0;
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+@media (max-width: 899px) {
+  .contact-cyera-hero .contact-company-card {
+    max-width: none;
+  }
 }
 
 .contact-cyera-hero__card {
@@ -186,12 +215,6 @@
   flex: 0 1 54%;
   width: 100%;
   max-width: 42rem;
-  border-radius: clamp(16px, 1.35vw, 24px);
-  background: #ffffff;
-  padding: clamp(1.65rem, 2.8vw, 2.65rem) clamp(1.5rem, 2.6vw, 2.35rem);
-  box-shadow:
-    0 32px 72px rgb(8 20 51 / 0.2),
-    0 10px 28px rgb(8 20 51 / 0.08);
 }
 
 @media (min-width: 900px) {
